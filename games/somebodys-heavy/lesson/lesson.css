@@ -1,0 +1,19 @@
+.he-note{background:#F1E4C8;color:#14121F;border:5px solid #14121F;padding:24px 24px 28px;text-align:center;box-shadow:10px 12px 0 rgba(10,8,18,.75);font:700 44px/1.22 Rockwell,Georgia,serif}
+.he-note small{display:block;font:700 34px/1.2 'Avenir Next',sans-serif;color:#7a2f18;margin-bottom:8px}
+.he-note b{display:block;font-size:104px;line-height:1}
+.he-note svg{display:block;margin:0 auto;width:150px;height:auto}
+.he-note.good b.now{color:#24704a}.he-note.bad b.now{color:#c12d1c}
+.he-note hr{border:0;border-top:4px dashed #14121F;opacity:.4;margin:16px 0}
+.he-rig{display:flex;flex-direction:column;align-items:center}
+.he-rig svg{display:block;flex:none}
+.he-who{display:flex;flex-direction:column;align-items:center;gap:10px}
+.he-who svg{display:block}
+.he-who b{font:800 36px/1 'Avenir Next',sans-serif;background:#fff;color:#14121F;border:4px solid #14121F;border-radius:99px;padding:8px 24px 9px}
+.he-full svg{display:block;width:1920px;height:1080px}
+.he-talk{background:#fff;color:#14121F;border:5px solid #14121F;border-radius:34px;padding:22px 36px 25px;font:700 50px/1.18 'Avenir Next',sans-serif;white-space:nowrap}
+/* the daylight picture fills the screen, so the title and the words must stay in front of it */
+.lesson-somebodys-heavy #top,.lesson-somebodys-heavy #cap{z-index:4}
+.item>.in.still{animation:none}
+
+/* the chapter title and the dots stay readable on the bright daylight picture */
+.lesson-somebodys-heavy #top{text-shadow:0 2px 0 #14121F,0 0 10px #14121F,0 0 18px rgba(20,18,31,.8)}
