@@ -101,10 +101,19 @@ function startRow() {
   const key = JSON.stringify([n, fans]); if (row.dataset.key === key) return; row.dataset.key = key;
   row.replaceChildren(...(!g.ready ? [h('p', 'Still being made. It comes out of its brown paper as soon as it can be played.')] : n ? [
     h('p', `${n === 4 ? 'All four seats are' : n === 1 ? 'One seat is' : n === 2 ? 'Two seats are' : 'Three seats are'} empty. This game needs all four: scan the code with a phone, or let a robot play.`),
-    h('button.btn', { onclick: async () => { for (const p of empty) await host('bot', { seat: p.seat, on: true }); } }, n === 1 ? 'Add a robot' : `Add ${['', '', 'two', 'three', 'four'][n]} robots`)]
-    : [h('button.btn.go', { onclick: async () => { unlockAudio(); const r = await host('start', { slug: g.slug }); if (!r.error) d.close(); } }, 'Play'),
+    h('button.btn', { onclick: async () => { for (const p of empty) await host('bot', { seat: p.seat, on: true }); } }, n === 1 ? 'Add a robot' : `Add ${['', '', 'two', 'three', 'four'][n]} robots`), filmButton(g)]
+    : [h('button.btn.go', { onclick: async () => { unlockAudio(); const r = await host('start', { slug: g.slug }); if (!r.error) d.close(); } }, 'Play'), filmButton(g),
       h('p', fans.length ? `${and(fans)} voted for this one. ` : '', 'All four seats are ready. Keep your phones to yourselves.')]));
 }
+// The how-to-play film. A running game waits, and stays paused until somebody presses Carry on
+const filmButton = (g) => g.film && h('button.btn.watch', { onclick: () => film(g) }, h('svg', { viewBox: '0 0 20 20', width: 18, height: 18, 'aria-hidden': 'true' }, h('path', { d: 'M4 2.5v15L17.5 10z', fill: 'currentColor' })), 'Watch how to play');
+function film(g) {
+  const d = $('film'), v = h('video', { src: `/games/${g.slug}/howto.mp4`, controls: true, autoplay: true, playsinline: true, preload: 'auto' });
+  if (data.session && !data.session.paused && !data.session.over) host('pause');
+  v.addEventListener('ended', () => d.close()); v.addEventListener('error', () => { d.close(); toast('The film could not be played.'); });
+  d.replaceChildren(v, h('button.btn', { onclick: () => d.close() }, 'Close')); d.showModal(); v.focus(); const p = v.play(); if (p) p.catch(() => {});
+}
+$('film').addEventListener('close', () => $('film').replaceChildren()); // stops the sound too
 function info(g, inGame) {
   const d = $('info'), c = g.colors || {}, bg = g.ready || inGame ? c.bg || '#ffffff' : '#e9d8bd', ink = legible(c.ink, bg, 4.5), accent = c.accent || '#c9382b';
   for (const [k, v] of Object.entries({ '--bg': bg, '--ink': ink, '--accent': accent, '--on': legible('#ffffff', accent, 4.5), '--num': contrast(accent, bg) >= 3 ? accent : ink })) d.style.setProperty(k, v);
@@ -112,7 +121,7 @@ function info(g, inGame) {
   const side = { competitive: 'Everyone for themselves', cooperative: 'All four together', coop: 'All four together', 'co-op': 'All four together', teams: 'Two against two' }[String(g.mode).toLowerCase()] || cap(g.mode);
   const facts = [['to play', g.minutes], ['sides', side], ['mood', cap(g.energy)], ['kind of game', cap(g.genre)]].filter((f) => f[1]);
   const rules = (g.howToPlay || []).length > 0 && h('ol', g.howToPlay.map((s) => h('li', s))), close = h('button.btn.close', { onclick: () => d.close() }, inGame ? 'Close' : 'Put it back');
-  d.replaceChildren(close, inGame ? h('div.sheet.only', h('h2', g.title), rules) : h('div.sheet', h('div.hold', cube(g, 'div')),
+  d.replaceChildren(close, inGame ? h('div.sheet.only', h('h2', g.title), filmButton(g), rules) : h('div.sheet', h('div.hold', cube(g, 'div')),
     h('div.words', h('h2', g.title), g.tagline && h('p.tag', g.tagline), h('dl.facts', facts.map(([k, v]) => h('div', h('dt', k), h('dd', v)))), h('div.start')),
     rules && h('div.rules', h('h3', 'How to play', data.games.length > 1 && h('small', `Number ${allGames().findIndex((x) => x.slug === g.slug) + 1} in the suggested order of the evening`)), rules)));
   startRow(); if (!d.open) d.showModal(); d.scrollTop = 0;

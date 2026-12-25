@@ -43,3 +43,14 @@ test('files outside the public folders stay private', async () => {
   assert.equal((await req('POST', '/api/constructor', {})).code, 404); assert.equal((await req('POST', '/api/join', null)).code, 400);
 });
 test('the QR code is drawn', async () => { assert.match((await req('GET', '/api/qr.svg')).text, /<svg/); });
+test('a film is sent whole or in pieces', async () => {
+  const f = path.join(__dirname, 'fixtures', 'numbers', 'howto.mp4'); fs.writeFileSync(f, '0123456789');
+  try {
+    const url = '/games/numbers/howto.mp4', get = (range) => req('GET', url, null, range ? { Range: range } : {});
+    let r = await get(); assert.equal(r.code, 200); assert.equal(r.text, '0123456789');
+    r = await get('bytes=0-1'); assert.equal(r.code, 206); assert.equal(r.text, '01');
+    assert.equal((await get('bytes=7-')).text, '789'); assert.equal((await get('bytes=-3')).text, '789'); assert.equal((await get('bytes=5-99')).text, '56789'); assert.equal((await get('bytes=50-')).code, 416);
+    assert.equal((await first('role=host')).session.film, true);
+  } finally { fs.unlinkSync(f); }
+  assert.equal((await req('GET', '/games/numbers/howto.mp4')).code, 404);
+});

@@ -1,0 +1,20 @@
+{
+  "slug": "a-terrible-accident",
+  "title": "A Terrible Accident",
+  "tagline": "Secretly blow up the warehouses you have insured, collect the money, and convince your family you were home all night.",
+  "genre": "bluffing and deduction",
+  "mode": "competitive",
+  "energy": "lively",
+  "minutes": "20 to 25 min",
+  "order": 6,
+  "colors": { "bg": "#131A33", "ink": "#E9E4CF", "accent": "#FF6B35" },
+  "howToPlay": [
+    "Your phone hides four insurance policies. When an insured warehouse burns, you can claim its coins. Most coins after five nights wins.",
+    "Each night, everyone secretly picks one: add a keg, strike a match (you have three) or, from night two, post a guard.",
+    "A match blows up any warehouse holding a keg. Four kegs blow up by themselves. Each blast throws a keg north, south, east and west.",
+    "A guard protects one warehouse for one night, and secretly tells you who struck a match there or in the eight around it. Never the same warehouse two nights running.",
+    "After a fire, claim your coins now and look guilty, or keep quiet and claim them later, for 2 coins less each time you wait.",
+    "If a match was found too, argue and vote: who struck tonight? A trial takes two votes. Guilty: they lose all unpaid claims and pay each accuser 2. Innocent: each accuser pays them 2.",
+    "After night five the harbour confesses. Every match you got away with pays 5 coins. Your secret stash pays 10 if it still stands."
+  ]
+}

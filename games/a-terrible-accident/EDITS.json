@@ -1,0 +1,6 @@
+[
+ {
+  "problem": "With Long Memory on, a match can be punished the night after it was struck. The tie-break and the Confession stamps still call a match unpunished if its owner was not convicted on the night it was struck. A match punished a day late would therefore be stamped 'GOT AWAY WITH IT' and count in the tie-break. It is also unclear whether someone whose only recent match was already punished is guilty again.",
+  "fix": "twist, append: 'With this switch on, a player is guilty only if they struck at least one match tonight or last night that has not already been punished; otherwise they are innocent. A conviction punishes all of that player's unpunished matches from tonight and last night. For the tie-break and the Confession, a match is unpunished only if no conviction punished it, on either night. These definitions replace the standard ones in the rules and scoring.'"
+ }
+]

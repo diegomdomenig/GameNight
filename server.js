@@ -18,7 +18,7 @@ const SEATS = [
   { color: '#ff5a4f', shape: 'circle' }, { color: '#3fa9ff', shape: 'square' },
   { color: '#ffc928', shape: 'triangle' }, { color: '#46c96b', shape: 'diamond' },
 ];
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.mp4': 'video/mp4' };
 
 let port = Number(process.env.PORT || process.env.GN_FIRST_PORT) || 4040;
 let players = SEATS.map((s, seat) => ({ seat, ...s, name: '', token: null, bot: false }));
@@ -79,11 +79,12 @@ const joinUrl = () => { const a = addresses()[0]; return a ? `http://${a}:${port
 // ---------- pushing state ----------
 const connected = (seat) => [...streams].some((s) => s.role === 'phone' && s.seat === seat && s.token === players[seat].token);
 const publicPlayers = () => players.map((p) => ({ seat: p.seat, name: p.name, color: p.color, shape: p.shape, joined: !!p.token, bot: p.bot, vote: session ? null : p.vote || null, online: p.bot || connected(p.seat) }));
-function gameInfo(g) { const m = g.meta || {}; return { ...m, slug: g.slug, ready: !g.problems.length, problems: g.problems }; }
+const hasFilm = (slug) => fs.existsSync(path.join(games.ROOT, slug, 'howto.mp4')); // made by tools/video/make.js
+function gameInfo(g) { const m = g.meta || {}; return { ...m, slug: g.slug, film: hasFilm(g.slug), ready: !g.problems.length, problems: g.problems }; }
 function sessionInfo() {
   if (!session) return null;
   const { title, howToPlay, colors } = session.meta;
-  return { id: session.id, slug: session.slug, title, howToPlay, colors, paused: session.paused, over: session.result, timer: session.timerView(), players: session.players };
+  return { id: session.id, slug: session.slug, title, howToPlay, colors, film: hasFilm(session.slug), paused: session.paused, over: session.result, timer: session.timerView(), players: session.players };
 }
 function send(s, payload, force) {
   // The timer's remaining time always changes, so leave it out when deciding whether anything is new
@@ -159,6 +160,18 @@ const isLocal = (req) => /^(::1|127\.0\.0\.1|::ffff:127\.0\.0\.1)$/.test(req.soc
 function reply(res, code, body, type = 'application/json') { res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }); res.end(type === 'application/json' ? JSON.stringify(body) : body); }
 function sendFile(res, full) {
   fs.readFile(full, (err, buf) => { if (err) return reply(res, 404, { error: 'Not found' }); reply(res, 200, buf, TYPES[path.extname(full)] || 'application/octet-stream'); });
+}
+// Browsers ask for a film piece by piece, and Safari plays nothing without it
+function sendFilm(req, res, full) {
+  fs.stat(full, (err, st) => {
+    if (err || !st.isFile()) return reply(res, 404, { error: 'Not found' });
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || ''), head = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' };
+    let from = 0, to = st.size - 1, part = false;
+    if (m && (m[1] || m[2])) { part = true; if (m[1]) { from = Number(m[1]); if (m[2]) to = Math.min(to, Number(m[2])); } else from = Math.max(0, st.size - Number(m[2])); }
+    if (from > to) { res.writeHead(416, { 'Content-Range': `bytes */${st.size}` }); return res.end(); }
+    res.writeHead(part ? 206 : 200, { ...head, 'Content-Length': to - from + 1, ...(part ? { 'Content-Range': `bytes ${from}-${to}/${st.size}` } : {}) });
+    const file = fs.createReadStream(full, { start: from, end: to }); file.on('error', () => res.destroy()); res.on('close', () => file.destroy()); file.pipe(res);
+  });
 }
 function body(req) {
   return new Promise((resolve, reject) => {
@@ -275,7 +288,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const m = p.match(/^\/(public|games)\/([A-Za-z0-9_./-]+)$/);
-    if (m && !m[2].split('/').some((x) => x === '' || x.startsWith('.')) && TYPES[path.extname(p)] && !/^\/games\/.*(\.json|\/(game|test)\.js)$/i.test(p)) return sendFile(res, m[1] === 'games' ? path.join(games.ROOT, m[2]) : path.join(__dirname, 'public', m[2]));
+    if (m && !m[2].split('/').some((x) => x === '' || x.startsWith('.')) && TYPES[path.extname(p)] && !/^\/games\/.*(\.json|\/(game|test)\.js)$/i.test(p)) { const full = m[1] === 'games' ? path.join(games.ROOT, m[2]) : path.join(__dirname, 'public', m[2]); return p.endsWith('.mp4') ? sendFilm(req, res, full) : sendFile(res, full); }
     return reply(res, 404, { error: 'Not found' });
   } catch (err) {
     const junk = /JSON|Too large|Invalid URL|aborted/.test(err.message);

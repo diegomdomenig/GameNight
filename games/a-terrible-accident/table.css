@@ -1,0 +1,114 @@
+/* The shared table: one moonlit engraving, scaled to the stage. All sizes are in the picture's own units (1440x848). */
+.game-a-terrible-accident{position:absolute;inset:0;overflow:hidden;background:#131a33;color:#0b1022;--ink:#0b1022;--paper:#efe6cb;--red:#a8272b;--green:#2f6b4a}
+.game-a-terrible-accident .stage{position:absolute;inset:0;overflow:hidden;contain:strict;user-select:none;-webkit-user-select:none}
+.game-a-terrible-accident .back,.game-a-terrible-accident .scene,.game-a-terrible-accident .scene>*{position:absolute;inset:0;width:100%;height:100%}
+.game-a-terrible-accident .scene{opacity:0;transition:opacity .7s ease}.game-a-terrible-accident .scene.on{opacity:1}
+.game-a-terrible-accident .glint{animation:ata-glint 5s ease-in-out infinite}.game-a-terrible-accident .glint.g1{animation-delay:-2.5s}
+@keyframes ata-glint{0%,100%{opacity:1}50%{opacity:.25}}
+.game-a-terrible-accident .blaze{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none;background:linear-gradient(90deg,rgba(255,107,53,.12),rgba(201,48,31,.17) 45%,rgba(255,107,53,.05))}
+.game-a-terrible-accident .blaze.on{opacity:1}
+.game-a-terrible-accident .world{position:absolute;left:0;top:0;width:1440px;height:848px;transform-origin:0 0;font-family:var(--body);line-height:1.18}
+.game-a-terrible-accident .place{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.game-a-terrible-accident .place.on{opacity:1;visibility:visible;transition:opacity .45s}
+.game-a-terrible-accident :is(.board,.marks,.sky,.office,.over,.row,.fx){position:absolute;left:0;top:0;width:0;height:0}
+.game-a-terrible-accident .at{position:absolute}.game-a-terrible-accident .at>svg{display:block}
+.game-a-terrible-accident svg{overflow:visible}
+.game-a-terrible-accident .flier{position:absolute;left:0;top:0;will-change:transform}
+.game-a-terrible-accident .over{z-index:30}.game-a-terrible-accident .sky{z-index:20}.game-a-terrible-accident .marks{z-index:10}.game-a-terrible-accident .office{z-index:12}
+.game-a-terrible-accident .row{z-index:20}.game-a-terrible-accident .fx{z-index:60}
+.game-a-terrible-accident .dark{position:absolute;inset:-400px;background:#060817;opacity:0;transition:opacity .35s;pointer-events:none;z-index:40}
+.game-a-terrible-accident .dark.hush{opacity:.7}
+.game-a-terrible-accident .veil{position:absolute;left:-170px;top:112px;width:1070px;height:810px;background:rgba(10,14,34,.5);z-index:9}
+.game-a-terrible-accident .spot{position:absolute;left:-200px;top:-100px;width:1100px;height:1020px;z-index:9}
+.game-a-terrible-accident .veil.all{left:-200px;top:-100px;width:1840px;height:1050px;background:rgba(10,14,34,.74)}
+.game-a-terrible-accident .world:is([data-at=desk],[data-at=court]) .row::before{content:'';position:absolute;left:-200px;top:771px;width:1840px;height:160px;background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(11,16,34,.35) 6px 7px),#33231f;border-top:3px solid #0b1022;box-shadow:inset 0 3px 0 #a67b52}
+
+/* warehouses */
+.game-a-terrible-accident .cell{position:absolute;width:132px;height:128px;transform-origin:50% 86%}
+.game-a-terrible-accident .cell>svg{display:block;transform-origin:50% 86%}
+.game-a-terrible-accident .cell.full{animation:ata-wobble 3.4s ease-in-out calc(var(--i)*-.31s) infinite}
+@keyframes ata-wobble{0%,72%,100%{transform:none}78%{transform:rotate(-.8deg)}84%{transform:rotate(.8deg)}90%{transform:rotate(-.5deg)}95%{transform:rotate(.3deg)}}
+.game-a-terrible-accident .cell.hot .ata-smoke{animation:ata-smoke 3.6s steps(9) calc(var(--i)*-.4s) infinite;transform-box:fill-box}
+@keyframes ata-smoke{0%{transform:translateY(8px);opacity:.2}35%{opacity:.9}100%{transform:translateY(-22px);opacity:0}}
+.game-a-terrible-accident .toomany{position:absolute;left:58px;top:2px;display:flex;align-items:center;animation:ata-panic .3s linear infinite}
+.game-a-terrible-accident .toomany b{font:900 40px var(--title);color:#ffc555;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;margin-left:2px}
+@keyframes ata-panic{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.game-a-terrible-accident .boatman{position:absolute;left:-6px;top:108px;z-index:9;transform-origin:50% 70%;animation:ata-bob 5s ease-in-out infinite}
+@keyframes ata-bob{0%,100%{transform:rotate(-2.4deg)}50%{transform:translateY(4px) rotate(2.4deg)}}
+
+/* explosions: core, flames, smoke, one after another */
+.game-a-terrible-accident .boom g[class^=boom]{transform-box:fill-box;transform-origin:50% 50%}
+.game-a-terrible-accident .boom .boom-1{animation:ata-burst .95s .0s both}.game-a-terrible-accident .boom .boom-2{animation:ata-burst 1.1s .05s both}.game-a-terrible-accident .boom .boom-3{animation:ata-burst 1.2s .09s both}
+.game-a-terrible-accident .boom .boom-bits{animation:ata-bits 1.1s .06s cubic-bezier(.1,.7,.4,1) both}.game-a-terrible-accident .boom .boom-bits g{transform-box:border-box;transform-origin:0 0}
+.game-a-terrible-accident .boom .boom-smoke{animation:ata-puff 1.6s .05s ease-out both}
+@keyframes ata-burst{0%{transform:scale(0)}10%{transform:scale(1.18)}22%{transform:scale(.98)}58%{transform:scale(1.03);opacity:1}100%{transform:scale(.5);opacity:0}}
+@keyframes ata-bits{0%{transform:scale(.1) rotate(-20deg);opacity:1}60%{opacity:1}100%{transform:scale(1.5) rotate(24deg) translateY(22px);opacity:0}}
+@keyframes ata-puff{0%{transform:scale(.2);opacity:0}18%{transform:scale(.95);opacity:1}50%{opacity:.95}100%{transform:scale(1.22) translateY(-34px);opacity:0}}
+.game-a-terrible-accident .boom.calm *{animation:none!important}
+
+/* the sky and the ledger */
+.game-a-terrible-accident .lamp{transform-origin:50% 0;animation:ata-swing 5.5s ease-in-out infinite}
+@keyframes ata-swing{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.game-a-terrible-accident .office{transition:transform .65s cubic-bezier(.3,.8,.3,1)}.game-a-terrible-accident .office.away{transform:translateX(900px)}
+.game-a-terrible-accident .foot{position:absolute;left:958px;top:490px;width:432px;text-align:center;font:italic 22px/28px var(--body);color:#3b3a4a}
+.game-a-terrible-accident .plate-at{z-index:2}.game-a-terrible-accident .pstamp{z-index:3}
+.game-a-terrible-accident .evi{position:absolute;left:962px;top:536px;width:424px;height:254px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
+.game-a-terrible-accident .evi.low{top:586px;height:148px;width:330px;left:956px;justify-content:flex-start}.game-a-terrible-accident .evi.lowest{top:738px;height:50px;width:330px;left:956px}
+.game-a-terrible-accident .evi.top{justify-content:flex-start}
+.game-a-terrible-accident .insp{z-index:1;clip-path:inset(-40px -60px 6px -10px)}
+.game-a-terrible-accident .big{display:block;font-family:var(--title);font-weight:900;letter-spacing:.2px;line-height:1.12}
+.game-a-terrible-accident .small{display:block;text-wrap:balance;font-family:var(--body);color:#3b3a4a;line-height:1.2}
+.game-a-terrible-accident .red{color:var(--red)}.game-a-terrible-accident .green{color:var(--green)}
+.game-a-terrible-accident .who{display:inline-flex;align-items:center;gap:8px;font-family:var(--title);font-weight:900;font-size:29px;white-space:nowrap}
+.game-a-terrible-accident .who svg{filter:drop-shadow(0 0 0 var(--ink))}.game-a-terrible-accident .gn-token{overflow:visible}.game-a-terrible-accident .gn-token path{stroke:var(--ink);stroke-width:1.8;paint-order:stroke}
+.game-a-terrible-accident .windows{display:flex;gap:18px;margin-bottom:6px}
+.game-a-terrible-accident .wait{display:flex;gap:12px}.game-a-terrible-accident .wait>div{width:92px;display:flex;flex-direction:column;align-items:center}.game-a-terrible-accident .wait b{display:block;font:700 23px var(--title)}
+.game-a-terrible-accident .kegs{display:flex;gap:10px;align-items:flex-end;justify-content:center}
+.game-a-terrible-accident .olist{display:grid;gap:4px;text-align:left}.game-a-terrible-accident .olist>div{display:flex;align-items:center;gap:12px}.game-a-terrible-accident .olist b{font:900 34px var(--title)}.game-a-terrible-accident .olist i{font-size:26px}
+.game-a-terrible-accident .matches{display:flex;gap:0;align-items:flex-end;justify-content:center}
+.game-a-terrible-accident :is(.matches,.kegs,.windows,.opened) svg{flex:none}
+.game-a-terrible-accident .facts .matches{flex:none;padding-right:8px}
+.game-a-terrible-accident .found{display:flex;align-items:center;gap:14px}
+.game-a-terrible-accident .facts{display:flex;align-items:center;justify-content:center;gap:13px;text-align:left;padding:0 10px;text-wrap:balance}.game-a-terrible-accident .low .matches{display:inline-flex}
+.game-a-terrible-accident .began{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;font-size:22px}.game-a-terrible-accident .chipf{display:inline-flex;align-items:center;gap:5px}.game-a-terrible-accident .chipf b{font:900 26px var(--title)}
+.game-a-terrible-accident .signs{display:flex;gap:14px;justify-content:center;margin-top:6px}
+.game-a-terrible-accident .signs.low{position:absolute;left:962px;top:744px;width:424px}
+.game-a-terrible-accident .sign{min-height:48px;padding:6px 20px;border:2.5px solid var(--ink);border-radius:3px;background:#3e2a24;color:#e9e4cf;font:700 22px var(--title);box-shadow:inset 0 0 0 3px #3e2a24,inset 0 0 0 4.5px #a67b52,2px 4px 0 rgba(11,16,34,.45)}
+.game-a-terrible-accident .sign:hover{background:#6b4a35}.game-a-terrible-accident .sign:active{translate:1px 3px}
+.game-a-terrible-accident .sheet{position:absolute}.game-a-terrible-accident .sheet>svg{position:absolute;left:0;top:0}
+.game-a-terrible-accident .words{position:absolute;inset:14px 20px 20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
+
+/* marks on the map */
+.game-a-terrible-accident .chip{position:absolute;right:-9px;top:-7px;display:block;width:28px;height:28px}.game-a-terrible-accident .chip svg{width:100%;height:100%;display:block}
+.game-a-terrible-accident .did .chip{right:-20px;top:16px;width:36px;height:36px}
+.game-a-terrible-accident .ring{animation:ata-ring 1.5s ease-in-out infinite;transform-origin:47% 55%}@keyframes ata-ring{50%{opacity:.55}}
+.game-a-terrible-accident .opened{display:flex;align-items:center;gap:16px;text-align:left}
+.game-a-terrible-accident .slips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.game-a-terrible-accident .slip{display:flex;align-items:center;gap:7px;padding:3px 9px;background:#fbf6e3;border:1.6px solid var(--ink);box-shadow:2px 3px 0 rgba(11,16,34,.3);rotate:-1.5deg}.game-a-terrible-accident .slip:nth-child(even){rotate:1.6deg}
+.game-a-terrible-accident .slip b{font:900 27px var(--title)}.game-a-terrible-accident .slip.old{background:#f3c9b4}.game-a-terrible-accident .slips.many .slip b{font-size:21px}
+.game-a-terrible-accident .late{font:700 21px var(--title);color:var(--red);border:3px solid var(--red);padding:3px 10px;rotate:-1.5deg;white-space:nowrap}
+.game-a-terrible-accident .card{cursor:pointer}.game-a-terrible-accident .caption{position:absolute;left:36px;top:412px;width:774px;height:102px;display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance;font-family:var(--title);font-weight:700;line-height:1.14}
+.game-a-terrible-accident .hint{position:absolute;left:190px;top:692px;width:1060px;text-align:center;font:700 31px var(--title);color:#e9e4cf;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}
+.game-a-terrible-accident .two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:6px}.game-a-terrible-accident .two>div{display:flex;flex-direction:column;align-items:center;gap:5px}.game-a-terrible-accident .two b{font:900 32px var(--title)}.game-a-terrible-accident .two i{font-size:23px;text-wrap:balance}
+
+/* the desk */
+.game-a-terrible-accident .env{transform-origin:50% 60%}.game-a-terrible-accident .tag{text-align:center}.game-a-terrible-accident .tag .who{padding:5px 20px 6px 14px;background:#efe6cb;border:2px solid var(--ink);box-shadow:3px 4px 0 rgba(11,16,34,.45)}
+.game-a-terrible-accident .quill{position:absolute;left:128px;top:16px;animation:ata-write 1.5s ease-in-out calc(var(--i)*-.37s) infinite}
+@keyframes ata-write{0%,100%{transform:translate(-26px,2px) rotate(-3deg)}20%{transform:translate(-14px,-3px) rotate(3deg)}40%{transform:translate(-4px,3px) rotate(-3deg)}60%{transform:translate(8px,-2px) rotate(4deg)}80%{transform:translate(18px,3px)}}
+
+/* the court */
+.game-a-terrible-accident .boxname{position:absolute;top:728px;text-align:center;font-family:var(--title);font-weight:900;color:#e9e4cf;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;white-space:nowrap}
+.game-a-terrible-accident .courtspot{position:absolute;left:-200px;top:-100px;width:1840px;height:1050px;z-index:1;background:radial-gradient(ellipse 330px 460px at 425px 520px,rgba(255,240,200,.1) 0 40%,rgba(8,10,26,.72) 100%)}.game-a-terrible-accident .court>:is(.sheet,.gavel){z-index:5}.game-a-terrible-accident .dock{z-index:3}.game-a-terrible-accident .accused{z-index:2}.game-a-terrible-accident .verdict{z-index:9}.game-a-terrible-accident .torn{z-index:6}.game-a-terrible-accident .bcard{z-index:4}
+.game-a-terrible-accident .vacant{position:absolute;left:120px;top:566px;width:210px;text-align:center;z-index:4;font:900 28px/44px var(--title);letter-spacing:3px;background:#efe6cb;border:2.5px solid var(--ink);rotate:-2deg;box-shadow:2px 4px 0 rgba(11,16,34,.5)}
+.game-a-terrible-accident .shiver{animation:ata-panic .16s linear infinite;transform-origin:60% 90%}
+.game-a-terrible-accident .torn.hidden-one{z-index:7}.game-a-terrible-accident .secret{position:absolute;left:34px;top:-5px;padding:1px 9px 2px;font:900 19px/1.1 var(--title);color:#fff3c9;background:var(--red);border:2px solid var(--ink);rotate:-3deg;white-space:nowrap;box-shadow:2px 3px 0 rgba(11,16,34,.4)}
+
+/* confession, stashes and the quay */
+.game-a-terrible-accident .deeds{display:grid;gap:7px;width:100%;align-content:start;height:206px;margin-bottom:auto}.game-a-terrible-accident .deeds>div{display:flex;align-items:center;text-align:left;padding-left:4px;border-left:5px solid transparent}
+.game-a-terrible-accident .deeds .who{font-size:24px;margin-right:7px}.game-a-terrible-accident .deed{font-family:var(--body);white-space:nowrap}
+.game-a-terrible-accident .deeds .strike .deed{color:var(--red);font-weight:700}
+.game-a-terrible-accident .confess{width:620px;height:360px}.game-a-terrible-accident .face{position:absolute;left:150px;top:0}.game-a-terrible-accident .brand{position:absolute;left:0;top:210px}
+.game-a-terrible-accident .chest{z-index:12}.game-a-terrible-accident .rattle{animation:ata-panic .22s linear .8s 5}
+.game-a-terrible-accident .place-no{position:absolute;right:0;bottom:6px;font:900 28px var(--title);color:var(--red)}
+.game-a-terrible-accident .rank{width:100%;text-align:left}.game-a-terrible-accident .gold{display:flex;align-items:center;gap:8px;width:100%;padding-left:4px}.game-a-terrible-accident .gold b{font:900 50px/1 var(--title)}
+.game-a-terrible-accident .books{position:absolute;top:669px;width:276px;text-align:center;font:700 21px/23.5px var(--body);color:#fff8e2;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+@media(prefers-reduced-motion:reduce){.game-a-terrible-accident *{animation:none!important}}
