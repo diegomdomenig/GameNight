@@ -1,0 +1,50 @@
+/* The Cat Decides, the shared table */
+.game-the-cat-decides{position:absolute;inset:0;overflow:hidden;background:#3B1E34;color:#3B1E34;font-family:Rockwell,"American Typewriter",Georgia,serif;font-weight:700}
+.game-the-cat-decides .room{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.game-the-cat-decides .back,.game-the-cat-decides .back svg{position:absolute;inset:0;width:100%;height:100%}
+.game-the-cat-decides .glow{position:absolute;left:-6%;top:-22%;width:46%;height:76%;background:radial-gradient(closest-side,rgba(255,196,92,.5),rgba(240,170,70,.16) 55%,transparent);animation:tcd-fire 2.6s ease-in-out infinite alternate}
+@keyframes tcd-fire{0%{opacity:.35}30%{opacity:.75}55%{opacity:.5}80%{opacity:.95}100%{opacity:.6}}
+.game-the-cat-decides .fig,.game-the-cat-decides .card,.game-the-cat-decides .info,.game-the-cat-decides .cat,.game-the-cat-decides .sign{position:absolute}
+
+/* cushions */
+.game-the-cat-decides .card{width:118px;height:118px;margin:-59px 0 0 -59px;transition:scale .35s cubic-bezier(.3,1.5,.5,1),filter .3s}
+.game-the-cat-decides .face{position:absolute;inset:0}
+.game-the-cat-decides .empty{position:absolute;inset:12px;border:5px dashed #F5E9CF;border-radius:20px;background:rgba(59,30,52,.45);opacity:0}
+.game-the-cat-decides .wait .empty{animation:tcd-wait 1.1s ease-in-out infinite alternate}
+@keyframes tcd-wait{from{opacity:.45;scale:.94}to{opacity:1;scale:1.03}}
+.game-the-cat-decides .card.best{scale:1.26;z-index:3}
+.game-the-cat-decides .card.dim{filter:brightness(.72)}
+.game-the-cat-decides .bell{position:absolute;left:50%;top:-52px;margin-left:-31px;transform-origin:50% 5%;opacity:0;transition:opacity .2s}
+.game-the-cat-decides .best .bell{opacity:1}
+
+/* the cat stands on its feet: the element is the spot on the rug */
+.game-the-cat-decides .cat{width:0;height:0}
+.game-the-cat-decides .cat .body{position:absolute;width:178px;height:178px;left:-89px;top:-167px;transform-origin:50% 94%}
+.game-the-cat-decides .cat.air{z-index:6}
+.game-the-cat-decides .cat.gone{visibility:hidden}
+.game-the-cat-decides .fly{position:absolute;left:0;top:0;width:90px;height:90px;z-index:9}
+
+/* name, laps, cards left */
+.game-the-cat-decides .info{width:276px;margin-left:-138px;transition:translate .4s}
+.game-the-cat-decides .plate{display:flex;align-items:center;gap:8px;height:50px;padding:0 12px;box-sizing:border-box;background:#F5E9CF;border:3px solid #3B1E34;border-radius:9px 7px 10px 6px;box-shadow:3px 4px 0 rgba(59,30,52,.75),inset 0 0 0 3px #F5E9CF,inset 0 0 0 4.5px #DCC79C}
+.game-the-cat-decides .plate.lead{background:#F0C469;box-shadow:3px 4px 0 rgba(59,30,52,.75),inset 0 0 0 3px #F0C469,inset 0 0 0 4.5px #A86A1E}
+.game-the-cat-decides .who{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.game-the-cat-decides .who svg{flex:none}
+.game-the-cat-decides .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:30px;line-height:40px;padding-top:5px}
+.game-the-cat-decides .score{display:flex;align-items:center;gap:7px;flex:none}
+.game-the-cat-decides .num{font-size:38px;line-height:44px;padding-top:6px;min-width:22px;text-align:center}
+.game-the-cat-decides .left{margin:7px 0 0 2px}
+.game-the-cat-decides .i2{width:184px;margin-left:-92px}
+.game-the-cat-decides .i2 .plate{flex-direction:column;align-items:stretch;height:98px;gap:0;padding:6px 12px}
+.game-the-cat-decides .i2 .who{flex:none;height:40px}
+.game-the-cat-decides .i2 .score{justify-content:center}
+.game-the-cat-decides .i2 .left{margin:8px 0 0 8px}
+/* the result bar lies over the bottom of the table */
+.game-the-cat-decides .over .left{visibility:hidden}
+.game-the-cat-decides .over .i0{translate:0 -62px}
+
+/* the sampler on the wall */
+.game-the-cat-decides .sign{width:350px;height:92px;margin:-46px 0 0 -175px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.game-the-cat-decides .small{font-size:23px;line-height:25px;color:#7F2C22}
+.game-the-cat-decides .big{width:100%;max-height:68px;font-size:34px;line-height:1;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.game-the-cat-decides *{animation:none!important;transition:none!important}.game-the-cat-decides .wait .empty{opacity:1}}

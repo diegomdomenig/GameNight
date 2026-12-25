@@ -1,0 +1,68 @@
+/* The Last Dumpling, the private phone: a dark kitchen, a lamp top left, wood trays and brush lettering. */
+.game-the-last-dumpling{--ink:#1b1a24;--night:#0c2a33;--amber:#f2a93b;--glow:#ffd987;--red:#d8412a;--dough:#fbeccb;--shade:#e3bd86;--bamboo:#dcab58;
+  position:relative;overflow:hidden;height:calc(100dvh - 46px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;
+  background:var(--night);color:var(--dough);font:700 19px/1.2 Rockwell,'Gill Sans','Roboto Slab',Georgia,serif}
+.game-the-last-dumpling svg{display:block}
+.game-the-last-dumpling p{margin:0;text-align:center;text-wrap:balance}
+.game-the-last-dumpling button{appearance:none;margin:0;padding:0;font:inherit;color:var(--ink);border:3px solid var(--ink);background:var(--dough);box-shadow:3px 4px 0 var(--ink);transition:transform .15s,background .15s}
+.game-the-last-dumpling button:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
+.game-the-last-dumpling button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.game-the-last-dumpling .scene{position:absolute;inset:0;pointer-events:none}
+.game-the-last-dumpling .scene>svg{width:100%;height:100%}
+.game-the-last-dumpling[data-screen=cook] .scene,.game-the-last-dumpling[data-screen=grab] .scene{bottom:-210px}
+.game-the-last-dumpling .top{position:relative;flex:none;display:flex;justify-content:space-between;padding:7px 14px;font-size:17px;background:var(--ink);color:var(--glow)}
+.game-the-last-dumpling .page{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:clamp(7px,1.5dvh,16px);width:100%;max-width:440px;margin:0 auto;padding:clamp(10px,2dvh,22px) 14px 16px;box-sizing:border-box}
+.game-the-last-dumpling .brush svg{height:100%;width:auto;max-width:100%}
+.game-the-last-dumpling .title{flex:none;width:100%}
+.game-the-last-dumpling .title svg{height:clamp(42px,7.5dvh,58px);margin:0 auto}
+.game-the-last-dumpling .big{height:clamp(84px,15dvh,130px)}
+.game-the-last-dumpling .name{white-space:normal;display:inline-flex;align-items:center;gap:8px;min-width:0}
+.game-the-last-dumpling .name svg{flex:none}
+.game-the-last-dumpling .name b{overflow-wrap:anywhere}
+.game-the-last-dumpling .say,.game-the-last-dumpling .who{font-size:23px}
+.game-the-last-dumpling .soft{color:var(--glow)}
+
+/* the cook */
+.game-the-last-dumpling .secret{flex:1 1 130px;min-height:130px;width:100%;display:flex;align-items:center;justify-content:center;gap:16px}
+.game-the-last-dumpling .pot svg{width:clamp(130px,42vw,190px);height:auto}
+.game-the-last-dumpling .secret .pot{padding-top:34px}
+.game-the-last-dumpling .truth{display:grid;justify-items:center;gap:2px}
+.game-the-last-dumpling .ask{font-size:22px}
+.game-the-last-dumpling .ask small{display:block;font-size:18px;color:var(--glow)}
+.game-the-last-dumpling .nums{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%}
+.game-the-last-dumpling .num{width:calc((100% - 27px)/4);height:clamp(56px,9.4dvh,80px);display:grid;place-items:center;border-radius:48% 52% 44% 46%/58% 56% 44% 42%;background:linear-gradient(150deg,var(--dough) 62%,var(--shade) 63%)}
+.game-the-last-dumpling .num svg{height:38px;width:auto}
+.game-the-last-dumpling .num[aria-pressed=true]{background:var(--amber);transform:translateY(-4px)}
+.game-the-last-dumpling .go{flex:none;width:100%;height:clamp(60px,10dvh,78px);display:grid;place-items:center;background:var(--red);color:var(--dough);font-size:23px;border-radius:6px 9px 7px 10px}
+.game-the-last-dumpling .go svg{height:46px;width:auto}
+.game-the-last-dumpling .go:disabled{background:#17454d;color:var(--dough);box-shadow:none;transform:none}
+
+/* everybody else, while the cook peeks */
+.game-the-last-dumpling .is-wait{justify-content:center;gap:24px;padding-bottom:24dvh}
+.game-the-last-dumpling .who{display:grid;justify-items:center;gap:8px}
+.game-the-last-dumpling .who .name{font-size:30px}
+.game-the-last-dumpling .large{padding-top:60px}
+.game-the-last-dumpling .large svg{width:min(56vw,30dvh,240px)}
+
+/* the grab */
+.game-the-last-dumpling .said{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%;box-sizing:border-box;padding:4px 16px;background:var(--red);border:3px solid var(--ink);border-radius:6px 9px 7px 10px;box-shadow:3px 4px 0 var(--ink);font-size:22px}
+.game-the-last-dumpling .claim{flex:none;height:clamp(48px,8.5dvh,68px)}
+.game-the-last-dumpling .really{flex:none;display:flex;align-items:center;gap:6px;padding-left:12px;border-left:3px solid var(--ink);color:var(--glow)}
+.game-the-last-dumpling .note{flex:none;font-size:19px;color:var(--glow);white-space:nowrap}
+.game-the-last-dumpling .rows{flex:1;min-height:0;width:100%;display:grid;grid-auto-rows:minmax(0,1fr);gap:clamp(8px,1.3dvh,12px)}
+.game-the-last-dumpling .row{display:flex;align-items:center;min-height:52px;overflow:hidden;border-radius:9px 7px 10px 6px;background:linear-gradient(#e9bf72 0 4px,transparent 4px),repeating-linear-gradient(90deg,transparent 0 46px,#a87430 46px 48px),var(--bamboo)}
+.game-the-last-dumpling .row .n{flex:none;width:62px;align-self:stretch;display:grid;place-items:center;background:var(--dough);border-right:3px solid var(--ink)}
+.game-the-last-dumpling .row .n svg{height:42px;width:auto}
+.game-the-last-dumpling .row .d{flex:1;display:flex;gap:2px;padding:0 8px}
+.game-the-last-dumpling .row .d svg{width:calc((100% - 8px)/5);max-width:56px;height:auto}
+.game-the-last-dumpling .row[aria-pressed=true]{background:var(--red);transform:translateX(5px)}
+.game-the-last-dumpling .row[aria-pressed=true] .n{background:var(--glow)}
+.game-the-last-dumpling .chosen .row[aria-pressed=false]{filter:brightness(.62)}
+
+/* the reveal happens on the table */
+.game-the-last-dumpling .fist{flex:1;min-height:0;width:100%;margin-bottom:-22px;display:flex;justify-content:center;align-items:flex-end}
+.game-the-last-dumpling .fist svg{height:100%;max-height:440px;width:auto;max-width:100%;animation:tldp-up .4s cubic-bezier(.2,.8,.3,1.1)}
+.game-the-last-dumpling .is-eat,.game-the-last-dumpling .is-end{justify-content:center;padding-bottom:24dvh}
+.game-the-last-dumpling .bowl svg{width:min(62vw,34dvh,270px);height:auto;animation:tldp-up .4s cubic-bezier(.2,.8,.3,1.1)}
+@keyframes tldp-up{from{transform:translateY(60px)}}
+@media (prefers-reduced-motion:reduce){.game-the-last-dumpling *{animation:none!important;transition:none!important}}

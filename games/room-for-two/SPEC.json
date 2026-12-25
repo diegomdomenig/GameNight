@@ -1,0 +1,36 @@
+{
+ "slug": "room-for-two",
+ "title": "Room for Two",
+ "tagline": "The ark only takes pairs. Think like exactly one other person at this table.",
+ "genre": "think alike",
+ "mode": "competitive",
+ "energy": "loud",
+ "minutes": "10 to 15 min",
+ "order": 0.2,
+ "howToPlay": [
+  "Everybody gets the same silly question and secretly writes a short answer.",
+  "If exactly two of you wrote the same thing, you both get on the ark: one point each.",
+  "Alone? Left in the rain. Three or four the same? Too heavy, and nobody boards.",
+  "Twelve questions. Most points wins."
+ ],
+ "rules": [
+  "12 rounds. Each round the table shows one question from the deck, never repeated in a game.",
+  "Everybody types a short answer (up to 24 characters) on their phone, about 45 s. No talking about answers until the reveal.",
+  "Answers are compared ignoring capitals, punctuation, spaces, accents, a leading a/an/the, and a simple plural s.",
+  "The four answers are shown. An answer given by exactly two players scores 1 point for each of the two. There can be two pairs in one round. Any other answer scores nothing.",
+  "Before scoring there is a short step: 'Same thing?' On any phone a player can propose that two different answers mean the same (sofa and couch). It counts if at least three of the four agree. A step nobody uses passes by itself after a few seconds.",
+  "A missing answer scores nothing and matches nobody.",
+  "Most points after 12 questions wins. Ties share the win: 'there was room for you both'."
+ ],
+ "constants": {
+  "ROUNDS": 12,
+  "POINTS": 1
+ },
+ "example": "'Something you should never put in a dishwasher.' Ana: cat. Ben: a cat. Cleo: phone. Dov: knife. Ana and Ben board. If Cleo had also said cat, all three would sink the gangplank and nobody would board.",
+ "data": "Write at least 150 original questions. Each has several tempting obvious answers (not one, or all four match; not fifty, or nobody does), is funny, short, needs no special knowledge and suits both a 20-year-old and a 60-year-old. With each, store 5 to 7 plausible answers with weights for the robot players. No brands, celebrities, or quotations.",
+ "watch": "In simulation about half the rounds should board at least one pair.",
+ "art": "A rainy cut-paper picture book: layered torn paper, visible paper grain and soft shadows between layers. A plump patched wooden ark with a gangplank, big stylised rain, rising blue paper waves, a tired harbour clerk with a clipboard and an umbrella (our own character, a heron). Each player is a pair-less animal of our own drawing (for example a badger, a flamingo, a tortoise, a yak), carrying a suitcase with their answer written on it. Rain blues and slate with mustard, coral and moss. Lettering cut from paper. The reveal: suitcases flip open one by one, matching pairs link arms and walk up the gangplank, loners get rained on, crowds make the plank bend and drop them all with a splash. The ark's windows fill with the points.",
+ "simplicity": "The family finds the other games too complicated. This one has ONE rule and ONE choice per round, the same every round. Add no other mechanic, power, currency, special round, role or exception. When in doubt, leave it out. A newcomer must understand it from three sentences and play the first round correctly.",
+ "players": "exactly 4 adults, 20 to 60",
+ "originality": "All names, words, characters and drawings are our own. No likeness to existing published games, films, cartoons or brands."
+}

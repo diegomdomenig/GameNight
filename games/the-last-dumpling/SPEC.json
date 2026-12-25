@@ -1,0 +1,40 @@
+{
+ "slug": "the-last-dumpling",
+ "title": "The Last Dumpling",
+ "tagline": "There are never quite enough dumplings. Grab your share, but don't be the greediest.",
+ "genre": "bluffing",
+ "mode": "competitive",
+ "energy": "lively",
+ "minutes": "10 to 15 min",
+ "order": 0.1,
+ "howToPlay": [
+  "Dumplings hide under a lid. One player, the cook, peeks and tells everybody how many there are. The cook may lie.",
+  "Talk it over, then everybody secretly grabs 1 to 5.",
+  "Enough for all? Everybody eats what they grabbed. Too few? The greediest gets nothing, and the others still eat.",
+  "Everybody cooks three times. Most dumplings eaten wins."
+ ],
+ "rules": [
+  "12 rounds. The cook passes round the table, so each player cooks 3 times. The first cook is random.",
+  "Each round the rules pick 8 to 14 dumplings at random. Only the cook's phone shows the true number.",
+  "The cook taps a number from 8 to 14 to announce. The table shows it as the cook's claim. The truth stays secret until the reveal.",
+  "Talk (about 45 s, ends early when all four have grabbed). During the talk every player, the cook too, secretly picks 1 to 5 and may change it until all four are in.",
+  "Reveal: hands come down together with their numbers, then the lid lifts and the dumplings are counted. If the total grabbed is no more than the dumplings, everybody eats what they grabbed. If it is more, whoever grabbed the most eats nothing (all of them, if several tie for most) and everybody else eats what they grabbed.",
+  "Leftover dumplings go to the family dog. They have no effect.",
+  "Most dumplings eaten after 12 rounds wins. Ties share the win."
+ ],
+ "constants": {
+  "ROUNDS": 12,
+  "MIN": 8,
+  "MAX": 14,
+  "GRAB": [
+   1,
+   5
+  ]
+ },
+ "example": "There are 9. Cook Ana says 'Only eight!'. Ana grabs 3, Ben 2, Cleo 1, Dov 2: 8 in all, so everybody eats. Had Dov grabbed 4, that would be 10: too many, so Dov eats nothing and Ana 3, Ben 2 and Cleo 1 still eat.",
+ "watch": "Tune MIN, MAX and GRAB only, so that lying as cook is sometimes good and sometimes backfires, and no single number is always the best grab.",
+ "art": "A steamy night-time dumpling kitchen seen from above and slightly in front: a huge round wooden table, a bamboo steamer with a lid in the middle, four pairs of greedy hands with chopsticks coming in from the four sides, a hopeful fat dog under the edge. Deep teal night, warm lamp amber, vermilion, cream dough. Brush-and-ink outlines with flat gouache colour. Each dumpling has a slightly different worried little face. Lettering like a hand-painted shop sign. The reveal: hands slam down, steam bursts, the lid lifts, dumplings are counted one by one, and the greediest gets an empty bowl.",
+ "simplicity": "The family finds the other games too complicated. This one has ONE rule and ONE choice per round, the same every round. Add no other mechanic, power, currency, special round, role or exception. When in doubt, leave it out. A newcomer must understand it from three sentences and play the first round correctly.",
+ "players": "exactly 4 adults, 20 to 60",
+ "originality": "All names, words, characters and drawings are our own. No likeness to existing published games, films, cartoons or brands."
+}

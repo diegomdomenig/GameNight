@@ -1,0 +1,17 @@
+{
+  "slug": "room-for-two",
+  "title": "Room for Two",
+  "tagline": "The ark only takes pairs. Think like exactly one other person at this table.",
+  "genre": "think alike",
+  "mode": "competitive",
+  "energy": "loud",
+  "minutes": "10 to 15 min",
+  "order": 0.2,
+  "colors": { "bg": "#2F4A5E", "ink": "#F5EDDC", "accent": "#E3AC3A" },
+  "howToPlay": [
+    "Everybody gets the same silly question and secretly writes a short answer.",
+    "If exactly two of you wrote the same thing, you both get on the ark: one point each.",
+    "Alone? Left in the rain. Three or four the same? Too heavy, and nobody boards.",
+    "Twelve questions. Most points wins."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "the-cat-decides",
+ "title": "The Cat Decides",
+ "tagline": "Call the cat to your lap. If two of you call equally loudly, it ignores you both.",
+ "genre": "card game",
+ "mode": "competitive",
+ "energy": "lively",
+ "minutes": "10 to 15 min",
+ "order": 0.3,
+ "howToPlay": [
+  "Everybody holds the same cards, 1 to 7. Each round, all secretly play one.",
+  "The highest number calls the cat one step towards its player. But equal numbers cancel out!",
+  "Two steps from the middle is your lap: 1 point. Then the cat goes back to the middle.",
+  "Played cards are gone until all seven are used. After three hands, most laps wins. A tie? Whoever's lap the cat sat on last wins."
+ ],
+ "rules": [
+  "3 hands of 7 rounds. At the start of a hand everybody has the cards 1 to 7. A played card is out until the next hand. Played cards lie face up in front of their owner, so everybody can see what each player has left.",
+  "The four players sit on the four sides of a square rug. The cat starts in the middle.",
+  "Each round (about 30 s, talking and threatening allowed) everybody secretly picks one card. They are turned over together.",
+  "Any number played by two or more players is cancelled. The highest number left calls the cat one step towards that player's side. If all are cancelled the cat yawns and stays.",
+  "A step towards one player is a step away from the player opposite. When the cat is 2 steps towards a player it jumps onto that lap: 1 point, then it walks back to the middle.",
+  "The cat keeps its place between hands.",
+  "The last card of a hand is played automatically, since there is no choice.",
+  "Most laps after 3 hands wins. If tied, the tied player whose lap the cat sat on most recently wins. If nobody ever got the cat, the four share the win and the cat wins too."
+ ],
+ "constants": {
+  "CARDS": 7,
+  "HANDS": 3,
+  "STEPS": 2
+ },
+ "example": "Ana plays 7, Ben 7, Cleo 5, Dov 2. The sevens cancel out, so Cleo's 5 is the highest and the cat takes a step towards Cleo. If the cat was already one step towards Cleo, it jumps onto Cleo's lap for 1 point.",
+ "watch": "Tune CARDS, HANDS and STEPS only. About 4 laps a game, no best fixed order of cards.",
+ "art": "A cosy evening sitting room seen from above at a tilt: a square patterned wool rug with the steps woven into it, four different armchairs on the four sides (each with knees and a lap of our own drawn people), a fireplace glow from the upper left, clutter at the edges. One enormous, haughty, long-haired grey cat of our own design with many poses: sitting, walking, ignoring, yawning, jumping, curled up on a lap. Woodblock-print look: limited inks of plum, ochre, brick, sage and cream, visible grain and slight misregistration. Cards are embroidered cushions or tins with big numbers. The reveal: cards flip together, equal ones get crossed out and slump, the highest one rings a little bell, and the cat considers it for a moment before moving.",
+ "simplicity": "The family finds the other games too complicated. This one has ONE rule and ONE choice per round, the same every round. Add no other mechanic, power, currency, special round, role or exception. When in doubt, leave it out. A newcomer must understand it from three sentences and play the first round correctly.",
+ "players": "exactly 4 adults, 20 to 60",
+ "originality": "All names, words, characters and drawings are our own. No likeness to existing published games, films, cartoons or brands."
+}

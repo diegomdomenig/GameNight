@@ -1,0 +1,66 @@
+.game-room-for-two{background:linear-gradient(#536b7a 0 50%,#1d4257 50%);color:#22303c;font-family:Futura,'Avenir Next','Trebuchet MS',sans-serif}
+.game-room-for-two .world{position:absolute;left:0;top:0;height:848px;transform-origin:0 0;overflow:hidden}
+.game-room-for-two .world>*{position:absolute;left:0;top:0;transform-origin:0 0}
+.game-room-for-two svg{display:block}
+.game-room-for-two .bg,.game-room-for-two .fore{width:100%;height:848px}
+.game-room-for-two .bg svg,.game-room-for-two .fore svg{width:100%;height:100%}
+.game-room-for-two .fore{z-index:3}
+.game-room-for-two .ark{z-index:1;width:505px;animation:rft-float 5s ease-in-out infinite}
+.game-room-for-two .plank{z-index:4;width:225px;clip-path:inset(0 0 100% 60%);transition:clip-path .45s ease-in}
+.game-room-for-two .plank.on{clip-path:inset(-10% -10% -10% -10%)}
+.game-room-for-two .heron{z-index:2;width:200px}
+.game-room-for-two .rain{z-index:5;inset:0;overflow:hidden;pointer-events:none;opacity:.6}
+.game-room-for-two .fall{position:absolute;left:0;top:-848px;width:calc(100% + 212px);animation:rft-rain 2.6s linear infinite;will-change:transform}
+.game-room-for-two .fall svg{width:100%;height:848px}
+.game-room-for-two .fall svg:first-child{transform:translateX(0)}
+.game-room-for-two .fall svg:last-child{transform:translateX(-212px)}
+
+.game-room-for-two .sign{z-index:10;width:850px;height:217px}
+.game-room-for-two .cap{z-index:11;width:820px;height:94px;opacity:0;transition:opacity .25s}
+.game-room-for-two .cap.on{opacity:1}
+.game-room-for-two .sign svg,.game-room-for-two .cap svg{position:absolute;inset:0;width:100%;height:100%}
+.game-room-for-two .say{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.game-room-for-two .sign .say{padding:14px 48px 20px;gap:4px}
+.game-room-for-two .sign small{font-size:25px;font-weight:500;color:#3f5968}
+.game-room-for-two .sign strong{font-weight:700;line-height:1.1;text-wrap:balance}
+.game-room-for-two .cap .say{padding-bottom:4px}
+.game-room-for-two .cap span{font-weight:700;white-space:nowrap}
+.game-room-for-two .duel{display:flex;align-items:center;justify-content:center;gap:26px;height:122px}
+.game-room-for-two .duel b{font:400 58px/1.02 'Marker Felt','Chalkboard SE','Comic Sans MS',cursive;max-width:345px;text-wrap:balance}
+.game-room-for-two .duel i{font-style:normal;font-weight:700;font-size:64px;color:#b8452f}
+
+.game-room-for-two .fig{z-index:5;width:205px;transition:transform .7s cubic-bezier(.4,0,.3,1),opacity .3s}
+.game-room-for-two .fig .in{transform-origin:50% 96%}
+.game-room-for-two .fig.busy .in{animation:rft-think 1.7s ease-in-out infinite}
+.game-room-for-two .fig.win .in{animation:rft-hop .7s ease-in-out infinite}
+.game-room-for-two .fig.gone{opacity:0;transition:transform .45s cubic-bezier(.6,0,.9,.6),opacity .1s .38s}
+.game-room-for-two .box{z-index:6;width:214px;opacity:0;margin-top:-190px;transition:transform .5s,margin-top .32s cubic-bezier(.5,0,.9,.6),opacity .15s}
+.game-room-for-two .box.on{opacity:1;margin-top:0}
+.game-room-for-two .box .in{transform-origin:50% 95%}
+.game-room-for-two .tag{z-index:9;width:200px;height:38px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .5s}
+.game-room-for-two .tag::before{content:"";position:absolute;inset:0 6px;z-index:-1;background:#f5ecd9;clip-path:polygon(1% 8%,30% 2%,62% 7%,99% 0,98% 52%,100% 94%,66% 98%,33% 93%,0 100%,2% 50%)}
+.game-room-for-two .tag.need::before,.game-room-for-two .tag.gold::before{background:#f2c044}
+.game-room-for-two .tag span{font-size:25px;font-weight:700;max-width:138px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.game-room-for-two .tag svg{flex:none}
+.game-room-for-two .cloud{z-index:7;width:165px;opacity:0;margin-top:-60px;transition:opacity .35s,margin-top .5s cubic-bezier(.3,1.4,.5,1)}
+.game-room-for-two .cloud.on{opacity:1;margin-top:0}
+.game-room-for-two .swim{z-index:7;width:126px;height:140px;opacity:0;transition:opacity .15s .36s}
+.game-room-for-two .swim:not(.on){transition:none}
+.game-room-for-two .swim.on{opacity:1}
+.game-room-for-two .swim .bob{width:112px;margin:0 7px;animation:rft-float 1.6s ease-in-out infinite}
+.game-room-for-two .swim>svg{position:absolute;left:-8px;bottom:-14px;width:142px}
+.game-room-for-two .note{z-index:9;min-width:100px;padding:6px 14px 8px;text-align:center;font-size:32px;font-weight:700;background:#f5ecd9;clip-path:polygon(2% 6%,50% 0,99% 5%,97% 50%,100% 94%,55% 100%,0 95%,3% 50%);opacity:0;transition:opacity .2s}
+.game-room-for-two .note.on{opacity:1}
+.game-room-for-two .note[data-say=yes]{background:#cfe0a4}
+.game-room-for-two .note[data-say=no]{background:#f2b3a2}
+.game-room-for-two .ahead{z-index:4;width:100px;height:32px;line-height:30px;text-align:center;font-size:24px;font-weight:700;background:#f2c044;clip-path:polygon(2% 8%,50% 0,99% 6%,97% 50%,100% 92%,55% 100%,0 95%,3% 50%);opacity:0;transition:opacity .3s}
+.game-room-for-two .ahead.on{opacity:1}
+.game-room-for-two .plus{z-index:9;width:90px;height:62px;line-height:58px;text-align:center;font-size:44px;font-weight:700;background:#f2c044;clip-path:polygon(3% 8%,50% 0,98% 6%,96% 50%,100% 93%,55% 100%,0 95%,4% 50%);opacity:0}
+.game-room-for-two .plus.on{opacity:1;animation:rft-plus .5s cubic-bezier(.3,1.6,.5,1)}
+
+@keyframes rft-float{50%{margin-top:6px}}
+@keyframes rft-think{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+@keyframes rft-hop{50%{transform:translateY(-22px)}}
+@keyframes rft-rain{to{transform:translate(-212px,848px)}}
+@keyframes rft-plus{from{opacity:0;margin-top:70px}to{opacity:1;margin-top:0}}
+@media (prefers-reduced-motion:reduce){.game-room-for-two *{animation:none!important;transition:none!important}}

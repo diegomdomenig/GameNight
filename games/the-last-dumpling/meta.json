@@ -1,0 +1,21 @@
+{
+  "slug": "the-last-dumpling",
+  "title": "The Last Dumpling",
+  "tagline": "There are never quite enough dumplings. Grab your share, but don't be the greediest.",
+  "genre": "bluffing",
+  "mode": "competitive",
+  "energy": "lively",
+  "minutes": "10 to 15 min",
+  "order": 0.1,
+  "colors": {
+    "bg": "#0E2A33",
+    "ink": "#F6E7C8",
+    "accent": "#E4472B"
+  },
+  "howToPlay": [
+    "Dumplings hide under a lid. One player, the cook, peeks and tells everybody how many there are. The cook may lie.",
+    "Talk it over, then everybody secretly grabs 1 to 5.",
+    "Enough for all? Everybody eats what they grabbed. Too few? The greediest gets nothing, and the others still eat.",
+    "Everybody cooks three times. Most dumplings eaten wins."
+  ]
+}

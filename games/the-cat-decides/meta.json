@@ -1,0 +1,21 @@
+{
+  "slug": "the-cat-decides",
+  "title": "The Cat Decides",
+  "tagline": "Call the cat to your lap. If two of you call equally loudly, it ignores you both.",
+  "genre": "card game",
+  "mode": "competitive",
+  "energy": "lively",
+  "minutes": "10 to 15 min",
+  "order": 0.3,
+  "colors": {
+    "bg": "#4B2740",
+    "ink": "#F5E9CF",
+    "accent": "#D99A2B"
+  },
+  "howToPlay": [
+    "Everybody holds the same cards, 1 to 7. Each round, all secretly play one.",
+    "The highest number calls the cat one step towards its player. But equal numbers cancel out!",
+    "Two steps from the middle is your lap: 1 point. Then the cat goes back to the middle.",
+    "Played cards are gone until all seven are used. After three hands, most laps wins. A tie? Whoever's lap the cat sat on last wins."
+  ]
+}

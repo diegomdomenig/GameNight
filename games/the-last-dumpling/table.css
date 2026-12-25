@@ -1,0 +1,72 @@
+.game-the-last-dumpling{position:relative;overflow:hidden;background:#0c2a33;color:#fbeccb;font-family:Rockwell,"Gill Sans",Georgia,serif;font-weight:700;--ink:#1b1a24;--e:cubic-bezier(.3,1.5,.5,1)}
+.game-the-last-dumpling svg{display:block}
+.game-the-last-dumpling .back,.game-the-last-dumpling .back svg{position:absolute;inset:0;width:100%;height:100%}
+.game-the-last-dumpling .view{position:absolute;inset:0;overflow:hidden}
+.game-the-last-dumpling .scene{position:absolute;left:50%;top:50%}
+.game-the-last-dumpling .scene>*{position:absolute}
+
+/* the hanging sign */
+.game-the-last-dumpling .sign{left:375px;top:-8px;width:690px;height:260px}
+.game-the-last-dumpling .words{position:absolute;inset:62px 38px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;text-shadow:0 2px 0 #6b1a13}
+.game-the-last-dumpling .words>*{animation:tld-in .35s var(--e) both}
+.game-the-last-dumpling h2{display:flex;align-items:center;justify-content:center;gap:16px;font-size:44px;line-height:1.1;color:#fff8e6}.game-the-last-dumpling h2.long{font-size:35px;gap:12px}
+.game-the-last-dumpling h3{margin:0;font-size:36px;line-height:1.05;color:#ffd987}
+.game-the-last-dumpling .words p{font-size:28px;line-height:1.15;color:#fff8e6}
+.game-the-last-dumpling .words p.tight{font-size:23px}
+.game-the-last-dumpling .row{display:flex;gap:46px;align-items:center}
+.game-the-last-dumpling .pair{display:flex;align-items:center;gap:14px;font-size:28px;height:82px}
+.game-the-last-dumpling .count{min-width:84px}.game-the-last-dumpling .count i{font:700 72px/1 Rockwell,Georgia,serif;color:#ffd987}
+.game-the-last-dumpling .count.last svg{animation:tld-big .5s var(--e)}
+.game-the-last-dumpling .round{left:400px;top:246px;padding:4px 16px 5px;background:#fbeccb;color:var(--ink);border:3px solid var(--ink);border-radius:3px 6px 4px 7px;font-size:22px;transform:rotate(-2deg);box-shadow:4px 5px 0 rgba(0,0,0,.3)}
+
+/* the steamer */
+.game-the-last-dumpling .pot{left:486px;top:278px;width:520px;height:440px;transform-origin:0 0;transform:scale(.9)}
+.game-the-last-dumpling .pot>*{position:absolute;left:0;top:0}
+.game-the-last-dumpling .dump{position:absolute}
+.game-the-last-dumpling .jump{animation:tld-jump .36s var(--e)}
+.game-the-last-dumpling .lid.off{transform:translate(60px,-330px) rotate(24deg);opacity:0;transition:transform .6s cubic-bezier(.3,0,.5,1),opacity .2s .4s}
+.game-the-last-dumpling .wisp{left:110px!important;top:-90px!important;opacity:.55;pointer-events:none;animation:tld-wisp 5s ease-in-out infinite alternate}
+.game-the-last-dumpling .puff{left:-50px!important;top:-90px!important;opacity:0;pointer-events:none}
+.game-the-last-dumpling .puff.go{animation:tld-puff 1.3s ease-out}
+.game-the-last-dumpling [data-phase=hands] .pot{animation:tld-shake .28s .9s 9}
+.game-the-last-dumpling .dog{left:589px;top:662px}
+
+/* four places */
+.game-the-last-dumpling .place{width:440px;height:290px}
+.game-the-last-dumpling .top{top:158px}.game-the-last-dumpling .low{top:466px}
+.game-the-last-dumpling .left{left:0}.game-the-last-dumpling .right{right:0}
+.game-the-last-dumpling .place>*{position:absolute}
+.game-the-last-dumpling .plate{top:0;width:336px;height:78px;display:flex;align-items:center;gap:12px;padding:0 18px 0 14px;background:linear-gradient(#7f4526,#5d2e19);border:4px solid var(--ink);border-radius:8px 5px 9px 6px;box-shadow:inset 0 3px 0 rgba(255,217,135,.35),5px 7px 0 rgba(0,0,0,.32)}
+.game-the-last-dumpling .left .plate{left:16px}.game-the-last-dumpling .right .plate{right:16px}
+.game-the-last-dumpling .who{flex:1;display:flex;flex-direction:column;line-height:1.05}
+.game-the-last-dumpling .who b{font-size:30px;white-space:nowrap}.game-the-last-dumpling .who b.long{font-size:21px}
+.game-the-last-dumpling .who small{font-size:19px}
+.game-the-last-dumpling .lead .plate{background:linear-gradient(#ffc355,#e2932a);color:var(--ink)}
+.game-the-last-dumpling .waiting .plate{animation:tld-wait 1.1s ease-in-out infinite alternate}
+.game-the-last-dumpling .hat{position:absolute;top:-78px;opacity:0;transform:translateY(-40px);transition:.4s var(--e)}
+.game-the-last-dumpling .left .hat{right:2px;rotate:6deg}.game-the-last-dumpling .right .hat{left:2px;rotate:-6deg}
+.game-the-last-dumpling .cook .hat{opacity:1;transform:none}
+
+.game-the-last-dumpling .arm{top:92px;width:274px;height:187px;transition:transform .45s cubic-bezier(.4,0,.3,1)}
+.game-the-last-dumpling .left .arm{left:calc(var(--out)*-1)}.game-the-last-dumpling .right .arm{right:calc(var(--out)*-1)}
+.game-the-last-dumpling .arm svg{position:absolute;left:0;top:0;transform-origin:0 0}
+.game-the-last-dumpling .left .arm svg{transform:translate(274px,0) rotate(90deg)}.game-the-last-dumpling .right .arm svg{transform:translate(0,187px) rotate(-90deg)}
+.game-the-last-dumpling .left.eating .arm{transform:translateX(-420px)}.game-the-last-dumpling .right.eating .arm{transform:translateX(420px)}
+.game-the-last-dumpling .slam .arm svg{animation:tld-slam .32s cubic-bezier(.5,0,.8,.4)}
+.game-the-last-dumpling .bowl{top:98px;width:215px;height:183px}
+.game-the-last-dumpling .left .bowl{left:40px}.game-the-last-dumpling .right .bowl{right:40px}
+.game-the-last-dumpling .tag{top:92px;height:187px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;text-shadow:0 2px 3px #1b1a24,0 0 6px #1b1a24}
+.game-the-last-dumpling .left .tag{left:calc(290px - var(--out)*.6)}.game-the-last-dumpling .right .tag{right:calc(290px - var(--out)*.6)}
+.game-the-last-dumpling .left.eating .tag{left:276px}.game-the-last-dumpling .right.eating .tag{right:276px}
+.game-the-last-dumpling .tag>*{animation:tld-in .35s var(--e) both}
+.game-the-last-dumpling .tag b{padding:5px 14px;border:3px solid var(--ink);border-radius:5px 8px 4px 7px;text-shadow:none;box-shadow:4px 5px 0 rgba(0,0,0,.3)}
+.game-the-last-dumpling .ready{background:#fbeccb;color:var(--ink)}.game-the-last-dumpling .none{background:#94261d;color:#fff8e6;font-size:28px;rotate:-5deg}
+
+@keyframes tld-in{from{transform:scale(.5);opacity:0}}
+@keyframes tld-big{40%{transform:scale(1.35)}}
+@keyframes tld-jump{from{transform:translateY(26px) scale(.3);opacity:0}60%{transform:translateY(-22px) scale(1.12);opacity:1}}
+@keyframes tld-wisp{from{transform:translate(-14px,10px)}to{transform:translate(12px,-16px)}}
+@keyframes tld-puff{0%{transform:translateY(90px) scale(.3);opacity:0}25%{transform:none;opacity:1}100%{transform:translateY(-70px) scale(1.35);opacity:0}}
+@keyframes tld-shake{25%{translate:-4px 2px}75%{translate:4px -2px}}
+@keyframes tld-slam{from{translate:0 -50px;scale:1.2}80%{translate:0 0;scale:1}90%{translate:0 -5px}}
+@keyframes tld-wait{from{box-shadow:inset 0 3px 0 rgba(255,217,135,.35),0 0 0 3px #ffd987,0 0 10px 4px rgba(255,217,135,.5)}to{box-shadow:inset 0 3px 0 rgba(255,217,135,.35),0 0 0 7px #ffd987,0 0 34px 14px rgba(255,217,135,.8)}}
