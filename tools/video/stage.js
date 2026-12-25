@@ -49,12 +49,12 @@ function hide(...list) { for (const w of list.length ? list.map(seatOf) : [...sh
 // ---------- finding things on them ----------
 // 'text=Done talking' finds the smallest visible thing with these words; anything else is a CSS selector. {n: 2} takes the third match
 const seen = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-function find(who, what, n = 0) {
+function find(who, what, n = 0, quiet) {
   const s = shots.get(seatOf(who)); if (!s) { fail(`the screen ${who} is not shown yet`); return null; }
   const doc = s.frame.contentDocument, clean = (x) => x.replace(/\s+/g, ' ').trim().toLowerCase(); let list;
   if (what.startsWith('text=')) { const t = clean(what.slice(5)), all = [...doc.querySelectorAll('body *')].filter((e) => !/^(STYLE|SCRIPT|TITLE)$/i.test(e.tagName) && clean(e.textContent).includes(t) && seen(e)); list = all.filter((e) => !all.some((o) => o !== e && e.contains(o))); const exact = list.filter((e) => clean(e.textContent) === t); if (exact.length) list = exact; }
   else list = [...doc.querySelectorAll(what)].filter(seen);
-  if (!list[n]) { fail(`"${what}"${n ? ` number ${n + 1}` : ''} was not found on ${who === 'table' ? 'the table' : NAMES[seatOf(who)] + '’s phone'} (snap ${s.snap})`); return null; }
+  if (!list[n]) { if (!quiet) fail(`"${what}"${n ? ` number ${n + 1}` : ''} was not found on ${who === 'table' ? 'the table' : NAMES[seatOf(who)] + '’s phone'} (snap ${s.snap})`); return null; }
   return { s, el: list[n] };
 }
 const place = (s, r) => { const f = s.frame.getBoundingClientRect(), k = f.width / s.w; return { x: f.x + r.x * k, y: f.y + r.y * k, w: r.width * k, h: r.height * k }; };
@@ -74,7 +74,7 @@ const s = {
     const z = o.zoom || Math.min(3.2, 0.8 * Math.min(sh.w / r.w, sh.h / r.h)), x = Math.min(0, Math.max(sh.w - sh.w * z, sh.w / 2 - (r.x + r.w / 2) * z)), y = Math.min(0, Math.max(sh.h - sh.h * z, sh.h / 2 - (r.y + r.h / 2) * z));
     sh.frame.style.transform = `translate(${x}px,${y}px) scale(${Math.max(1, z)})`; })()); },
   // A ring around something, with an optional label. It goes away with the beat unless {stay:true}. {spot:true} darkens the rest
-  ring(who, what, label, o = {}) { if (label && typeof label === 'object') { o = label; label = null; } const go = () => { const t = aim(who, what, o); if (!t) return; const el = h('div.ring', { class: (o.spot ? 'spot ' : '') + (o.up ? 'up' : '') }, label && h('span', label)); $('over').append(el); rings.push({ el, t, pad: o.pad ?? 8, stay: o.stay }); follow(); }; busy.push(Promise.all(busy.slice()).then(go)); },
+  ring(who, what, label, o = {}) { if (label && typeof label === 'object') { o = label; label = null; } const go = () => { const t = aim(who, what, o); if (!t) return; const el = h('div.ring', { class: (o.spot ? 'spot ' : '') + (o.up ? 'up' : '') }, label && h('span', label)); $('over').append(el); rings.push({ el, t, who, what, n: o.n, pad: o.pad ?? 8, stay: o.stay }); follow(); }; busy.push(Promise.all(busy.slice()).then(go)); },
   // A finger taps a real button; the page reacts as it does in the game. await it before the next tap
   async tap(who, what, o = {}) { const p = Promise.all(busy.slice()).then(() => aim(who, what, o)); busy.push(p); const t = await p; if (!t) return; const b = boxOf(t); if (!b) return; const f = finger(), x = b.x + b.w * (o.fx ?? 0.5), y = b.y + b.h * (o.fy ?? 0.55);
     f.style.opacity = 1; f.style.transform = `translate(${x - 42}px,${y - 6}px) rotate(-12deg)`; await wait(o.travel ?? 560);
@@ -108,7 +108,8 @@ const s = {
 };
 const shotsOn = () => [...shots.values()].some((x) => x.on);
 const set = (it) => { it.box.style.transform = `translate(${it.x}px,${it.y}px) translate(-50%,-50%) rotate(${it.rotate}deg) scale(${it.scale})`; it.box.style.opacity = it.opacity; };
-function follow() { for (const r of rings) { const b = boxOf(r.t); r.el.style.display = b ? '' : 'none'; if (b) Object.assign(r.el.style, { left: b.x - r.pad + 'px', top: b.y - r.pad + 'px', width: b.w + 2 * r.pad + 'px', height: b.h + 2 * r.pad + 'px' }); } }
+// If a page draws its things anew (after a tap, say), the ring looks for the new one
+function follow() { for (const r of rings) { let b = boxOf(r.t); if (!b && typeof r.what === 'string' && shots.get(seatOf(r.who)).on) { const t = find(r.who, r.what, r.n, true); if (t) { r.t = t; b = boxOf(t); } } r.el.style.display = b ? '' : 'none'; if (b) Object.assign(r.el.style, { left: b.x - r.pad + 'px', top: b.y - r.pad + 'px', width: b.w + 2 * r.pad + 'px', height: b.h + 2 * r.pad + 'px' }); } }
 function finger() { let f = $('hand').querySelector('svg'); if (!f) { f = s.svg('<path d="M36 8c7 0 11 5 11 12v34c2-3 6-5 10-4s7 4 7 8c2-3 6-4 10-3s6 4 6 8c3-3 7-3 10-1s4 5 4 9v26c0 24-12 39-34 39-18 0-27-8-35-22L7 84c-3-6-2-11 3-14s10-1 14 4l1 1V20C25 13 29 8 36 8z" fill="#ffe3c9" stroke="#1d1210" stroke-width="6" stroke-linejoin="round"/>', '0 0 104 144'); f.style.transform = 'translate(1500px,1100px)'; $('hand').append(f); f.getBoundingClientRect(); } return f; }
 function meeple(p) { return s.svg(`<path d="M50 6c13 0 21 9 21 21 0 6-2 10-5 14 16 5 30 12 30 22 0 7-8 9-20 8l8 33c1 5-1 8-6 8H60L50 92 40 112H22c-5 0-7-3-6-8l8-33C12 72 4 70 4 63c0-10 14-17 30-22-3-4-5-8-5-14C29 15 37 6 50 6z" fill="${p.color}" stroke="#1d1210" stroke-width="4" stroke-linejoin="round"/><path d="M36 20c3-6 8-9 14-9" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="43" cy="27" r="2.6" fill="#1d1210"/><circle cx="57" cy="27" r="2.6" fill="#1d1210"/><path d="M44 34q6 5 12 0" stroke="#1d1210" stroke-width="2.6" fill="none" stroke-linecap="round"/>`, '0 0 100 116'); }
 
@@ -143,9 +144,10 @@ window.__setup = async (f, chapter) => { // one chapter at a time: each begins w
     const card = $('card'); card.replaceChildren(c.kicker ? h('small', c.kicker) : '', h('h1', c.title)); card.className = 'on'; if (last) return; cue('card'); setTimeout(open, 330); setTimeout(() => { card.className = 'off'; setTimeout(() => { card.className = ''; }, 330); }, c.card - 120); }, c.start + 1); };
   if (chapter > 0 && f.chapters[chapter].card) { $('chapter').textContent = f.chapters[chapter].title; }
   begin(chapter); begin(chapter + 1, true); // the next title already rises over the end of this chapter
-  for (const b of f.beats.filter((x) => x.chapterNo === chapter)) {
+  const mine = f.beats.filter((x) => x.chapterNo === chapter);
+  for (const b of mine) {
     const src = beats[b.i];
-    at_(() => { now = { ...b, chapter: f.chapters[b.chapterNo].title }; for (const r of rings.filter((x) => !x.stay)) r.el.remove(); rings = rings.filter((r) => r.stay); document.querySelectorAll('.sum').forEach((e) => { if (!src.keep) e.remove(); }); if (src.show) run(src.show); }, b.start + 1);
+    at_(() => { now = { ...b, chapter: f.chapters[b.chapterNo].title }; for (const r of rings.filter((x) => !x.stay)) r.el.remove(); rings = rings.filter((r) => r.stay); document.querySelectorAll('.sum').forEach((e) => { if (!src.keep) e.remove(); }); if (src.show) run(src.show); }, b.start + 1 - (b === mine[0] && f.chapters[chapter].card ? 400 : 0)); // the first picture is ready when the title card lifts
     for (const l of b.lines) { at_(() => caption({ by: b.by, text: b.by ? b.lines.map((x) => x.text).join(' ') : l.text, more: b.by && l !== b.lines[0] }), l.start + 2); if (l.last || !b.by) at_(() => caption(null), l.end + (l.last ? 260 : 30)); }
     for (const k of b.marks) at_(() => { const fn = src.on && src.on[k.name]; if (!fn) return fail(`the mark {${k.name}} has no action`); run(fn); }, k.t + 2);
   }

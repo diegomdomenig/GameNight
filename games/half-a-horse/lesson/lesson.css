@@ -1,0 +1,6 @@
+.hl-strut{background:#fffaf0;color:#1d1210;border:5px solid #1d1210;border-radius:22px;padding:14px 12px 10px;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.hl-strut svg{width:190px;height:190px}.hl-strut b{display:block;font:800 78px/1 Rockwell,Georgia,serif}
+.hl-note{background:#fffaf0;color:#1d1210;border:5px solid #1d1210;border-radius:14px;padding:26px 24px 30px;text-align:center;box-shadow:0 16px 36px rgba(0,0,0,.45);font:700 44px/1.25 Rockwell,Georgia,serif}
+.hl-note small{display:block;font:700 34px/1.2 'Avenir Next',sans-serif;color:#8a1f2d;margin-bottom:14px}
+.hl-note b{font-size:64px;line-height:1.1}.hl-note.good b.now{color:#1c7a36}.hl-note.bad b.now{color:#c12d1c}
+.hl-note hr{border:0;border-top:4px dashed #1d1210;opacity:.35;margin:18px 0}
