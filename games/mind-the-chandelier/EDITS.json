@@ -1,0 +1,10 @@
+[
+ {
+  "problem": "The time at which the second policy is paid for is contradictory. The turn flow charges premiums when the whole INSURE phase ends, while the rules only hold back 2 coins until the player locks. A player could lock, send the reserved coins in an envelope, and go below 0 when the premium is charged.",
+  "fix": "turnFlow, in INSURE replace 'Premiums are charged at this moment.' with: 'Each player's premium is deducted at the moment that player locks, so locked players can send envelopes only from what is left.' rules, in 'Insurance in rounds 2 and 3' replace 'paid to the bank when choices lock' with 'paid to the bank the moment that player locks'."
+ },
+ {
+  "problem": "With the Crooked Season variant on, round 3 has 1, 2 or 3 forgeries, but the table banner and the bidders' phones still say that two of the four are forgeries. The game itself would be giving false information, and the deal test would fail.",
+  "fix": "twist, append: 'In round 3 with this variant on, replace the ROUND DEAL banner with \"The auctioneer has stopped counting.\" and replace the phone line \"Listen. Heckle. Two of the four are forgeries.\" with \"Listen. Heckle. Nobody knows how many are forgeries.\" Choose which seats sell the forgeries at random, as usual.' acceptanceTests, in DEAL replace 'exactly 2 forgeries' with 'exactly 2 forgeries (1, 2 or 3 in round 3 when Crooked Season is on)'."
+ }
+]

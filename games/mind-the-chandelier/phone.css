@@ -1,0 +1,223 @@
+/* Mind the Chandelier, the phone: emerald lacquer, champagne and one coral button. Stepped corners, never round ones. */
+.game-mind-the-chandelier{
+  --ink:#081614;--night:#0B2421;--champ:#F3E2BA;--light:#FFF6DE;--shade:#D3B983;--gold:#D6A650;--coral:#EE6B4D;
+  --title:Futura,'Futura PT','Century Gothic','Avenir Next','Trebuchet MS',sans-serif;--read:'Gill Sans','Gill Sans Nova','Avenir Next',Optima,'Segoe UI',Roboto,sans-serif;
+  position:relative;height:100%;overflow:hidden;isolation:isolate;background:#082420;color:var(--champ);font:18px/1.3 var(--read);word-spacing:.09em;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.game-mind-the-chandelier *{-webkit-touch-callout:none}
+/* Gill Sans closes the gap between a full stop and Y or T, so running text goes without kerning */
+.game-mind-the-chandelier :is(p,small,q,.pick,.info,.wait,.pays,.hint){font-kerning:none}
+.game-mind-the-chandelier .back,.game-mind-the-chandelier .back svg{position:absolute;inset:0;width:100%;height:100%}
+.game-mind-the-chandelier .back{z-index:-1}
+.game-mind-the-chandelier .bg-deep{opacity:0;transition:opacity .5s}
+.game-mind-the-chandelier.acting .bg-deep{opacity:1}
+.game-mind-the-chandelier .frame{position:absolute;inset:0;display:flex;flex-direction:column}
+.game-mind-the-chandelier .main,.game-mind-the-chandelier .sheet{flex:1;min-height:0;display:flex;flex-direction:column}
+.game-mind-the-chandelier .main{position:relative}
+.game-mind-the-chandelier .sheet{position:absolute;inset:0 0 64px;z-index:5;background:linear-gradient(#15564B,#0B2D28 60%,#082420)}
+.game-mind-the-chandelier .art{display:grid;place-items:center;flex:none}
+.game-mind-the-chandelier .art svg,.game-mind-the-chandelier svg.mc-art{display:block;flex:none}
+
+/* the stepped plate that everything is made of: a gold edge, a painted face, a thin broken rule */
+.game-mind-the-chandelier .deco{--q:4px;--rim:linear-gradient(135deg,#FFE7A6,#D6A650 35%,#7F5522 60%,#D6A650 80%,#5B3A17);--face:linear-gradient(160deg,#1D4B42,#0F2F2A 55%,#071A17);--rule:rgba(214,166,80,.6);
+  --cut:polygon(0 calc(2*var(--q)),var(--q) calc(2*var(--q)),var(--q) var(--q),calc(2*var(--q)) var(--q),calc(2*var(--q)) 0,calc(100% - 2*var(--q)) 0,calc(100% - 2*var(--q)) var(--q),calc(100% - var(--q)) var(--q),calc(100% - var(--q)) calc(2*var(--q)),100% calc(2*var(--q)),100% calc(100% - 2*var(--q)),calc(100% - var(--q)) calc(100% - 2*var(--q)),calc(100% - var(--q)) calc(100% - var(--q)),calc(100% - 2*var(--q)) calc(100% - var(--q)),calc(100% - 2*var(--q)) 100%,calc(2*var(--q)) 100%,calc(2*var(--q)) calc(100% - var(--q)),var(--q) calc(100% - var(--q)),var(--q) calc(100% - 2*var(--q)),0 calc(100% - 2*var(--q)));
+  position:relative;isolation:isolate;border:0;padding:0;margin:0;background:none;color:var(--champ);filter:drop-shadow(0 4px 0 rgba(2,8,7,.6))}
+.game-mind-the-chandelier .deco::before,.game-mind-the-chandelier .deco::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--cut);background:var(--rim)}
+.game-mind-the-chandelier .deco::after{inset:2.5px;background:
+  linear-gradient(var(--rule),var(--rule)) 50% 4px/calc(100% - 28px) 1px no-repeat,linear-gradient(var(--rule),var(--rule)) 50% calc(100% - 4px)/calc(100% - 28px) 1px no-repeat,
+  linear-gradient(var(--rule),var(--rule)) 4px 50%/1px calc(100% - 28px) no-repeat,linear-gradient(var(--rule),var(--rule)) calc(100% - 4px) 50%/1px calc(100% - 28px) no-repeat,var(--face)}
+.game-mind-the-chandelier button{touch-action:manipulation}
+.game-mind-the-chandelier button.deco:active{transform:translateY(3px);filter:drop-shadow(0 1px 0 rgba(2,8,7,.6))}
+.game-mind-the-chandelier button.deco:focus-visible,.game-mind-the-chandelier button:focus-visible{outline:3px solid var(--light);outline-offset:2px}
+
+/* one question at a time */
+.game-mind-the-chandelier .page{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:16px 16px 12px;animation:mc-in .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes mc-in{from{opacity:.35;transform:translateY(10px)}}
+.game-mind-the-chandelier .ask{text-align:center;display:grid;gap:5px}
+.game-mind-the-chandelier h1{font:700 clamp(25px,7.2vw,31px)/1.08 var(--title);letter-spacing:.045em;text-transform:uppercase;color:var(--light);text-wrap:balance;text-shadow:0 2px 0 rgba(2,8,7,.55)}
+.game-mind-the-chandelier h2{font:700 20px/1.15 var(--title);letter-spacing:.06em;text-transform:uppercase;color:var(--light)}
+.game-mind-the-chandelier h3{font:700 17px/1.15 var(--title);letter-spacing:.08em;text-transform:uppercase}
+.game-mind-the-chandelier .ask p{font-size:18.5px;line-height:1.25;text-wrap:balance}
+.game-mind-the-chandelier .body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.game-mind-the-chandelier .foot{display:grid;gap:10px}
+.game-mind-the-chandelier .who{display:inline-flex;align-items:center;gap:6px;font-weight:700;overflow-wrap:anywhere}
+.game-mind-the-chandelier .who svg{flex:none}
+.game-mind-the-chandelier .long{font-size:15px;letter-spacing:-.01em}.game-mind-the-chandelier .person .long,.game-mind-the-chandelier .whose .long{font-size:20px}
+.game-mind-the-chandelier .hint{font-size:17px;text-align:center;color:var(--champ);opacity:.9;text-wrap:balance}
+.game-mind-the-chandelier .late{margin:0;padding:8px 14px;background:var(--coral);color:var(--ink);font-weight:700;font-size:17px;text-align:center}
+
+/* the coral button at the thumb */
+.game-mind-the-chandelier .go{--q:5px;--face:linear-gradient(170deg,#FF9C7A,#EE6B4D 45%,#C24A3A);--rule:rgba(255,231,166,.75);width:100%;min-height:60px;padding:8px 18px;font:700 21px/1.1 var(--title);letter-spacing:.05em;text-transform:uppercase;color:var(--ink);text-wrap:balance;word-spacing:0}
+.game-mind-the-chandelier .go:disabled{--face:linear-gradient(160deg,#4C625D,#364B46 55%,#24332F);--rim:linear-gradient(135deg,#9b9478,#5d5b4b);--rule:transparent;color:#d8d2ba}
+.game-mind-the-chandelier .go.armed{--face:linear-gradient(170deg,#FFF1BE,#D9AE5A 60%,#B5853A)}
+/* anything that must be held: an eye on dark lacquer, the same everywhere */
+.game-mind-the-chandelier .hold{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;min-height:52px;padding:6px 16px;border:0;font:600 18px/1.15 var(--read);color:var(--light);touch-action:none;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 9px,transparent 9px 15px) 0 0/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--gold) 0 9px,transparent 9px 15px) 0 100%/100% 2px no-repeat,rgba(4,18,16,.62)}
+.game-mind-the-chandelier .foot .hold{max-width:none}
+.game-mind-the-chandelier .hold svg{color:var(--gold)}.game-mind-the-chandelier .hold span,.game-mind-the-chandelier .told b,.game-mind-the-chandelier .mood{text-wrap:balance}
+.game-mind-the-chandelier .hold:active{background-color:#040E0D}
+.game-mind-the-chandelier .holds{display:flex;gap:10px}
+/* the note that shows while a finger is down, always away from the finger */
+.game-mind-the-chandelier .note{--q:7px;position:absolute;z-index:20;left:12px;right:12px;display:grid;justify-items:center;gap:8px;padding:18px 20px 20px;text-align:center;font-size:18px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7));pointer-events:none}
+.game-mind-the-chandelier .note.high{top:10px}.game-mind-the-chandelier .note.low{bottom:10px}
+.game-mind-the-chandelier .note h3{color:var(--light)}
+.game-mind-the-chandelier .note .mood{font-style:italic}
+.game-mind-the-chandelier .facts{margin:0;display:grid;grid-template-columns:1fr auto;gap:3px 18px;width:100%;max-width:300px;text-align:left;font-size:18px}
+.game-mind-the-chandelier .facts dd{margin:0;font:700 19px/1.25 var(--title);text-align:right;color:var(--light)}
+.game-mind-the-chandelier .count{display:flex;align-items:center;gap:18px;font-size:20px}
+.game-mind-the-chandelier .count>div:last-child{display:grid;justify-items:start}
+.game-mind-the-chandelier .count .big{font:700 68px/1 var(--title);color:var(--light)}
+.game-mind-the-chandelier .count.small{gap:12px}.game-mind-the-chandelier .count.small .big{font-size:46px}
+.game-mind-the-chandelier .mail{display:grid;gap:1px;text-align:left;width:100%}
+.game-mind-the-chandelier .mail>span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.game-mind-the-chandelier .mail b{margin-left:auto}
+.game-mind-the-chandelier q{quotes:"\201C" "\201D"}
+
+/* cards and pictures */
+.game-mind-the-chandelier .card{position:relative;flex:none;width:min(236px,28vh,60vw)}
+.game-mind-the-chandelier .card svg{width:100%;height:auto}
+.game-mind-the-chandelier .card .plate{position:absolute;left:7%;right:7%;top:77%;height:19%;display:grid;place-items:center;text-align:center;color:var(--ink);font:700 18px/1 var(--title);word-spacing:0}
+.game-mind-the-chandelier .plate::first-letter{text-transform:uppercase}
+.game-mind-the-chandelier .cards{display:flex;gap:12px;justify-content:center}
+.game-mind-the-chandelier .cards .card{width:min(178px,22vh,43vw)}
+.game-mind-the-chandelier :is(.cards,.duo,.side) .plate{font-size:16px}
+.game-mind-the-chandelier .duo{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+.game-mind-the-chandelier .duo .art svg{width:min(160px,25vh,43vw);height:auto}
+.game-mind-the-chandelier .duo .card{width:min(150px,24vh,40vw)}
+.game-mind-the-chandelier .scene{width:100%}.game-mind-the-chandelier .scene svg{width:min(100%,52vh);height:auto}
+.game-mind-the-chandelier .letter-art svg{width:min(100%,360px);height:auto}
+.game-mind-the-chandelier .wait{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;margin:0;font-size:18px;text-align:center;text-wrap:balance}
+.game-mind-the-chandelier .post .compose{justify-content:flex-start}
+.game-mind-the-chandelier .wait svg{color:var(--gold)}
+.game-mind-the-chandelier .quote{--face:linear-gradient(160deg,#FFF9E6,#F3E2BA 55%,#DDBF8B);--rule:rgba(168,117,46,.7);color:var(--ink);width:100%;padding:13px 20px 15px;text-align:center;display:grid;gap:3px}
+.game-mind-the-chandelier .quote span{font:600 15px/1.2 var(--title);letter-spacing:.06em;color:#6b3a1a}
+.game-mind-the-chandelier .quote q{font-size:21px;line-height:1.2;text-wrap:balance}
+.game-mind-the-chandelier .chosen{width:100%;display:grid;justify-items:center;min-height:128px;align-content:center}
+.game-mind-the-chandelier .told{display:grid;justify-items:center;gap:8px;padding:14px 22px;font-size:20px;color:var(--light);text-align:center}
+.game-mind-the-chandelier .pair{display:flex;gap:16px}
+
+/* bid and bribe */
+.game-mind-the-chandelier .strip{display:flex;align-items:center;gap:12px;width:100%;padding:8px 16px 8px 12px}
+.game-mind-the-chandelier .strip>div:last-child{display:grid;gap:4px}
+.game-mind-the-chandelier .strip b{font-size:18px;line-height:1.15;color:var(--light)}
+.game-mind-the-chandelier .strip span{font-size:17px;line-height:1.2;text-wrap:balance}
+.game-mind-the-chandelier .wait>span{max-width:82%}.game-mind-the-chandelier .wait .two>span{display:block}
+.game-mind-the-chandelier .strip svg{width:min(84px,12vh);height:auto}
+.game-mind-the-chandelier .counter{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;justify-items:center;gap:12px 10px;width:100%;max-width:340px}
+.game-mind-the-chandelier .counter .num{display:grid;place-items:center;min-height:92px}
+.game-mind-the-chandelier .step{width:72px;height:60px;display:grid;place-items:center;color:var(--light)}
+.game-mind-the-chandelier .step.word{font:700 19px/1 var(--title);width:100%;height:50px}
+.game-mind-the-chandelier .step:disabled{opacity:.45}
+.game-mind-the-chandelier .extra{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.game-mind-the-chandelier .counter.small{grid-template-columns:56px minmax(64px,1fr) 56px minmax(120px,1.4fr);gap:8px;max-width:none}
+.game-mind-the-chandelier .counter.small .num{min-height:50px}.game-mind-the-chandelier .counter.small .step{width:100%;height:50px}
+.game-mind-the-chandelier .counter.small .extra{grid-column:auto;gap:8px}.game-mind-the-chandelier .counter.small .word{font-size:15px;letter-spacing:-.01em}.game-mind-the-chandelier .counter.small .step{--rule:transparent}
+
+/* tie */
+.game-mind-the-chandelier .tie .body{align-items:stretch}
+.game-mind-the-chandelier .person{display:flex;align-items:center;gap:18px;padding:12px 18px;font-size:21px;text-align:left}
+.game-mind-the-chandelier .person>span{display:grid;gap:4px}.game-mind-the-chandelier .person .who{font-size:27px}
+
+/* lists that may scroll */
+.game-mind-the-chandelier .list{align-self:stretch;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;padding:2px 0 16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent)}
+.game-mind-the-chandelier .list>*{flex:none}
+.game-mind-the-chandelier .list h2{margin-top:6px}
+.game-mind-the-chandelier .row{display:grid;grid-template-columns:1fr 86px;gap:10px}
+.game-mind-the-chandelier .info{display:flex;align-items:center;gap:12px;width:100%;min-height:78px;padding:6px 14px 6px 10px;text-align:left;touch-action:pan-y}
+.game-mind-the-chandelier .info>span{flex:1;display:grid;gap:3px}
+.game-mind-the-chandelier .info b{font-size:19px;line-height:1.12;color:var(--light)}.game-mind-the-chandelier .info small{font-size:16px;line-height:1.2}
+.game-mind-the-chandelier .info>svg{color:var(--gold)}
+.game-mind-the-chandelier .pieces .info b{font-size:17px}
+.game-mind-the-chandelier .gone .art{opacity:.35;filter:grayscale(1)}
+.game-mind-the-chandelier .tick{display:grid;place-content:center;justify-items:center;gap:3px;font-size:16px;color:var(--shade)}
+.game-mind-the-chandelier .tick.on,.game-mind-the-chandelier .pick.on{--face:linear-gradient(170deg,#FF9C7A,#EE6B4D 45%,#C24A3A);color:var(--ink);font-weight:700;--mc-cut:#FFF6DE}
+
+/* nominate: other people's shelves */
+.game-mind-the-chandelier .group{display:grid;gap:7px;padding:2px 0 10px;border-bottom:1px solid rgba(214,166,80,.4)}
+.game-mind-the-chandelier .group:last-child{border:0}
+.game-mind-the-chandelier .pick .who>span{white-space:nowrap}.game-mind-the-chandelier .pick .who i{display:inline-block;font-style:normal;transform-origin:0 50%}.game-mind-the-chandelier .pick .long{font-size:15px}
+.game-mind-the-chandelier .whose{font-size:19px;color:var(--light)}
+.game-mind-the-chandelier .nominate .list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:start}
+.game-mind-the-chandelier .tiles{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:8px}
+.game-mind-the-chandelier .tile{--face:radial-gradient(60% 50% at 50% 38%,rgba(255,227,160,.5),transparent),linear-gradient(#1F6F5E,#0B2D28);--rule:transparent;display:grid;justify-items:center;align-content:space-between;padding:5px 4px 5px;min-height:114px}
+.game-mind-the-chandelier .tile .plate{align-self:end;width:calc(100% - 2px);min-height:32px;display:grid;place-items:center;background:linear-gradient(90deg,#FFF9E6,#F3E2BA,#DDBF8B);color:var(--ink);font-size:15px;line-height:1;font-weight:600;text-align:center}
+.game-mind-the-chandelier .tile .value{position:absolute;left:5px;top:6px;min-width:25px;padding:3px 4px;background:var(--night);color:#FFE7A6;font:700 16px/1 var(--title)}
+.game-mind-the-chandelier .tile.on{--rim:linear-gradient(135deg,#FFD9C4,#EE6B4D 50%,#EE6B4D);--face:radial-gradient(60% 50% at 50% 38%,rgba(255,240,200,.85),transparent),linear-gradient(#EE6B4D,#8E2F27);transform:translateY(-4px)}
+.game-mind-the-chandelier .tile.on::after{inset:4px}
+.game-mind-the-chandelier .about{min-height:52px;display:grid;align-items:center;justify-items:center;text-align:center;font-size:17px;line-height:1.2}
+
+/* ropes */
+.game-mind-the-chandelier .ropes .body{justify-content:flex-start;gap:12px}
+.game-mind-the-chandelier .sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.game-mind-the-chandelier .side{border:0;background:none;padding:0;display:grid;justify-items:center;align-content:start;gap:6px;color:var(--champ);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.game-mind-the-chandelier .side .cord{margin:-10px 0 -14px;z-index:1}
+.game-mind-the-chandelier .side .card{width:min(158px,25vh,42vw)}
+.game-mind-the-chandelier .side .who{font-size:19px;color:var(--light)}
+.game-mind-the-chandelier .side .pays{font-size:17px;line-height:1.18}
+.game-mind-the-chandelier .side.on{transform:translateY(5px)}
+
+/* envelopes */
+.game-mind-the-chandelier .sheet-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.game-mind-the-chandelier .sheet-top>div{display:grid;gap:3px}.game-mind-the-chandelier .sheet-top p{font-size:17px;line-height:1.2}
+.game-mind-the-chandelier .close{flex:none;width:50px;height:48px;display:grid;place-items:center;color:var(--light)}
+.game-mind-the-chandelier .post .body{text-align:center;overflow-y:auto}
+.game-mind-the-chandelier .seats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.game-mind-the-chandelier .notes{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.game-mind-the-chandelier .pick{--rule:transparent;min-height:50px;padding:5px 6px;display:grid;place-items:center;font-size:17px;line-height:1.1;text-align:center}
+
+/* results */
+.game-mind-the-chandelier.is-over{height:auto;min-height:100%}
+.game-mind-the-chandelier.is-over .frame{position:static}
+.game-mind-the-chandelier.is-over .bar{display:none}
+.game-mind-the-chandelier .table{flex:1;list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.game-mind-the-chandelier .table li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 4px;border-bottom:1px solid rgba(214,166,80,.5)}
+.game-mind-the-chandelier .table b{font:700 23px/1 var(--title);color:var(--light)}
+.game-mind-the-chandelier .table .me{background:rgba(255,227,160,.16)}
+.game-mind-the-chandelier .haul{width:100%;padding:16px 22px 18px;display:grid;gap:8px;justify-items:center}
+.game-mind-the-chandelier .kept{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;width:100%}
+.game-mind-the-chandelier .kept figure{margin:0;min-width:92px;display:grid;justify-items:center;align-content:start;gap:6px}
+.game-mind-the-chandelier .kept.lots{gap:12px 8px}.game-mind-the-chandelier .kept.lots figure{width:66px;min-width:0}.game-mind-the-chandelier .kept.lots span{font-size:15px}
+.game-mind-the-chandelier .kept figcaption{display:grid;justify-items:center;gap:2px;font:500 16px/1.1 var(--read);text-align:center;color:var(--champ)}
+.game-mind-the-chandelier .kept b{font:700 24px/1 var(--title);color:var(--light)}
+.game-mind-the-chandelier .kept i{font-style:normal;font-weight:700;color:#FF9B80}
+.game-mind-the-chandelier .kept .fake svg{filter:grayscale(.85) brightness(.75)}
+
+/* the bar under the thumb */
+.game-mind-the-chandelier .bar{flex:none;position:relative;z-index:6;height:64px;display:grid;grid-template-columns:48px 1fr 1fr 1fr;align-items:center;gap:4px;padding:0 8px;background:linear-gradient(#FFE7A6,#7F5522) 0 0/100% 2px no-repeat,linear-gradient(#0F2F2A,#050f0d)}
+.game-mind-the-chandelier .tab{height:60px;border:0;background:none;display:grid;justify-items:center;align-content:center;gap:2px;font:600 15px/1.1 var(--read);color:var(--champ)}
+.game-mind-the-chandelier .tab svg{color:var(--gold)}
+.game-mind-the-chandelier .tab:first-of-type{touch-action:none}
+.game-mind-the-chandelier .tab.on{background:linear-gradient(rgba(255,227,160,.28),transparent)}
+.game-mind-the-chandelier .tab.shut:not(.new){opacity:.55}
+/* a small dot, not a lit button: neighbours must not see who has just been bribed */
+.game-mind-the-chandelier .tab.new{position:relative;font-weight:700;color:var(--light)}
+.game-mind-the-chandelier .tab.new::after{content:"";position:absolute;top:7px;left:calc(50% + 13px);width:11px;height:11px;background:var(--coral);box-shadow:0 0 0 2px var(--night);transform:rotate(45deg)}
+
+.game-mind-the-chandelier .many .tile{min-height:100px}.game-mind-the-chandelier .many .tile>svg{width:50px;height:auto}.game-mind-the-chandelier .many .group{padding-bottom:5px;gap:5px}
+.game-mind-the-chandelier .about p{text-wrap:balance}
+/* the tapped button answers by itself */
+.game-mind-the-chandelier .nudged span,.game-mind-the-chandelier .nudged small{color:#FFE7A6}
+.game-mind-the-chandelier .filler{margin:6px auto 0}.game-mind-the-chandelier .filler svg{width:min(300px,34vh);height:auto}
+.game-mind-the-chandelier .tile>svg{transform:translate(4px,3px)}
+@media(min-height:700px){.game-mind-the-chandelier .few .tile{min-height:136px}.game-mind-the-chandelier .few .tile>svg{width:74px;height:auto}.game-mind-the-chandelier .few .group{padding-bottom:16px}}
+.game-mind-the-chandelier.is-late .side .cord{display:none}.game-mind-the-chandelier.is-late .side .card{width:min(140px,21vh,42vw)}
+@media(max-height:700px){.game-mind-the-chandelier .filler{display:none}}
+@media(max-height:640px){
+  .game-mind-the-chandelier.is-late .side .card{width:min(120px,18vh,38vw)}.game-mind-the-chandelier.is-late .side .plate{font-size:13px}
+  .game-mind-the-chandelier .side .card{width:min(158px,23vh,42vw)}
+  .game-mind-the-chandelier .compose h3:not(:nth-of-type(2)){display:none}
+  .game-mind-the-chandelier .page{gap:8px;padding:11px 14px 9px}
+  .game-mind-the-chandelier .body{gap:9px}
+  .game-mind-the-chandelier .ask p{font-size:17.5px}
+  .game-mind-the-chandelier .go{min-height:54px;font-size:19px}
+  .game-mind-the-chandelier .foot{gap:7px}
+  .game-mind-the-chandelier .hold{min-height:48px}
+  .game-mind-the-chandelier .counter{gap:8px 10px}.game-mind-the-chandelier .counter .num{min-height:80px}
+  .game-mind-the-chandelier .selling .card{width:min(236px,26vh,60vw)}
+  .game-mind-the-chandelier .quote{padding:9px 18px 11px}.game-mind-the-chandelier .quote q{font-size:19px}
+  .game-mind-the-chandelier .insure .info{min-height:56px;padding-block:3px}.game-mind-the-chandelier .pieces .info{min-height:78px;padding-block:9px;flex-shrink:0}.game-mind-the-chandelier .info .art svg{width:40px;height:auto}.game-mind-the-chandelier .insure .info b{font-size:17px;white-space:nowrap}.game-mind-the-chandelier .insure .list{gap:7px}
+  .game-mind-the-chandelier .tile{min-height:100px;padding:3px 4px 4px}.game-mind-the-chandelier .tile svg{width:46px;height:auto}
+  .game-mind-the-chandelier .tile .plate{min-height:29px;font-size:14px;letter-spacing:-.035em}.game-mind-the-chandelier .group{padding-bottom:6px;gap:5px}
+  .game-mind-the-chandelier .about{min-height:48px}
+}
+@media(max-height:760px){.game-mind-the-chandelier .side .cord{display:none}}
+@media(prefers-reduced-motion:reduce){.game-mind-the-chandelier .page{animation:none}}

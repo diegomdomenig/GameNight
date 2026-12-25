@@ -1,0 +1,20 @@
+{
+  "slug": "mind-the-chandelier",
+  "title": "Mind the Chandelier",
+  "tagline": "Sell your family dubious treasures, secretly insure your own, then talk them into (or out of) dropping a chandelier on them.",
+  "genre": "bluffing and auction",
+  "mode": "competitive",
+  "energy": "lively",
+  "minutes": "25 to 30 min",
+  "order": 4,
+  "colors": { "bg": "#0B3B33", "ink": "#F4E4BF", "accent": "#FF7B5F" },
+  "howToPlay": [
+    "You are four broke aristocrats with 20 coins each. After 3 rounds, the richest wins.",
+    "Each round, everyone auctions one piece. Its estimate is public. Two of the four are forgeries, and only the seller knows about theirs. Lie freely.",
+    "Bid in secret. The highest bidder pays the seller, then privately reads the truth. Watch their face.",
+    "Secretly insure a piece you own. One is free; from round 2, a second costs 2 coins. If it is smashed this round, you collect its full estimate, even for a forgery.",
+    "Everyone secretly nominates someone else's piece. The two named most go under the chandelier, and their owners must answer questions.",
+    "The others each pull a rope to smash a piece. Two who split bring down both; three smash only the most pulled. If your pick falls, it pays half its estimate if genuine and uninsured.",
+    "At the end, genuine pieces still standing pay their estimate. Forgeries pay nothing. Bribe people by phone envelope, at most 5 coins a round, until the last ropes are pulled."
+  ]
+}
