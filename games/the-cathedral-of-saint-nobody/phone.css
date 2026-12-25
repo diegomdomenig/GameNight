@@ -1,0 +1,198 @@
+/* The Cathedral of Saint Nobody: a candle-lit note under the table */
+.game-the-cathedral-of-saint-nobody{--ink:#2B2118;--parch:#F1E4C6;--hi:#FBF3DD;--gold:#D9A441;--goldhi:#F8DF97;--verm:#C23B22;--green:#2f6a2b;--red:#a01f17;
+  --display:Luminari,'Iowan Old Style',Palatino,'Palatino Linotype',Georgia,serif;--body:'Iowan Old Style',Palatino,'Palatino Linotype','Book Antiqua',Georgia,serif;
+  position:relative;height:100%;container-type:size;background:#1D1712;color:var(--parch);font:600 17px/1.3 var(--body)}
+.game-the-cathedral-of-saint-nobody .csn-page{position:relative;height:100%;min-height:500px;display:flex;flex-direction:column;overflow:hidden}
+.game-the-cathedral-of-saint-nobody .csn-ground{position:absolute;inset:0}
+.game-the-cathedral-of-saint-nobody .csn-ground svg{display:block;width:100%;height:100%}
+.game-the-cathedral-of-saint-nobody .has-question .csn-vine-top{display:none}
+.game-the-cathedral-of-saint-nobody .csn-ground::after{content:'';position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 12%,rgba(217,164,65,.2),transparent 70%)}
+.game-the-cathedral-of-saint-nobody svg{flex:none}
+.game-the-cathedral-of-saint-nobody .csn-scene{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:20px 20px 12px}
+.game-the-cathedral-of-saint-nobody h1{font:400 28px/1.12 var(--display);text-wrap:balance;color:var(--hi);letter-spacing:.005em}
+.game-the-cathedral-of-saint-nobody h2{font:400 18px/1.1 var(--display);color:var(--verm)}
+.game-the-cathedral-of-saint-nobody .csn-ask{text-align:center;padding:0 10px}
+.game-the-cathedral-of-saint-nobody .csn-ask p{margin-top:5px;font-size:17px;color:#dccba4;text-wrap:balance;min-height:1.3em}
+.game-the-cathedral-of-saint-nobody .csn-ask p span{display:block}
+.game-the-cathedral-of-saint-nobody .csn-line{text-align:center;font-size:17px;color:#dccba4;text-wrap:balance}
+.game-the-cathedral-of-saint-nobody .csn-line>span{display:block}
+
+/* slips of parchment */
+.game-the-cathedral-of-saint-nobody button{border:0;background:none;color:var(--ink);padding:0;-webkit-touch-callout:none}
+.game-the-cathedral-of-saint-nobody button:focus-visible{outline:3px dashed var(--goldhi);outline-offset:2px}
+.game-the-cathedral-of-saint-nobody .csn-btn{flex:none;width:100%;min-height:60px;padding:8px 16px 13px;border:1px solid transparent;border-image:var(--slip) 90 fill/30px stretch;font:700 20px/1.1 var(--body);text-wrap:balance;transition:transform .08s}
+.game-the-cathedral-of-saint-nobody .csn-btn.is-gold{border-image-source:var(--gold-slip)}
+.game-the-cathedral-of-saint-nobody .csn-btn.is-red{border-image-source:var(--red-slip);color:var(--hi)}
+.game-the-cathedral-of-saint-nobody .csn-btn.is-small{min-height:56px;font-size:19px;padding-inline:10px}
+.game-the-cathedral-of-saint-nobody .csn-btn:disabled{border-image-source:var(--worn);color:#3b2f20}
+.game-the-cathedral-of-saint-nobody button:not(:disabled):active{transform:translateY(2px)}
+.game-the-cathedral-of-saint-nobody .csn-pair{flex:none;display:flex;gap:10px}
+.game-the-cathedral-of-saint-nobody .csn-pair .csn-btn{flex:1 1 0}
+
+.game-the-cathedral-of-saint-nobody .is-gold,.game-the-cathedral-of-saint-nobody .is-red,.game-the-cathedral-of-saint-nobody .is-on{position:relative;isolation:isolate}
+.game-the-cathedral-of-saint-nobody .is-gold:not(:disabled)::before,.game-the-cathedral-of-saint-nobody .is-red:not(:disabled)::before,.game-the-cathedral-of-saint-nobody .csn-tile.is-on::before,.game-the-cathedral-of-saint-nobody .csn-person.is-on::before{content:'';position:absolute;z-index:-1;inset:3px 5px 7px 3px;background:var(--gold-leaf) 0 0/100% 100%}
+.game-the-cathedral-of-saint-nobody .is-red:not(:disabled)::before{background-image:var(--red-leaf)}
+
+.game-the-cathedral-of-saint-nobody .csn-pair .csn-btn.is-word{white-space:nowrap;font-size:18px;padding-inline:4px}
+.game-the-cathedral-of-saint-nobody .csn-scene>.csn-btn{margin-top:auto}
+
+/* waiting: one picture, one line */
+.game-the-cathedral-of-saint-nobody .csn-rest{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 6px}
+.game-the-cathedral-of-saint-nobody .csn-rest h1{font-size:33px}
+.game-the-cathedral-of-saint-nobody .csn-rest .csn-line{font-size:19px;max-width:17em}
+.game-the-cathedral-of-saint-nobody .csn-picture{flex:0 1 300px;min-height:90px;width:100%;margin-bottom:6px}
+.game-the-cathedral-of-saint-nobody .csn-picture svg{width:100%;height:100%}
+.game-the-cathedral-of-saint-nobody .csn-up{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px;font-size:18px;color:var(--goldhi)}
+.game-the-cathedral-of-saint-nobody .csn-rest.is-close{gap:8px}
+.game-the-cathedral-of-saint-nobody .csn-rest.is-close .csn-picture{flex-basis:170px}
+.game-the-cathedral-of-saint-nobody .csn-lines{width:100%;padding:14px 20px 20px;border:1px solid transparent;border-image:var(--slip) 90 fill/30px stretch;color:var(--ink);display:grid;gap:8px;font-size:19px;line-height:1.25}
+
+/* the patron card */
+.game-the-cathedral-of-saint-nobody .csn-card{flex:1;min-height:0;position:relative;perspective:900px}
+.game-the-cathedral-of-saint-nobody .csn-card span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.game-the-cathedral-of-saint-nobody .csn-card svg{width:100%;height:100%}
+.game-the-cathedral-of-saint-nobody .csn-front{transform:rotateY(-180deg)}
+.game-the-cathedral-of-saint-nobody .csn-card.is-turned .csn-front{transform:none}
+.game-the-cathedral-of-saint-nobody .csn-card.is-turned .csn-back{transform:rotateY(180deg)}
+.game-the-cathedral-of-saint-nobody .is-patron .csn-ask p{display:none}
+
+/* ornaments on offer */
+.game-the-cathedral-of-saint-nobody .csn-tiles{flex:1;min-height:0;max-height:540px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:10px}
+.game-the-cathedral-of-saint-nobody .csn-tile{display:grid;grid-template:minmax(0,1fr) 30px/minmax(0,.74fr) minmax(0,1fr);gap:0 5px;align-items:center;padding:9px 8px 15px 11px;border:1px solid transparent;border-image:var(--slip) 90 fill/30px stretch;color:var(--ink);text-align:left}
+.game-the-cathedral-of-saint-nobody .csn-tile>svg{width:100%;height:100%;min-height:0}
+.game-the-cathedral-of-saint-nobody .csn-word b{display:block;font:400 17px/1.05 var(--display)}
+.game-the-cathedral-of-saint-nobody .csn-word small{display:block;margin-top:3px;font-size:24px;line-height:1;font-weight:800}
+.game-the-cathedral-of-saint-nobody small.love,.game-the-cathedral-of-saint-nobody small.loathe{padding-left:4px}.game-the-cathedral-of-saint-nobody small.love{color:var(--green)}.game-the-cathedral-of-saint-nobody small.loathe{color:var(--red)}.game-the-cathedral-of-saint-nobody small.plain{color:#6a5a43;font-size:16px;font-weight:600;font-style:italic}
+.game-the-cathedral-of-saint-nobody .csn-chips{grid-column:1/-1;height:30px;display:flex;align-items:center;gap:5px;font-size:15px;color:#6a5a43;font-style:italic;white-space:nowrap}
+.game-the-cathedral-of-saint-nobody .csn-chips em{margin-left:auto;font:700 18px var(--body);color:var(--ink)}
+.game-the-cathedral-of-saint-nobody .csn-chip{display:inline-flex;align-items:center;animation:csn-unroll .26s cubic-bezier(.2,.8,.2,1) both;transform-origin:0 50%}
+.game-the-cathedral-of-saint-nobody .csn-chip .csn-coin{margin-left:-4px}
+.game-the-cathedral-of-saint-nobody .csn-tile.is-on{border-image-source:var(--gold-slip)}
+.game-the-cathedral-of-saint-nobody .csn-tile.is-on small,.game-the-cathedral-of-saint-nobody .csn-tile.is-on .csn-chips{color:var(--ink)}
+.game-the-cathedral-of-saint-nobody .csn-tile.is-on>svg{transform:scale(1.08) rotate(-2deg);transition:transform .2s}
+.game-the-cathedral-of-saint-nobody .csn-tile.is-falling>svg{transform:translateY(-4px) rotate(24deg) scale(.9)}
+.game-the-cathedral-of-saint-nobody .csn-tiles.is-two{max-height:340px;margin-block:auto}
+.game-the-cathedral-of-saint-nobody .is-two .csn-tile{grid-template:minmax(0,1fr) auto 32px/1fr;text-align:center;padding:16px 12px 24px}
+.game-the-cathedral-of-saint-nobody .is-two .csn-word b{font-size:clamp(20px,6cqw,24px);white-space:nowrap}
+.game-the-cathedral-of-saint-nobody .is-two .csn-word small{font-size:28px}
+.game-the-cathedral-of-saint-nobody .is-two .csn-word small.plain{font-size:20px}
+.game-the-cathedral-of-saint-nobody .is-two .csn-chips{justify-content:center;font-size:16px}
+.game-the-cathedral-of-saint-nobody .csn-coins{flex:none;display:flex;justify-content:center;gap:10px}
+.game-the-cathedral-of-saint-nobody .csn-money{flex:0 1 72px;height:60px;display:grid;place-items:center;opacity:.72;transition:transform .16s,opacity .16s}
+.game-the-cathedral-of-saint-nobody .csn-money.is-on{opacity:1;transform:translateY(-3px) scale(1.16);filter:drop-shadow(0 0 0 #000) drop-shadow(0 0 9px rgba(248,223,151,.75))}
+.game-the-cathedral-of-saint-nobody .csn-empty{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;font-size:19px;line-height:1.2;max-width:310px;margin:auto}
+
+/* nothing below the four tiles: picture on top, name and worth on one line */
+.game-the-cathedral-of-saint-nobody .is-tall .csn-tile{grid-template:minmax(0,1fr) auto 30px/1fr;gap:3px;padding:11px 12px 15px}
+.game-the-cathedral-of-saint-nobody .is-tall .csn-word{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.game-the-cathedral-of-saint-nobody .is-tall .csn-word b{font-size:clamp(16px,4.7cqw,18px)}
+.game-the-cathedral-of-saint-nobody .is-tall .csn-word small.plain{font-size:clamp(13px,3.7cqw,16px);white-space:nowrap}
+.game-the-cathedral-of-saint-nobody .is-tall .csn-word.is-long b{font-size:16px;white-space:nowrap}
+.game-the-cathedral-of-saint-nobody .csn-word.is-long{flex-wrap:wrap;column-gap:2px}
+.game-the-cathedral-of-saint-nobody .csn-word.is-long small{white-space:nowrap}
+
+/* sacks: both buttons are the same in every way but the word */
+.game-the-cathedral-of-saint-nobody .csn-sacks{flex:1;min-height:0;max-height:410px;margin-block:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game-the-cathedral-of-saint-nobody .csn-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 8px 24px;border:1px solid transparent;border-image:var(--slip) 90 fill/30px stretch;font-size:18px;line-height:1.3}
+.game-the-cathedral-of-saint-nobody .csn-choice svg{flex:0 1 190px;min-height:0;width:88%}
+.game-the-cathedral-of-saint-nobody .csn-choice b{white-space:nowrap;font:400 clamp(22px,6.2cqw,28px)/1.2 var(--display);margin-top:8px}
+
+/* people */
+.game-the-cathedral-of-saint-nobody .csn-people{flex:1;min-height:0;max-height:470px;margin-block:auto;display:grid;grid-auto-rows:minmax(0,1fr);gap:10px}
+.game-the-cathedral-of-saint-nobody .csn-person{display:flex;align-items:center;gap:14px;padding:8px 14px 13px 16px;border:1px solid transparent;border-image:var(--slip) 90 fill/30px stretch;text-align:left}
+.game-the-cathedral-of-saint-nobody .csn-person>svg{height:100%;max-height:122px;width:auto;aspect-ratio:120/150}
+.game-the-cathedral-of-saint-nobody .csn-person small{display:block;margin-top:4px;font-size:16px;font-weight:500;font-style:italic}
+.game-the-cathedral-of-saint-nobody .csn-who{display:flex;align-items:center;gap:8px;font:400 25px/1.05 var(--display);overflow-wrap:anywhere}
+.game-the-cathedral-of-saint-nobody .csn-person.is-on{border-image-source:var(--gold-slip)}
+
+/* the lantern look */
+.game-the-cathedral-of-saint-nobody .csn-look{flex:1;min-height:0;max-height:430px;margin-block:auto;touch-action:none;border:1px solid transparent;border-image:var(--cloth) 90 fill/30px stretch;color:var(--parch)}
+.game-the-cathedral-of-saint-nobody .csn-look.is-held{border-image-source:var(--slip);color:var(--ink)}
+.game-the-cathedral-of-saint-nobody .csn-spot{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:26px 14px 22px;pointer-events:none}
+.game-the-cathedral-of-saint-nobody .csn-spot svg{flex:0 1 240px;min-height:0;width:76%}
+.game-the-cathedral-of-saint-nobody .csn-spot b{font:400 27px/1.1 var(--display)}
+
+/* money moved */
+.game-the-cathedral-of-saint-nobody .csn-drop{animation:csn-land .45s cubic-bezier(.2,.8,.2,1) both}
+
+/* the bill */
+.game-the-cathedral-of-saint-nobody .csn-result{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.game-the-cathedral-of-saint-nobody .csn-result h1{font-size:35px}
+.game-the-cathedral-of-saint-nobody .csn-faces{position:relative;z-index:-1;margin-bottom:14px;display:flex;align-items:flex-end;gap:14px}
+.game-the-cathedral-of-saint-nobody .csn-bill{width:100%;padding:14px 22px 20px;border:1px solid transparent;border-image:var(--slip) 90 fill/30px stretch;color:var(--ink);font-size:18px}
+.game-the-cathedral-of-saint-nobody .csn-bill p{display:flex;justify-content:space-between;gap:12px;padding:3px 0;text-align:left}
+.game-the-cathedral-of-saint-nobody .csn-bill .is-total{margin-top:5px;padding-top:7px;border-top:2px solid var(--verm);font:400 25px/1.1 var(--display)}
+.game-the-cathedral-of-saint-nobody .csn-bill .is-total b{font-weight:400}
+
+/* hold to peek */
+.game-the-cathedral-of-saint-nobody .csn-strip{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;height:60px;margin:0 16px 16px;padding:0 12px 5px;border:1px solid transparent;border-image:var(--cloth) 90 fill/30px stretch;color:var(--parch);text-align:left;touch-action:none}
+.game-the-cathedral-of-saint-nobody .csn-strip *{pointer-events:none}
+.game-the-cathedral-of-saint-nobody .csn-strip b{display:block;font:400 20px/1.1 var(--display);color:var(--goldhi)}
+.game-the-cathedral-of-saint-nobody .csn-strip small{display:block;font-size:14px;line-height:1.2;color:#cdbb94}
+.game-the-cathedral-of-saint-nobody .csn-under{position:absolute;z-index:3;inset:0;padding:14px 14px 80px;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;background:rgba(10,7,4,.84)}
+.game-the-cathedral-of-saint-nobody .csn-strip.is-held{z-index:4}
+.game-the-cathedral-of-saint-nobody .csn-secrets{max-height:100%;overflow:hidden;display:flex;flex-direction:column;gap:9px;padding:16px 20px 24px;border:1px solid transparent;border-image:var(--slip) 90 fill/30px stretch;color:var(--ink);font-size:16px;line-height:1.2;animation:csn-rise .2s cubic-bezier(.2,.8,.2,1)}
+.game-the-cathedral-of-saint-nobody .csn-money-in{display:flex;align-items:center;gap:10px}
+.game-the-cathedral-of-saint-nobody .csn-money-in svg{margin-block:-6px}
+.game-the-cathedral-of-saint-nobody .csn-money-in b{flex:none;white-space:nowrap;font:400 32px/1 var(--display)}
+.game-the-cathedral-of-saint-nobody .csn-boss{display:flex;align-items:center;gap:12px}
+.game-the-cathedral-of-saint-nobody .csn-boss b{display:block;font:400 20px/1.1 var(--display)}
+.game-the-cathedral-of-saint-nobody .csn-boss span{font-size:17px}
+.game-the-cathedral-of-saint-nobody .csn-names{display:flex;justify-content:space-between;gap:10px;padding:5px 10px 6px;background:var(--goldhi);font-size:16px}
+.game-the-cathedral-of-saint-nobody .csn-tastes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:14px}
+.game-the-cathedral-of-saint-nobody .csn-tastes div{padding:4px 2px 6px;background:#dfe8c6}
+.game-the-cathedral-of-saint-nobody .csn-tastes .loathe{background:#f3d3c2}
+.game-the-cathedral-of-saint-nobody .csn-tastes b{display:block;font-size:15px}
+.game-the-cathedral-of-saint-nobody .csn-wish{display:flex;align-items:center;gap:10px}
+.game-the-cathedral-of-saint-nobody .csn-wish b{display:block;font-size:15px;font-style:italic;font-weight:500}
+.game-the-cathedral-of-saint-nobody .csn-mysacks div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
+.game-the-cathedral-of-saint-nobody .csn-mysacks span{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 4px}
+.game-the-cathedral-of-saint-nobody .csn-mysacks span svg{margin-bottom:-1px}
+.game-the-cathedral-of-saint-nobody .csn-mysacks i{font:400 19px/1 var(--display)}
+.game-the-cathedral-of-saint-nobody .csn-mysacks small{flex-basis:100%;font-size:14px;line-height:1.05}
+.game-the-cathedral-of-saint-nobody .csn-seen p{display:flex;gap:8px;align-items:baseline;margin-top:1px}
+.game-the-cathedral-of-saint-nobody .csn-seen i{font:400 19px/1 var(--display)}
+
+@keyframes csn-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes csn-rise{from{transform:translateY(30px)}}
+@keyframes csn-unroll{from{transform:scaleX(0)}}
+@keyframes csn-land{from{transform:translateY(-60px) rotate(-30deg)}60%{transform:translateY(5px)}}
+@keyframes csn-flicker{50%{opacity:.72}}
+.game-the-cathedral-of-saint-nobody .csn-scene>*{animation:csn-in .28s cubic-bezier(.2,.8,.2,1) both}
+.game-the-cathedral-of-saint-nobody .csn-scene>:nth-child(2){animation-delay:.05s}.game-the-cathedral-of-saint-nobody .csn-scene>:nth-child(n+3){animation-delay:.1s}
+.game-the-cathedral-of-saint-nobody .csn-ground::after{animation:csn-flicker 3.7s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.game-the-cathedral-of-saint-nobody *,.game-the-cathedral-of-saint-nobody .csn-ground::after{animation:none!important;transition:none!important}}
+@container (min-height:760px){ /* tall phones: the picture on top, its name and worth on one line */
+  .game-the-cathedral-of-saint-nobody .csn-tiles:not(.is-two) .csn-tile{grid-template:minmax(0,1fr) auto 32px/1fr;gap:4px;padding:14px 14px 18px}
+  .game-the-cathedral-of-saint-nobody .csn-tiles:not(.is-two) .csn-word{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+  .game-the-cathedral-of-saint-nobody .csn-tiles:not(.is-two) .csn-word b{font-size:clamp(16px,4.7cqw,21px)}
+  .game-the-cathedral-of-saint-nobody .csn-tiles:not(.is-two) .csn-word small.plain{font-size:clamp(13px,3.7cqw,16px);white-space:nowrap}
+  .game-the-cathedral-of-saint-nobody .csn-tiles:not(.is-two) .csn-word.is-long b{font-size:16px;white-space:nowrap}
+}
+@container (max-height:640px){
+  .game-the-cathedral-of-saint-nobody h1{font-size:clamp(25px,7.1cqw,28px)}
+  .game-the-cathedral-of-saint-nobody .csn-ask{padding:0}
+  .game-the-cathedral-of-saint-nobody .csn-secrets .csn-money-in svg{width:44px;height:44px}
+  .game-the-cathedral-of-saint-nobody .csn-boss svg{width:46px;height:53px}
+  .game-the-cathedral-of-saint-nobody .csn-tastes svg{width:44px;height:44px}
+  .game-the-cathedral-of-saint-nobody .csn-tastes div{padding:2px 1px 4px}
+  .game-the-cathedral-of-saint-nobody .csn-tastes b{font-size:13.5px;letter-spacing:-.015em;white-space:nowrap}
+  .game-the-cathedral-of-saint-nobody .csn-secrets h2{font-size:16px}
+  .game-the-cathedral-of-saint-nobody .csn-scene{gap:7px;padding:15px 16px 6px}
+  .game-the-cathedral-of-saint-nobody .csn-ask p{font-size:16px;margin-top:2px}
+  .game-the-cathedral-of-saint-nobody .csn-strip{height:56px;margin:0 14px 13px}
+  .game-the-cathedral-of-saint-nobody .csn-under{padding:12px 12px 70px}
+  .game-the-cathedral-of-saint-nobody .csn-secrets{gap:5px;padding:10px 16px 18px}
+  .game-the-cathedral-of-saint-nobody .csn-btn{min-height:56px;padding-block:6px 10px}
+  .game-the-cathedral-of-saint-nobody .csn-money{height:52px}
+  .game-the-cathedral-of-saint-nobody .csn-tiles:not(.is-tall,.is-two) .csn-word.is-long b{font-size:15px;line-height:.94}
+  .game-the-cathedral-of-saint-nobody .csn-tiles:not(.is-tall,.is-two) .csn-word.is-long small{margin-top:1px;font-size:18px}
+  .game-the-cathedral-of-saint-nobody .csn-tiles:not(.is-tall,.is-two) .csn-word.is-long small.plain{font-size:15px}
+  .game-the-cathedral-of-saint-nobody .csn-tiles:not(.is-tall,.is-two) .csn-word.is-long{padding-top:7px}
+  .game-the-cathedral-of-saint-nobody .csn-money svg{width:44px;height:44px}
+  .game-the-cathedral-of-saint-nobody .csn-rest h1{font-size:30px}
+  .game-the-cathedral-of-saint-nobody .csn-money-in b{font-size:27px}
+  .game-the-cathedral-of-saint-nobody .csn-boss b{font-size:19px}
+  .game-the-cathedral-of-saint-nobody .csn-money-in,.game-the-cathedral-of-saint-nobody .csn-seen,.game-the-cathedral-of-saint-nobody .csn-wish{font-size:15px;line-height:1.12}
+  .game-the-cathedral-of-saint-nobody .csn-faces svg{height:112px;width:auto}
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "the-cathedral-of-saint-nobody",
+  "title": "The Cathedral of Saint Nobody",
+  "tagline": "Build one ridiculous cathedral together, bribe each other over the goats, secretly swap the mortar for sand, and blame somebody else when it falls down.",
+  "genre": "negotiation and bluffing",
+  "mode": "competitive",
+  "energy": "lively",
+  "minutes": "25 to 30 min",
+  "order": 2,
+  "colors": { "bg": "#F1E4C6", "ink": "#2B2118", "accent": "#C23B22" },
+  "howToPlay": [
+    "Your Patron is secret. At the end, each standing ornament they love pays 4 coins, each they hate costs 2, their odd wish pays 6.",
+    "Eight rounds, one storey each. The Master Builder changes every round and builds two of the four ornaments on offer.",
+    "HAGGLE: offer the Master Builder coins for one ornament. You pay only if it is built. Lying is free. A late offer can be answered.",
+    "PLAQUES: an ornament you paid for carries your name. If it still stands at the end, it pays you 3 coins, whoever your Patron is.",
+    "SACKS: everyone secretly sends one. Sand pays you 2 coins and adds a crack. All four mortar, a miracle: 2 coins each, 2 cracks mended.",
+    "We see how many sacks were sand, not whose. The Master Builder opens one and tells us what was inside. Perhaps truthfully.",
+    "At 8 cracks the top falls and we vote: who sent the most sand? Again after round 8. Most coins wins; if level, least sand."
+  ]
+}

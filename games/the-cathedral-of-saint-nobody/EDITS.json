@@ -1,0 +1,6 @@
+[
+ {
+  "problem": "Any disconnected phone pauses any running clock. Phones are mostly idle in the 60-second haggle and the 60-second inquest talk, so self-locking phones would stop the game nearly every round. STAND IN also has no default for the PATRON and TEACH screens, so a lost phone there can block the game.",
+  "fix": "edgeCases, replace the entry beginning 'A phone disconnects while its input is needed' with: 'A phone disconnects: during HAGGLE and INQUEST_TALK the clock keeps running, posted bribes stand, and that player does not count as final or finished talking. In PATRON, TEACH, BUILD, SACKS, RUBBLE, INSPECT_PICK, INSPECT_DECLARE, INQUEST_TEACH and INQUEST_VOTE, show the PAUSED overlay only if that player's input is still missing. The game resumes automatically when the phone returns.' In the STAND IN entry replace 'Defaults: bribe stays as posted;' with 'Defaults: PATRON, TEACH and INQUEST_TEACH are marked as read; bribe stays as posted;'. acceptanceTests, in REJOIN replace 'Disconnect a phone during haggling and confirm that the clock pauses, then use STAND IN.' with 'Disconnect a phone during haggling and confirm that the clock keeps running. Disconnect one before it sends a sack, confirm the PAUSED overlay, then use STAND IN.'"
+ }
+]
