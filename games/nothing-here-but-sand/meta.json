@@ -1,0 +1,20 @@
+{
+  "slug": "nothing-here-but-sand",
+  "title": "Nothing Here But Sand!",
+  "tagline": "Find the treasure, swear you didn't, and secretly talk exactly one other captain into helping you lift it.",
+  "genre": "bluffing",
+  "mode": "competitive",
+  "energy": "lively",
+  "minutes": "25 to 30 min",
+  "order": 3,
+  "colors": { "bg": "#F7E8C4", "ink": "#4A3423", "accent": "#4FB9C4" },
+  "howToPlay": [
+    "One chest hides under one of 12 spots. You each hold one TRUE clue. Together, the four clues leave exactly one spot.",
+    "Each day, send one captain a secret bottle: a spot to dig, and your true clue or a forgery. On one island, never the same captain twice running.",
+    "Talk! Promise, accuse and lie as much as you like. Just never show your phone. Then everyone secretly picks a spot to dig.",
+    "Dig alone and only your phone says sand or chest. One captain cannot lift it, so tell the table something. Truth is optional.",
+    "Two at the chest: full gold each. Three: half each. All four: nobody guarded the ship, monkeys steal it, and everyone gets nothing.",
+    "Found it alone, then helped lift it later? 2 extra gold on island 1, 3 on island 2, 6 on island 3. Two who share an empty hole cannot dig as a pair tomorrow.",
+    "Three days, then the tide takes the chest. Most gold after three islands wins. Tied? Whoever sent their own true clue most often wins."
+  ]
+}

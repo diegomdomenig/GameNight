@@ -1,0 +1,25 @@
+/* The table is one drawing on three transparent sheets. All shapes come from art.js; this file only sets things in motion. */
+.game-nothing-here-but-sand{background:#4FB9C4;user-select:none;-webkit-user-select:none;overflow:hidden}
+.game-nothing-here-but-sand .sheet{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.game-nothing-here-but-sand .mid,.game-nothing-here-but-sand .front{pointer-events:none}
+.game-nothing-here-but-sand .back,.game-nothing-here-but-sand .mid,.game-nothing-here-but-sand .front{isolation:isolate}
+.game-nothing-here-but-sand .cam{transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.game-nothing-here-but-sand .wash{opacity:0;transition:opacity .7s ease}
+.game-nothing-here-but-sand .l-prompt .in,.game-nothing-here-but-sand .in{transform-origin:0 0}
+
+/* the sea moves in small hand-drawn steps, like a flick book */
+.game-nothing-here-but-sand .back .nhs-waves1,.game-nothing-here-but-sand .back .nhs-waves2{animation-timing-function:steps(18)}
+.game-nothing-here-but-sand .back .nhs-foam{animation-timing-function:steps(14)}
+.game-nothing-here-but-sand .nhs-rays{animation-timing-function:steps(240)}
+.game-nothing-here-but-sand .nhs-icon.own{transform-box:fill-box;transform-origin:50% 50%}
+
+/* whoever must act has a glowing plaque */
+.game-nothing-here-but-sand .need{fill:#FFD75E;stroke:#4A3423;stroke-width:3;stroke-linejoin:round;animation:nhst-need 1s ease-in-out infinite alternate}
+@keyframes nhst-need{from{fill:#FFE48A}to{fill:#F0A21E}}
+
+.game-nothing-here-but-sand .go{pointer-events:auto;cursor:pointer;outline-offset:4px}
+.game-nothing-here-but-sand .go:hover{filter:brightness(1.06)}
+.game-nothing-here-but-sand .go:active{transform:translate(1px,3px)}
+.game-nothing-here-but-sand .up{transform:translateY(-32px)!important;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.game-nothing-here-but-sand .bunt{transition:transform .9s cubic-bezier(.5,0,.2,1)}.game-nothing-here-but-sand .up .bunt{transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){.game-nothing-here-but-sand .cam,.game-nothing-here-but-sand .up,.game-nothing-here-but-sand .bunt,.game-nothing-here-but-sand .wash{transition-duration:.01ms}}

@@ -1,0 +1,14 @@
+[
+ {
+  "problem": "Any phone gone for 5 seconds pauses every timer and covers the table with the overboard overlay. During the 60-second SCHEME talk phones are idle and will lock themselves, so the game would stop almost every day.",
+  "fix": "edgeCases, replace the entry beginning 'A phone locks or drops for more than 5 seconds' with: 'A phone is gone for more than 5 seconds: the game pauses and shows the overboard overlay only if that captain still owes an input, meaning an unsealed bottle in BOTTLE, an unconfirmed spot in DIG, or their own turn in SPOTLIGHT. In every other phase, including SCHEME and PEEK, timers keep running and the captain's portrait shows a small sleeping mark. A sleeping captain does not count as Ready to dig or Done. While paused, the host can press Carry on without them; that captain then sends no bottle, stays on the beach and says \"...\" until they return.' constants, replace the DISCONNECT_PAUSE entry with: 'DISCONNECT_PAUSE = 5 s without a phone that still owes an input before the game pauses'. acceptanceTests, in the Timer test replace 'and a disconnected phone pauses it until it returns or the host carries on' with 'and a disconnected phone pauses it only while that captain owes a bottle, a dig or a spotlight line, until it returns or the host carries on'."
+ },
+ {
+  "problem": "The PEEK table screen contradicts itself. It says each lamp lights when that captain taps Done, then says the lamps light together only at the end. The first version would show who is staring longest at their result.",
+  "fix": "tableScreens, replace the PEEK entry with: 'PEEK: \"Captains, inspect your holes\", with four unlit lamps. All four lamps light at the same moment, once all four captains have tapped Done or the 15 s are up. The Mac never shows or receives who has already tapped Done.'"
+ },
+ {
+  "problem": "Clue cards with the same wording are shown once, but no rule says which card survives. A forgery can have the same wording as a clue received earlier. The choice changes the Inquest stamp, the truth of gossip lines such as G1, G2, G3 and G8, and the forgery tie-break.",
+  "fix": "rules, in BOTTLE, STEP 3 replace 'Duplicates of the same wording are shown once.' with: 'If several cards have the same wording, only one is shown and only its origin counts. Keep the sender's own true clue first, then a newly dealt forgery, then the passed-on clue that was received earliest (same day: lower sender seat first). A kept forgery counts as a forgery chosen by this sender, not as a passed-on clue.'"
+ }
+]

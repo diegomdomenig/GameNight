@@ -1,0 +1,140 @@
+/* The phone: a page torn from the same picture book. Paper, planks and ink; the only colour of your own is the thin edge. */
+.game-nothing-here-but-sand{height:100%;min-height:0!important;position:relative;overflow:hidden;color:#4A3423;background:#F7E8C4;--ink:#4A3423;--soft:#7A5A3A;--cream:#FFF8E4;--paper:#F7E8C4;--deep:#E9D09B;--title:Superclarendon,"Cooper Black","Bookman Old Style",Rockwell,Georgia,serif;--wob:11px 7px 12px 6px/7px 12px 6px 11px;font:17px/1.32 "Gill Sans","Gill Sans MT","Avenir Next","Segoe UI",Roboto,sans-serif;word-spacing:.07em;-webkit-touch-callout:none}
+#stage>.done+.game-nothing-here-but-sand,#stage>.veil+.game-nothing-here-but-sand{height:calc(100% - 55px)}
+.game-nothing-here-but-sand svg{display:block;flex:none;overflow:visible}
+.game-nothing-here-but-sand .gn-token{display:inline-block;vertical-align:-.2em}
+.game-nothing-here-but-sand button{border:0;margin:0;padding:0;background:none;color:inherit;font:inherit;text-align:left}
+.game-nothing-here-but-sand button:focus-visible{outline:3px solid #2A5C8A;outline-offset:2px}
+.game-nothing-here-but-sand strong,.game-nothing-here-but-sand b,.game-nothing-here-but-sand h1,.game-nothing-here-but-sand h2{font-family:var(--title);font-weight:900}
+.game-nothing-here-but-sand .page{position:absolute;inset:0}.game-nothing-here-but-sand .page svg{width:100%;height:100%}
+.game-nothing-here-but-sand .edge{position:absolute;inset:0 auto 0 0;width:7px;background:var(--me);border-right:2.5px solid var(--ink)}
+.game-nothing-here-but-sand .sheet{position:relative;height:100%;display:flex;flex-direction:column;padding:0 10px 0 17px;max-width:520px;margin:0 auto}
+
+.game-nothing-here-but-sand .head{padding:14px 0 8px;display:grid;gap:5px}
+.game-nothing-here-but-sand h1{font-size:25px;line-height:1.1;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:anywhere}.game-nothing-here-but-sand h1.long{font-size:21px}
+.game-nothing-here-but-sand .head p{line-height:1.25;text-wrap:pretty}
+.game-nothing-here-but-sand .hurry,.game-nothing-here-but-sand .lastday,.game-nothing-here-but-sand .fib{font-weight:700;color:#A3240F}
+.game-nothing-here-but-sand .fedup{display:flex;align-items:center;gap:10px}
+.game-nothing-here-but-sand .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:11px;overflow:hidden auto;margin:0 -10px 0 -8px;padding:4px 10px 13px 8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}
+.game-nothing-here-but-sand .body::-webkit-scrollbar{display:none}
+.game-nothing-here-but-sand .body>*{flex:none}
+.game-nothing-here-but-sand .foot{display:grid;gap:5px;padding:4px 3px 9px 0}.game-nothing-here-but-sand .foot:empty{display:none}
+.game-nothing-here-but-sand .fine{font-size:16px;line-height:1.25;color:#694A2E;text-wrap:pretty}
+.game-nothing-here-but-sand .foot .fine{text-align:center}
+.game-nothing-here-but-sand .wait{min-height:58px;display:grid;place-items:center;color:#694A2E}
+.game-nothing-here-but-sand .enter>*{animation:nhp-in .32s cubic-bezier(.2,.9,.3,1) backwards}.game-nothing-here-but-sand .enter>:nth-child(2){animation-delay:.05s}.game-nothing-here-but-sand .enter>:nth-child(3){animation-delay:.1s}
+@keyframes nhp-in{from{opacity:0;transform:translateY(12px)}}
+
+/* a jetty plank with two nails */
+.game-nothing-here-but-sand .plank{min-height:58px;width:100%;padding:10px 30px;text-align:center;font:900 20px/1.1 var(--title);color:#3B2414;border:3px solid var(--ink);border-radius:var(--wob);box-shadow:3px 4px 0 var(--ink);
+ background:radial-gradient(circle at 14px 50%,#4A3423 3.5px,transparent 4.2px),radial-gradient(circle at calc(100% - 14px) 50%,#4A3423 3.5px,transparent 4.2px),linear-gradient(#F0C48C 0 4px,transparent 4px calc(100% - 8px),#B97B41 calc(100% - 8px)),#D9A268;transition:transform .09s,box-shadow .09s}
+.game-nothing-here-but-sand .plank:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
+.game-nothing-here-but-sand .plank:disabled{background:transparent;color:#7A5A3A;border-style:dashed;border-color:#8A6A48;box-shadow:none}
+.game-nothing-here-but-sand .plank.quiet{background:var(--cream)}
+.game-nothing-here-but-sand .pair{display:grid;grid-template-columns:auto 1fr;gap:12px}
+.game-nothing-here-but-sand .back{padding:0 15px;font-weight:700;border:3px solid var(--ink);border-radius:var(--wob);background:var(--cream)}
+
+/* tabs */
+.game-nothing-here-but-sand .tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -10px 0 -8px;border-top:3px solid var(--ink);background:var(--deep)}
+.game-nothing-here-but-sand .tabs button{position:relative;height:57px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;padding-bottom:4px;font-size:15px;font-weight:600;line-height:1.1;border-left:2px solid rgba(74,52,35,.28)}
+.game-nothing-here-but-sand .tabs button:first-child{border-left:0}
+.game-nothing-here-but-sand .tabs span{height:32px;display:grid;place-items:center}
+.game-nothing-here-but-sand .tabs [aria-current]{background:var(--paper);font-weight:700;margin-top:-3px;height:60px}
+.game-nothing-here-but-sand .tabs .call::after{content:"!";position:absolute;top:4px;right:12px;width:21px;height:21px;border-radius:50%;border:2px solid var(--ink);background:#EA7358;color:#2E1D10;font:900 14px/17px var(--title);text-align:center}
+
+/* pictures */
+.game-nothing-here-but-sand .body>.picture{flex:0 1 auto;min-height:140px;display:grid;grid-template:minmax(0,1fr)/100%;place-items:center}.game-nothing-here-but-sand .picture:first-child{margin-top:auto}.game-nothing-here-but-sand .picture:last-child,.game-nothing-here-but-sand .picture~:last-child{margin-bottom:auto}
+.game-nothing-here-but-sand .picture>svg{max-width:100%;max-height:100%}.game-nothing-here-but-sand .nhs-lookup{clip-path:inset(-2% -3% -2.6%)}
+.game-nothing-here-but-sand .vignette{width:100%;height:100%}
+.game-nothing-here-but-sand .picture+*{text-align:center}
+.game-nothing-here-but-sand .rank,.game-nothing-here-but-sand .verdict{text-align:center;font:900 24px/1.15 var(--title);text-wrap:balance}.game-nothing-here-but-sand .rank span{display:block;font:italic 19px/1.3 "Gill Sans","Avenir Next",sans-serif}
+.game-nothing-here-but-sand .verdict{font:19px/1.2 "Gill Sans","Avenir Next",sans-serif}.game-nothing-here-but-sand .verdict strong{font-size:26px}
+.game-nothing-here-but-sand .none{text-align:center;font-size:19px}
+
+/* paper: letters, cards, clue strip */
+.game-nothing-here-but-sand .letter,.game-nothing-here-but-sand .pity,.game-nothing-here-but-sand .prize{background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--wob);box-shadow:3px 4px 0 rgba(74,52,35,.3);padding:10px 13px}
+.game-nothing-here-but-sand .letter{display:grid;gap:7px}
+.game-nothing-here-but-sand .invite{font-size:18px;line-height:1.2}.game-nothing-here-but-sand .invite strong{display:block;font-size:23px;line-height:1.1;margin-top:4px}
+.game-nothing-here-but-sand .icons{display:flex;gap:4px;align-items:center}
+.game-nothing-here-but-sand .where{font-size:16px;line-height:1.2;font-weight:700;color:#A3240F}
+.game-nothing-here-but-sand .says{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:700;border-top:2px dashed #B99568;padding-top:8px}
+.game-nothing-here-but-sand .says.blank{min-height:42px;font-weight:400;color:#694A2E;font-style:italic}
+.game-nothing-here-but-sand .switch{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;margin:0 -13px -10px;padding:0 13px;border-top:2.5px solid var(--ink);background:var(--deep);border-radius:0 0 11px 9px/0 0 6px 5px;font-weight:600}
+.game-nothing-here-but-sand .switch i{flex:none;width:52px;height:28px;border:2.5px solid var(--ink);border-radius:15px;background:var(--cream);padding:2px}
+.game-nothing-here-but-sand .switch u{display:block;width:19px;height:19px;border-radius:50%;background:#B99568;border:2px solid var(--ink);transition:transform .16s}
+.game-nothing-here-but-sand .switch.on i{background:#7DA354}.game-nothing-here-but-sand .switch.on u{transform:translateX(24px);background:#FFF8E4}
+.game-nothing-here-but-sand .pity{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;font-size:18px}
+.game-nothing-here-but-sand .sent{line-height:1.4}
+.game-nothing-here-but-sand .origin{font-weight:700;color:#8A2413;font-size:16px}.game-nothing-here-but-sand .origin.own{color:#245439}.game-nothing-here-but-sand .origin.passed{color:#214D77}
+.game-nothing-here-but-sand h2{font-size:19px;line-height:1.15;margin-top:3px}
+.game-nothing-here-but-sand .strip{display:flex;align-items:center;gap:11px;padding:6px 12px;background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--wob)}
+.game-nothing-here-but-sand .strip small{display:block;font-size:15px;line-height:1.15;color:#245439;font-weight:700}.game-nothing-here-but-sand .strip b{font:700 20px/1.15 "Gill Sans","Gill Sans MT","Avenir Next","Segoe UI",Roboto,sans-serif;display:block}
+.game-nothing-here-but-sand .bigclue{flex:1;min-height:270px;margin:4px 14px 10px 8px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;background:var(--cream);border:3px solid var(--ink);border-radius:16px 11px 17px 10px/11px 17px 10px 16px;box-shadow:4px 6px 0 rgba(74,52,35,.3),inset 0 0 0 7px var(--cream),inset 0 0 0 9px #B99568}
+.game-nothing-here-but-sand .bigclue>svg{width:clamp(104px,24vh,190px);height:auto}.game-nothing-here-but-sand .bigclue b{font-size:clamp(27px,4.2vh,35px);line-height:1.1;text-wrap:balance}.game-nothing-here-but-sand .bigclue p{max-width:17em;text-wrap:balance}
+
+/* who gets it */
+.game-nothing-here-but-sand .crew{flex:1;display:grid;grid-template-rows:repeat(3,minmax(92px,1fr));gap:11px;max-height:480px}
+.game-nothing-here-but-sand .mate{position:relative;display:grid;grid-template-columns:minmax(112px,40%) 1fr;align-items:center;gap:14px;padding:0 12px 0 0;overflow:hidden;background:var(--cream);border:3px solid var(--ink);border-radius:var(--wob);box-shadow:3px 4px 0 var(--ink)}
+.game-nothing-here-but-sand .mate:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
+.game-nothing-here-but-sand .mate .face{align-self:stretch;position:relative;border-right:3px solid var(--ink);background:linear-gradient(#FBE5A8 52%,#4A3423 52% calc(52% + 2px),#4FB9C4 calc(52% + 2px) 78%,#F2CE7A 78%)}.game-nothing-here-but-sand .mate .face svg{position:absolute;left:5px;bottom:-2px;width:calc(100% - 10px);height:auto;max-height:calc(100% - 4px)}
+.game-nothing-here-but-sand .purse{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:18px;font-weight:700}
+.game-nothing-here-but-sand .mate b{font-size:23px;line-height:1.1;overflow-wrap:anywhere}
+.game-nothing-here-but-sand .mate small{display:block;font-size:16px;line-height:1.2;margin-top:3px}
+.game-nothing-here-but-sand .mate:disabled{background:var(--deep);box-shadow:none;border-style:dashed}.game-nothing-here-but-sand .mate:disabled .face{opacity:.45}
+.game-nothing-here-but-sand .mate .cloud{position:absolute;left:5px;top:4px}
+
+/* which clue */
+.game-nothing-here-but-sand .cards{display:grid;gap:9px}
+.game-nothing-here-but-sand .card{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;min-height:62px;padding:6px 12px;background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--wob);box-shadow:3px 3px 0 rgba(74,52,35,.35);transition:transform .16s}
+.game-nothing-here-but-sand .card b{display:block;font:700 20px/1.15 "Gill Sans","Gill Sans MT","Avenir Next","Segoe UI",Roboto,sans-serif}.game-nothing-here-but-sand .card .origin{display:block;line-height:1.15}
+.game-nothing-here-but-sand .card small{display:block;font-size:15px;line-height:1.2}.game-nothing-here-but-sand .card .warn{color:#A3240F;font-weight:700}
+.game-nothing-here-but-sand .card[aria-pressed=true]{background:#FFE48A;box-shadow:0 0 0 2px var(--ink),3px 5px 0 2px var(--ink);transform:translateX(5px)}
+
+/* the notebook map */
+.game-nothing-here-but-sand .map{position:relative;flex:1 1 280px!important;min-height:280px;max-height:540px;margin:0 -6px}
+.game-nothing-here-but-sand .under{position:absolute;inset:0}
+.game-nothing-here-but-sand .spot{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 0;text-align:center;background:var(--cream);border:2.5px solid var(--ink);border-radius:9px 6px 10px 5px/6px 10px 5px 9px;box-shadow:2px 3px 0 rgba(74,52,35,.4)}
+.game-nothing-here-but-sand .spot b{width:min-content;font-size:13px;line-height:1.02;letter-spacing:-.045em;word-spacing:0}
+.game-nothing-here-but-sand .spot .icons{gap:0;min-height:20px}
+.game-nothing-here-but-sand .marks{position:absolute;bottom:-9px;left:0;right:0;z-index:3;display:flex;gap:3px;align-items:center;justify-content:center}.game-nothing-here-but-sand .marks:empty{display:none}
+.game-nothing-here-but-sand .view{display:none}.game-nothing-here-but-sand .marks.many>*+*{margin-left:-11px}.game-nothing-here-but-sand .roomy .view{display:block;margin-bottom:-3px}.game-nothing-here-but-sand .roomy .spot{justify-content:flex-start;padding-top:4px;gap:2px}.game-nothing-here-but-sand .roomy .marks{position:static}.game-nothing-here-but-sand .roomy .icons:not(.four) svg{width:24px;height:24px}.game-nothing-here-but-sand .is-no .view,.game-nothing-here-but-sand .is-pity .view,.game-nothing-here-but-sand .is-empty .view{opacity:.4}
+.game-nothing-here-but-sand .dug{position:relative;display:block}.game-nothing-here-but-sand .dug .gn-token{position:absolute;left:7px;top:-2px}
+.game-nothing-here-but-sand .named{display:flex;align-items:center;gap:1px}
+.game-nothing-here-but-sand .spot.is-no,.game-nothing-here-but-sand .spot.is-pity{background:repeating-linear-gradient(-45deg,rgba(74,52,35,.13) 0 2px,transparent 2px 7px),#DCC9A0;box-shadow:none}
+.game-nothing-here-but-sand .spot.is-no b,.game-nothing-here-but-sand .spot.is-no .icons,.game-nothing-here-but-sand .spot.is-pity b,.game-nothing-here-but-sand .spot.is-pity .icons{opacity:.72}
+.game-nothing-here-but-sand .spot .empty{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-11deg);padding:1px 6px;border:3px solid #BF2F1C;border-radius:4px;color:#BF2F1C;background:rgba(255,248,228,.9);font:900 14.5px/1.2 var(--title)}
+.game-nothing-here-but-sand .spot.is-empty{background:#DCC9A0;box-shadow:none}.game-nothing-here-but-sand .spot.is-empty b,.game-nothing-here-but-sand .spot.is-empty .icons{opacity:.5}.game-nothing-here-but-sand .spot.is-empty .empty{display:block}
+.game-nothing-here-but-sand .cross{display:none!important;position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);pointer-events:none}
+.game-nothing-here-but-sand .cross path{fill:none;stroke:#4A3423;stroke-width:4;stroke-linecap:round;opacity:.55}
+.game-nothing-here-but-sand .spot.is-crossed{background:#EADBB6;box-shadow:none}.game-nothing-here-but-sand .spot.is-crossed .cross{display:block!important}
+.game-nothing-here-but-sand .spot.is-chosen{background:#FFD75E;border-color:#2E1D10;box-shadow:0 0 0 3px #2E1D10,4px 7px 0 2px rgba(46,29,16,.5);transform:scale(1.05) translateY(-2px);z-index:2}
+.game-nothing-here-but-sand .spot.is-chosen b,.game-nothing-here-but-sand .spot.is-chosen .icons{opacity:1}
+.game-nothing-here-but-sand .after{display:grid;gap:4px}
+.game-nothing-here-but-sand .legend{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:15px;line-height:1.2}.game-nothing-here-but-sand .legend span{display:flex;align-items:center;gap:6px}.game-nothing-here-but-sand .legend span>svg:first-child{max-height:24px;width:auto}
+
+/* hold to peek: one card, one place, one size, one ink */
+.game-nothing-here-but-sand .peek{display:grid;gap:10px;flex:1;align-content:center}.game-nothing-here-but-sand .day{text-align:center;font:900 20px/1.1 var(--title)}
+.game-nothing-here-but-sand .hold{position:relative;display:block;width:100%;max-width:400px;margin:0 auto;aspect-ratio:320/200;touch-action:none;-webkit-user-select:none;user-select:none}
+.game-nothing-here-but-sand .hold>span:not(.hint){position:absolute;inset:0}.game-nothing-here-but-sand .hold svg{width:100%;height:100%}
+.game-nothing-here-but-sand .hold .wide{visibility:hidden}.game-nothing-here-but-sand .hold.open .wide{visibility:visible}.game-nothing-here-but-sand .hold.open .shut,.game-nothing-here-but-sand .hold.open .hint{visibility:hidden}
+.game-nothing-here-but-sand .hold .hint{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);white-space:nowrap;padding:2px 13px;background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--wob);font-weight:700;font-size:18px}
+.game-nothing-here-but-sand .hold .words{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 24px;font-size:24px;line-height:1.2;color:var(--ink);pointer-events:none}
+.game-nothing-here-but-sand .digs{display:grid;gap:14px}.game-nothing-here-but-sand .digs section{display:grid;gap:5px}.game-nothing-here-but-sand .digs .hold{max-width:270px}.game-nothing-here-but-sand .digs .hold .words{font-size:20px}
+
+/* the spotlight */
+.game-nothing-here-but-sand .speak{flex:1;display:grid;gap:26px;align-content:start;padding-top:4px}
+.game-nothing-here-but-sand .bubble{position:relative;min-height:88px;width:100%;padding:12px 18px;text-align:center;font:900 25px/1.1 var(--title);background:var(--cream);border:3px solid var(--ink);border-radius:26px 20px 28px 18px/20px 28px 18px 26px;box-shadow:3px 5px 0 var(--ink);text-wrap:balance}
+.game-nothing-here-but-sand .bubble::after{content:"";position:absolute;left:50%;bottom:-14px;width:22px;height:22px;margin-left:-11px;background:var(--cream);border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) skew(12deg,12deg)}
+.game-nothing-here-but-sand button.bubble:active{transform:translate(2px,3px);box-shadow:1px 2px 0 var(--ink)}
+.game-nothing-here-but-sand .bubble.told{display:grid;place-items:center;margin:auto 0 12px}
+.game-nothing-here-but-sand .speaker{display:grid;place-items:center;margin-top:-6px}.game-nothing-here-but-sand .speaker svg{width:clamp(140px,31vh,250px);height:auto}
+.game-nothing-here-but-sand .beam{display:grid;place-items:end center;width:min(100%,300px);aspect-ratio:1;overflow:hidden;border-radius:50%;border:3px solid var(--ink);background:#FFE48A;box-shadow:0 0 0 12px #FBE5A8,0 0 0 15px var(--ink)}
+.game-nothing-here-but-sand .beam svg{width:74%;height:auto}
+
+.game-nothing-here-but-sand .prize{display:grid;justify-items:center;gap:8px;text-align:center;padding:18px 16px;margin:4px 4px 6px 0}.game-nothing-here-but-sand .prize b{font-size:23px;line-height:1.12;text-wrap:balance}.game-nothing-here-but-sand .prize p{font-size:18px;text-wrap:balance}
+.game-nothing-here-but-sand .prize.big{flex:1;align-content:center;gap:14px;margin:4px 14px 10px 8px}.game-nothing-here-but-sand .prize.big svg{width:clamp(150px,30vh,240px);height:auto}.game-nothing-here-but-sand .prize.big b{font-size:clamp(27px,4vh,33px)}.game-nothing-here-but-sand .prize.big p{font-size:20px}
+@media(max-height:660px){.game-nothing-here-but-sand h1{font-size:24px}.game-nothing-here-but-sand .head{padding:11px 0 6px}.game-nothing-here-but-sand .plank{min-height:54px}.game-nothing-here-but-sand .prize:not(.big){padding:9px 12px;gap:4px}.game-nothing-here-but-sand .prize:not(.big) svg{width:70px;height:auto}}
+/* small phones: the clue cards come first; the chosen one is marked anyway */
+@media(max-height:700px){.game-nothing-here-but-sand .mine .says,.game-nothing-here-but-sand .fine.spare{display:none}}
+@media(min-width:380px){.game-nothing-here-but-sand .spot b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.game-nothing-here-but-sand .enter>*{animation:none}}
