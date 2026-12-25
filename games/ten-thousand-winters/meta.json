@@ -1,0 +1,20 @@
+{
+  "slug": "ten-thousand-winters",
+  "title": "Ten Thousand Winters",
+  "tagline": "Carve a secret picture in stone, beg your family to read it before disaster ruins it, and keep the village fire alive together.",
+  "genre": "drawing and deduction",
+  "mode": "cooperative",
+  "energy": "lively",
+  "minutes": "20 to 28 min",
+  "order": 5,
+  "colors": { "bg": "#14100E", "ink": "#EBD9B8", "accent": "#F28C28" },
+  "howToPlay": [
+    "Secretly carve your word as a picture: at most 7 lines, no letters, no numbers, no agreed signals. Bad artists welcome. An unfinished stone costs 2 flames and spares the others nothing.",
+    "Then disasters strike. Every stone still hidden is hit again and again, so its picture gets worse and worse.",
+    "Beg for your stone in one sentence: only about the damage, never the picture. Then all vote for one stone to uncover and guess now.",
+    "Its carver stays silent. The others guess alone, then talk, then lock secret answers. Never say your own word aloud, not even to rule it out.",
+    "3 right: gain a flame. 2 right: no change. 1 right: lose one. None right: lose three. Torn between two words? Split your answers.",
+    "Once per game each: your Cloak blocks the next disaster for someone else's stone. Your Memory brings back one lost line of your own.",
+    "The fire starts with 5 flames and holds 8. The last stone counts double, and if nobody gets it right the fire goes out. One flame left at the end and you all win."
+  ]
+}

@@ -1,0 +1,133 @@
+/* Ten Thousand Winters: the shared table. The scene is laid out in a 1440 x 848 space and scaled as one piece by table.js. */
+.game-ten-thousand-winters{position:absolute;inset:0;overflow:hidden;background:#14100E;color:#F0DFC0;font:600 24px/1.25 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif}
+.game-ten-thousand-winters .tw-world{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.game-ten-thousand-winters .tw-back,.game-ten-thousand-winters .tw-cave,.game-ten-thousand-winters .tw-light{position:absolute;inset:0}
+.game-ten-thousand-winters .tw-scene{position:absolute;inset:0}
+.game-ten-thousand-winters .tw-cave>svg{position:absolute;inset:0}
+
+/* firelight that never sits still */
+.game-ten-thousand-winters .tw-light{pointer-events:none;opacity:var(--warm,.5);background:radial-gradient(620px 460px at var(--fx,475px) var(--fy,700px),rgba(255,178,77,.42),rgba(242,140,40,.16) 45%,transparent 72%)}
+.game-ten-thousand-winters .tw-light::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 640px at var(--fx,475px) var(--fy,700px),rgba(255,150,50,.24),transparent 70%);animation:tw-flicker 2.6s ease-in-out infinite}
+@keyframes tw-flicker{0%,100%{opacity:.35}18%{opacity:.9}30%{opacity:.5}47%{opacity:1}62%{opacity:.42}80%{opacity:.85}}
+
+/* every piece on the stage */
+.game-ten-thousand-winters .tw-i{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .72s cubic-bezier(.35,.05,.2,1),opacity .45s ease,filter .45s ease}
+.game-ten-thousand-winters .tw-in{position:relative;transform-origin:50% 60%}
+.game-ten-thousand-winters .tw-in+.tw-in{position:absolute;left:0;top:0}
+.game-ten-thousand-winters .is-faded{opacity:.35!important}
+
+/* lettering on the lintel */
+.game-ten-thousand-winters .tw-prompt{width:890px;height:98px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#24160E;padding-top:4px}
+.game-ten-thousand-winters .tw-prompt.has-marks{padding-top:10px}
+.game-ten-thousand-winters .tw-prompt>svg,.game-ten-thousand-winters .tw-prompt>.tw-written{flex:none;margin:-6px 0 -5px}
+.game-ten-thousand-winters .tw-prompt.is-lone>svg{margin:0}
+.game-ten-thousand-winters .tw-sub{font-weight:700;white-space:nowrap;line-height:1.2;display:flex;align-items:center;white-space:pre}
+.game-ten-thousand-winters .tw-who{display:inline-flex;align-items:center;gap:7px;font-weight:700;white-space:nowrap}
+.game-ten-thousand-winters .tw-written{white-space:nowrap;font-weight:700;letter-spacing:.02em;color:#3A2417;text-shadow:1px 2px 0 #F3E3C2}
+.game-ten-thousand-winters .tw-written.is-bone{color:#FFF0CF;text-shadow:0 0 6px #1A0E08,2px 3px 0 #1A0E08}
+.game-ten-thousand-winters .tw-written.is-flame,.game-ten-thousand-winters .tw-written.is-gold{color:#FFC04A;text-shadow:0 0 6px #2B0D04,2px 3px 0 #2B0D04}
+
+/* signs of stone */
+.game-ten-thousand-winters .tw-board{position:relative;color:#24160E}
+.game-ten-thousand-winters .tw-board>svg,.game-ten-thousand-winters .tw-truth>svg,.game-ten-thousand-winters .tw-award>svg:first-child,.game-ten-thousand-winters .tw-stake>svg:first-child,.game-ten-thousand-winters .tw-double>svg:first-child,.game-ten-thousand-winters .tw-tally>svg{position:absolute;left:0;top:0}
+.game-ten-thousand-winters .tw-words{position:absolute;inset:4px 14px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.game-ten-thousand-winters .tw-words b{font-weight:700;line-height:1.12;white-space:nowrap}
+.game-ten-thousand-winters .on-dark{color:#F0DFC0}
+.game-ten-thousand-winters .tw-tip{font-size:28px;text-wrap:balance;line-height:1.22;font-weight:700;padding:0 14px}
+.game-ten-thousand-winters .tw-tip.is-small{font-size:23px;padding-top:2px}
+.game-ten-thousand-winters .tw-saved{font-size:23px}
+
+/* the strip of disasters */
+.game-ten-thousand-winters .tw-hits{width:116px;text-align:center;font-size:19px;line-height:24px;font-weight:700;color:#F0DFC0;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}
+.game-ten-thousand-winters .is-now>.tw-in{animation:tw-throb .8s ease-in-out infinite alternate}
+
+.game-ten-thousand-winters .tw-hits.is-past{color:#A9967C}
+@keyframes tw-throb{from{transform:none}to{transform:scale(1.07)}}
+.game-ten-thousand-winters .is-answer{filter:drop-shadow(0 0 16px #FFC83D)}
+.game-ten-thousand-winters .is-glowing>.tw-in{animation:tw-throb 1s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px #FFC83D)}
+
+.game-ten-thousand-winters[data-phase=chapterOpen] .ttw-exit,.game-ten-thousand-winters .ttw-cave.is-final .ttw-exit{display:none}
+
+/* sparks and dust */
+.game-ten-thousand-winters .tw-air{position:absolute;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.game-ten-thousand-winters .tw-air>i{position:absolute;border-radius:46% 54% 40% 60%;box-shadow:0 0 9px currentColor}
+.game-ten-thousand-winters .tw-carry{position:absolute;filter:drop-shadow(0 0 12px #F28C28)}
+
+/* names on the ledge */
+.game-ten-thousand-winters .tw-plate{width:224px;height:46px;display:flex;align-items:center;justify-content:center;gap:8px;color:#F0DFC0;white-space:nowrap;text-shadow:0 2px 3px #000,0 0 8px rgba(0,0,0,.8)}
+.game-ten-thousand-winters .tw-plate b{font-weight:700;line-height:1.1}
+.game-ten-thousand-winters .tw-plate>span:not([class]){display:flex;align-items:center;gap:8px}
+.game-ten-thousand-winters .tw-plate.is-solid>span:not([class]){background:#1C120D;padding:3px 13px 4px;border-radius:10px 14px 9px 13px;box-shadow:0 2px 0 #0B0705,0 0 0 2px #5E4532}
+.game-ten-thousand-winters .tw-plate.is-needed b{color:#FFD166}
+.game-ten-thousand-winters .tw-plate.is-needed .ttw-hand{animation:tw-beckon .9s ease-in-out infinite alternate}
+@keyframes tw-beckon{from{transform:translateY(2px)}to{transform:translateY(-5px) rotate(5deg)}}
+.game-ten-thousand-winters .tw-belt{display:flex;gap:12px}
+.game-ten-thousand-winters .tw-left{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;align-items:center;color:#F0DFC0;font-size:28px;text-shadow:0 2px 4px #000}
+.game-ten-thousand-winters .tw-left>span:first-child{flex-basis:100%;text-align:center;color:#FFD166;font-size:24px;font-weight:700}
+.game-ten-thousand-winters .tw-tally{position:relative;width:38px;height:38px;color:#24160E}
+.game-ten-thousand-winters .tw-tally b{position:absolute;inset:0 0 4px;display:grid;place-items:center;font-size:20px;font-weight:700;line-height:1}
+.game-ten-thousand-winters .tw-tally.is-blank b{color:#D8B98C;font-size:18px}
+.game-ten-thousand-winters .tw-tlabel{width:136px;text-align:left;font-size:21px;font-weight:700;line-height:30px;white-space:nowrap;text-shadow:0 2px 4px #000}
+
+/* the next disaster */
+.game-ten-thousand-winters .tw-next{display:flex;align-items:center;gap:18px;text-align:left;width:100%}
+.game-ten-thousand-winters .tw-pic{flex:none;width:126px;height:96px;border-radius:16px 20px 14px 22px;overflow:hidden;box-shadow:0 0 0 3px #4A3626,2px 3px 0 3px #F3E3C2}
+.game-ten-thousand-winters .tw-nexthead{display:flex;align-items:center;gap:12px;margin-left:-4px}
+.game-ten-thousand-winters .tw-nexthead span{background:#7A2E2B;color:#F0DFC0;font-weight:700;font-size:21px;line-height:1;padding:6px 12px 7px;border-radius:7px 10px 6px 11px}
+.game-ten-thousand-winters .tw-next p{text-wrap:balance;line-height:1.18;font-weight:700}
+.game-ten-thousand-winters .tw-beam{background:radial-gradient(50% 50% at 50% 50%,rgba(255,200,110,.62),rgba(242,140,40,.22) 55%,transparent)}
+
+/* strike */
+.game-ten-thousand-winters .tw-fx,.game-ten-thousand-winters .tw-stonefx{overflow:hidden;pointer-events:none}
+.game-ten-thousand-winters .tw-fx.is-thin{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.game-ten-thousand-winters .is-saved{filter:drop-shadow(0 0 22px #FFC83D)}
+.game-ten-thousand-winters .is-hit>.tw-in{animation:tw-jolt .13s linear 1s 18 alternate}
+@keyframes tw-jolt{from{transform:translate(-3px,1px) rotate(-.7deg)}to{transform:translate(3px,-1px) rotate(.8deg)}}
+.game-ten-thousand-winters .tw-newhit{animation:tw-hit .45s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes tw-hit{from{opacity:0}40%{opacity:1}}
+
+/* opening: a pebble for each vote */
+.game-ten-thousand-winters .tw-ballot{width:104px;display:flex;flex-direction:column;align-items:center}
+.game-ten-thousand-winters .tw-ballot b{margin-top:-8px;max-width:104px;padding:1px 8px 2px;background:#1C120D;border-radius:8px 11px 7px 10px;line-height:1.2;font-weight:700;white-space:nowrap}
+
+/* reading */
+.game-ten-thousand-winters .tw-mark{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left}
+.game-ten-thousand-winters .tw-mark>div{display:flex;align-items:center;gap:7px}
+.game-ten-thousand-winters .tw-mark>div svg{flex:none}
+.game-ten-thousand-winters .tw-mark b{line-height:1;white-space:normal}
+.game-ten-thousand-winters .tw-mark span{font-size:19px;line-height:1.08;font-weight:700}
+.game-ten-thousand-winters .tw-vote{position:relative}
+.game-ten-thousand-winters .tw-truth{position:relative;width:480px;height:104px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+.game-ten-thousand-winters .tw-truth>div{position:absolute;inset:0 0 10px;display:grid;place-items:center}
+.game-ten-thousand-winters .tw-stake,.game-ten-thousand-winters .tw-double{position:relative;width:82px;height:96px;color:#24160E;display:flex;flex-direction:column;align-items:center;padding-top:9px;text-align:center}
+.game-ten-thousand-winters .tw-stake>span,.game-ten-thousand-winters .tw-double>span{position:relative;font-size:18px;line-height:20px;font-weight:700;white-space:nowrap}
+.game-ten-thousand-winters .tw-stake>svg:not(:first-child),.game-ten-thousand-winters .tw-double>svg:not(:first-child){position:relative;margin:-3px 0 -7px}
+.game-ten-thousand-winters .tw-stake i{position:relative;font:800 16px/16px "Avenir Next",Avenir,"Segoe UI",sans-serif;color:#24160E;white-space:nowrap}
+.game-ten-thousand-winters .tw-stake>b,.game-ten-thousand-winters .tw-double>b{position:relative;font-size:18px;line-height:18px;font-weight:800;margin-top:9px;white-space:nowrap}
+.game-ten-thousand-winters .tw-double>b{margin-top:4px}
+.game-ten-thousand-winters .tw-double{width:116px;height:100px;padding-top:9px}
+.game-ten-thousand-winters .tw-delta{width:184px;display:grid;place-items:center;filter:drop-shadow(0 4px 10px #000)}
+.game-ten-thousand-winters .tw-veil{background:radial-gradient(560px 470px at var(--x) var(--y),transparent 45%,rgba(8,4,3,.72))}
+
+/* chapter, ending, gallery, prizes */
+.game-ten-thousand-winters .tw-chapter{width:890px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.game-ten-thousand-winters .tw-chapter p{font-size:28px;font-weight:700;line-height:1.1;text-shadow:0 2px 5px #000,0 0 10px #000}
+.game-ten-thousand-winters .tw-centre{display:flex;justify-content:center}
+.game-ten-thousand-winters .is-dancing>.tw-in{animation:tw-dance .62s ease-in-out infinite alternate}
+.game-ten-thousand-winters .is-dancing:nth-of-type(2n)>.tw-in{animation-delay:-.31s}
+@keyframes tw-dance{from{transform:none}to{transform:translateY(-15px) rotate(1.5deg)}}
+.game-ten-thousand-winters .tw-cap{display:flex;align-items:center;gap:12px;width:100%;white-space:nowrap;padding:0 8px;font-size:23px;font-weight:700}
+.game-ten-thousand-winters .tw-cap b{flex:1;text-align:center}
+.game-ten-thousand-winters .tw-gready{width:800px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:25px;font-weight:700;text-shadow:0 2px 4px #000}
+.game-ten-thousand-winters .tw-award{position:relative;width:456px;height:206px;display:flex;align-items:center;gap:14px;padding:0 20px 12px 18px;color:#24160E}
+.game-ten-thousand-winters .tw-award>svg{flex:none;position:relative}
+.game-ten-thousand-winters .tw-award>div{position:relative;flex:1;display:grid;gap:7px}
+.game-ten-thousand-winters .tw-award h3{margin:-4px 0 0 -6px;display:grid;gap:0}
+.game-ten-thousand-winters .tw-award h3>*{margin-bottom:-7px}
+.game-ten-thousand-winters .tw-award p{font-size:20px;line-height:1.2}
+.game-ten-thousand-winters .tw-winners{display:flex;flex-wrap:wrap;gap:4px 14px}
+.game-ten-thousand-winters .tw-award p.tw-winners{font-size:25px}
+
+@media(prefers-reduced-motion:reduce){
+.game-ten-thousand-winters .tw-light::after,.game-ten-thousand-winters .tw-in,.game-ten-thousand-winters .ttw-hand{animation:none!important}
+}

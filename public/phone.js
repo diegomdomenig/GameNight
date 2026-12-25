@@ -2,7 +2,7 @@ import { h, token, post, listen, toast, sound, tone, noise, unlockAudio, clockTe
 const $ = (id) => document.getElementById(id);
 const KEY = 'gn-token' + (new URLSearchParams(location.search).get('as') || ''); // ?as=2 gives a second pretend phone in one browser
 const store = { get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
-let mine = store.get(KEY), data = null, game = null, loading = null, name = store.get('gn-name'), clock = { on: false }, wasNeeded = false, line;
+let mine = store.get(KEY), data = null, game = null, loading = null, name = store.get('gn-name'), clock = { on: false }, wasNeeded = false, running = null, ending = null, line;
 addEventListener('pointerdown', unlockAudio);
 window.gn = { get data() { return data; } }; // read by tools/play.js; holds only what this phone may see
 
@@ -58,7 +58,7 @@ function lobby() {
 }
 async function play() {
   const s = data.session; $('stage').dataset.view = 'game';
-  clock = s.timer && !s.over ? { on: true, left: s.timer.left, at: performance.now(), running: s.timer.running } : { on: false };
+  clock = s.timer && !s.over ? { on: true, quiet: s.timer.step && !(data.view && data.view.yourMove), left: s.timer.left, at: performance.now(), running: s.timer.running } : { on: false };
   if (!game || game.id !== s.id) {
     if (loading === s.id) return;
     loading = s.id; if (game) game.screen.close(); game = null;
@@ -71,6 +71,10 @@ async function play() {
     if (data.session.id !== game.id) return play();
   }
   const now = data.session, note = $('note');
+  // The Mac tells who won. Phones that were playing wait until it has done so, and then show the result too
+  if (!now.over) running = now.id;
+  else if (running === now.id) { running = null; ending = { id: now.id, until: performance.now() + 2600 }; setTimeout(() => { ending = null; draw(); }, 2600); }
+  if (now.over && ending && ending.id === now.id && performance.now() < ending.until) { if (note) note.remove(); wasNeeded = false; $('stage').prepend(h('div.veil#note', 'Look at the Mac!')); return; }
   try { game.screen.render(data.view, { over: now.over, paused: now.paused, timer: now.timer, players: now.players }); } catch (e) { console.error(e); }
   if (note) note.remove();
   if (now.over) $('stage').prepend(h('div.done#note', now.over.headline));
@@ -86,7 +90,7 @@ function draw() {
   if (data.you == null) join(); else if (data.session) play(); else { clock = { on: false }; lobby(); }
 }
 function timeLeft() { return clock.on ? Math.max(0, clock.left - (clock.running ? performance.now() - clock.at : 0)) : null; }
-setInterval(() => { const l = timeLeft(); $('clock').textContent = l == null ? '' : clockText(l); }, 200);
+setInterval(() => { const l = clock.quiet ? null : timeLeft(); $('clock').textContent = l == null ? '' : clockText(l); }, 200);
 $('menu').onclick = () => {
   const s = data.session, d = $('sheet'), close = () => d.close();
   d.replaceChildren(h('div', h('h2', s ? s.title : 'Game Night'),

@@ -125,7 +125,8 @@ async function table() {
   $('gtitle').textContent = s.title;
   const need = new Set((!s.over && data.view && data.view.waiting) || []);
   $('who').replaceChildren(...s.players.map((p) => h('div.pl', { class: (need.has(p.seat) ? 'need ' : '') + (data.players[p.seat].online ? '' : 'away ') + (s.players.map((q) => q.name).join('').length + s.title.length > 40 ? 'long' : '') }, token(p, 20), h('b', p.name))));
-  clock = s.timer ? { left: s.timer.left, at: performance.now(), running: s.timer.running, on: true } : { on: false };
+  // A short step of a reveal runs by itself: no clock, or people think they are late for something
+  clock = s.timer ? { left: s.timer.left, at: performance.now(), running: s.timer.running, on: true, quiet: s.timer.step && !need.size } : { on: false };
   $('paused').hidden = !s.paused || !!s.over;
   const away = data.players.filter((p) => !p.online).map((p) => p.name || 'an empty seat');
   $('rejoin').hidden = !away.length || !data.url;
@@ -149,7 +150,7 @@ async function table() {
 }
 function timeLeft() { return clock.on ? Math.max(0, clock.left - (clock.running ? performance.now() - clock.at : 0)) : null; }
 setInterval(() => {
-  const l = timeLeft(), el = $('clock');
+  const l = clock.quiet ? null : timeLeft(), el = $('clock');
   el.textContent = l == null || (data && data.session && data.session.over) ? '' : clockText(l);
   const low = l != null && l < 6000 && l > 0 && clock.running; el.classList.toggle('low', !!low);
   const sec = Math.ceil((l || 0) / 1000); if (low && sec !== lastTick) sound('tick'); lastTick = sec;

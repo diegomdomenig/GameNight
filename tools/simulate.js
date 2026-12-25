@@ -1,9 +1,9 @@
 'use strict';
-// node tools/simulate.js <slug> [games=150]  Plays whole games with robots on a fake clock and checks the contract.
+// node tools/simulate.js <slug> [games=150] [--from=1]  Plays whole games with robots on a fake clock and checks the contract.
 try { require('os').setPriority(15); } catch {} // give way to browsers and people
 const { Session, makeRng, clone } = require('../lib/session');
 const games = require('../lib/games');
-const [slug, countArg] = process.argv.slice(2), COUNT = Number(countArg) || 150, MAX = 4000, BUDGET = 50000;
+const [slug, countArg] = process.argv.slice(2).filter((a) => !a.startsWith("--")), COUNT = Number(countArg) || 150, FROM = Number((process.argv.find((a) => a.startsWith('--from=')) || '').slice(7)) || 1, MAX = 4000, BUDGET = 50000;
 const g = games.check(slug);
 if (g.problems.length) { const only = g.problems.filter((p) => !/^missing (table|phone|cover)/.test(p)); if (only.length || !g.game) { if (!g.game && !only.length) { g.game = require(require('path').join(games.ROOT, slug, 'game.js')); console.log('Note: ' + g.problems.join(', ')); } else { console.error(g.problems.join('\n')); process.exit(1); } } }
 const names = ['Ana', 'Ben', 'Cleo', 'Dov'], cols = ['#ff5a4f', '#3fa9ff', '#ffc928', '#46c96b'], shapes = ['circle', 'square', 'triangle', 'diamond'];
@@ -53,7 +53,8 @@ function play(seed) {
 }
 const t0 = Date.now(), wins = [0, 0, 0, 0], all = {}; let steps = 0, done = 0, none = 0, heads = {};
 try {
-  for (let i = 1; i <= COUNT && Date.now() - t0 < BUDGET; i++) { const o = play(i); done++; steps += o.steps; o.r.winners.forEach((w) => wins[w]++); if (!o.r.winners.length) none++; for (const k in o.phases) all[k] = (all[k] || 0) + o.phases[k]; heads[o.r.headline] = (heads[o.r.headline] || 0) + 1; }
+  for (let i = 1; i <= COUNT && Date.now() - t0 < BUDGET; i++) { const o = play(FROM + i - 1); done++; steps += o.steps; o.r.winners.forEach((w) => wins[w]++); if (!o.r.winners.length) none++; for (const k in o.phases) all[k] = (all[k] || 0) + o.phases[k]; heads[o.r.headline] = (heads[o.r.headline] || 0) + 1; }
 } catch (e) { console.error('FAILED ' + e.message); if (process.argv.includes('--state')) console.error(JSON.stringify(e.state, null, 1).slice(0, 6000)); process.exit(1); }
+if (done < COUNT) console.log(`TIME RAN OUT after ${done} of ${COUNT} games. Go on with --from=${FROM + done}`);
 console.log(`OK ${slug}: ${done} games, about ${Math.round(steps / done)} steps each. Wins by seat ${wins.join('/')}, nobody won ${none}.\nPhases seen: ${Object.entries(all).map(([k, v]) => k + ' ' + v).join(', ')}\nEndings: ${Object.entries(heads).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `${k} (${v})`).join('; ')}`);
 process.exit(0);

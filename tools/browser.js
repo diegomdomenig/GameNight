@@ -4,19 +4,22 @@ const puppeteer = require('puppeteer-core');
 const LOCK = path.join(os.tmpdir(), 'gamenight-browser.lock');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
-// Only two browsers at once on this Mac. First come, first served, except that a quick picture may pass whole games that have waited less than 45 seconds.
-const QUEUE = path.join(os.tmpdir(), 'gamenight-queue');
+// A frozen browser must not hold up everybody else: pictures get 90 seconds, whole games 4 minutes
+const age = (f) => { try { return (Date.now() - fs.statSync(f).mtimeMs) / 1000; } catch { return 0; } };
+const limit = (quick) => setTimeout(() => { console.error('STOPPED: this took too long, probably a frozen browser or a very busy Mac. Try once more.'); process.exit(1); }, quick ? 90000 : 240000).unref();
+// Two lanes, first come, first served in each: at most two whole games and two quick pictures at once on this Mac.
 async function lock(quick = false) {
-  fs.mkdirSync(QUEUE, { recursive: true });
-  const mine = `${Date.now() + (quick ? 0 : 45000)}-${quick ? 'picture' : 'game'}-${process.pid}`, ticket = path.join(QUEUE, mine), drop = (f) => { try { fs.unlinkSync(f); } catch {} };
+  const queue = path.join(os.tmpdir(), quick ? 'gamenight-pictures' : 'gamenight-queue'), slots = quick ? [3, 4] : [1, 2];
+  fs.mkdirSync(queue, { recursive: true });
+  const mine = `${Date.now()}-${quick ? 'picture' : 'game'}-${process.pid}`, ticket = path.join(queue, mine), drop = (f) => { try { fs.unlinkSync(f); } catch {} };
   fs.writeFileSync(ticket, ''); const leave = () => drop(ticket); process.on('exit', leave);
   for (const sig of ['SIGINT', 'SIGTERM']) process.once(sig, () => process.exit(1));
   for (;;) {
-    const line = fs.readdirSync(QUEUE).filter((t) => alive(Number(t.split('-')[2])) || drop(path.join(QUEUE, t))).sort();
-    if (line[0] === mine) for (const n of [1, 2]) { const f = LOCK + n;
-      try { fs.writeFileSync(f, String(process.pid), { flag: 'wx' }); process.on('exit', () => drop(f)); leave(); return; }
-      catch { let pid = 0; try { pid = Number(fs.readFileSync(f, 'utf8')); } catch {} if (pid && !alive(pid)) drop(f); } }
-    await sleep(250);
+    const line = fs.readdirSync(queue).filter((t) => alive(Number(t.split('-')[2])) || drop(path.join(queue, t))).sort();
+    if (line[0] === mine) for (const n of slots) { const f = LOCK + n;
+      try { fs.writeFileSync(f, String(process.pid), { flag: 'wx' }); process.on('exit', () => drop(f)); leave(); limit(quick); return; }
+      catch { let pid = 0; try { pid = Number(fs.readFileSync(f, 'utf8')); } catch {} if (pid && !alive(pid)) drop(f); else if (pid && age(f) > 330) { try { process.kill(pid, 'SIGTERM'); } catch {} } } }
+    await sleep(200);
   }
 }
 function chrome() {

@@ -63,7 +63,15 @@ const OUT = path.join(__dirname, '..', '.shots', slug);
       if (seen[phase] > 2 && !st.waiting.length && Date.now() - lastChange > (MODE === 'tap' ? 600 : 150)) { await table.evaluate(() => fetch('/api/host', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"cmd":"skip"}' })); lastChange = Date.now(); await sleep(60); continue; }
       if (MODE === 'tap') {
         for (const p of phones) { const el = await p.evaluateHandle((r) => { const b = [...document.querySelectorAll('#root button, #root [data-tap], #root input[type=range]')].filter((e) => !e.disabled && e.getBoundingClientRect().width); return b[Math.floor(r * b.length)] || null; }, rng.float());
-          const e = el.asElement(); if (!e) continue;
+          const e = el.asElement();
+          // Drawing with a finger: press and hold the big button first if there is one, then draw a line on the canvas
+          const pad = rng.float() < 0.5 && await p.evaluate(() => { const c = document.querySelector('#root canvas'), r = c && c.getBoundingClientRect(); return r && r.width > 60 && r.height > 60 ? { x: r.x, y: r.y, w: r.width, h: r.height } : null; });
+          if (pad) { try {
+            if (e && rng.float() < 0.3) { const b = await e.boundingBox(); if (b) { await p.touchscreen.touchStart(b.x + b.width / 2, b.y + b.height / 2); await sleep(500); await p.touchscreen.touchEnd(); } }
+            const at = () => [pad.x + pad.w * (0.15 + 0.7 * rng.float()), pad.y + pad.h * (0.15 + 0.7 * rng.float())];
+            await p.touchscreen.touchStart(...at()); for (let k = 0; k < 4; k++) await p.touchscreen.touchMove(...at()); await p.touchscreen.touchEnd(); moves++;
+          } catch {} continue; }
+          if (!e) continue;
           try { if (await e.evaluate((x) => x.type === 'range')) await e.evaluate((x, r) => { x.value = Number(x.min || 0) + Math.round(r * (Number(x.max || 100) - Number(x.min || 0))); x.dispatchEvent(new Event('input', { bubbles: true })); x.dispatchEvent(new Event('change', { bubbles: true })); }, rng.float()); else await e.tap(); moves++; } catch {} }
         await sleep(30);
       } else {

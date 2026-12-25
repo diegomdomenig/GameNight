@@ -1,7 +1,5 @@
 # Game kit
 
-**Stop check, before anything else.** If the folder of your game contains a file named `TEAM_B` and your instructions do not say "You are on TEAM B", that game has been handed to another team. Touch nothing, run nothing, and return at once with working true, summary "Handed over to team B", no checks and no open problems. If your instructions do say "You are on TEAM B", or there is no such file, carry on.
-
 How a game plugs into Game Night. The Mac shows the shared **table**; four phones are **private hands**. Always exactly 4 seats, numbered 0 to 3. `test/fixtures/numbers` is a tiny complete example. Do not edit anything outside your own `games/<slug>/` folder; if the kit itself has a bug, report it.
 
 ## Files in `games/<slug>/`
@@ -41,7 +39,7 @@ module.exports = {
 - If nobody is waiting, a timer must be running. If somebody is waiting, a long timer with a fair default move is wise, so one distracted person cannot freeze the game. Give discussion phases a timer plus a "ready" button on phones that ends it early once all four agree.
 - Actions come from the network: check type, seat, phase and every value (integers, ranges, ownership, own-property lookups). Refuse with a string; never throw.
 - Never put a secret in a table view, in another seat's phone view, or in an event: not as a hidden field, count, order or id either. Show results on the table first; phones should not spoil a reveal.
-- Reveals happen step by step with timer phases (about 1.5 to 6 s each) so that the whole room can follow. Never make people read quickly.
+- Reveals happen step by step with timer phases (about 1.5 to 6 s each) so that the whole room can follow. Never make people read quickly. The shell shows no clock during a step of 9 seconds or less when nobody is waiting.
 - Refer to players by seat in state and views; the screens turn a seat into a name, colour and shape.
 
 ## Screens
@@ -71,14 +69,15 @@ It should look like a beautifully published board game lying on a table, not lik
 
 ## Audit notes
 
-Specialists study each game while it is being built and leave notes in `games/<slug>/audit/` (`rules.md`, `balance.md`, `player.md`). Whoever builds screens, polishes or reviews: read whatever is there when you start and again before you finish, act on what is right, and add a line under each point saying what you did. The rules auditor may correct `game.js`, `test.js` and `VIEWS.md` while the screens are being built, so read them afresh before you edit, make small edits, and never overwrite the whole file.
+Specialists study each game while it is being built and leave notes in `games/<slug>/audit/` (`rules.md`, `balance.md`, `player.md`, and `attack.md` with proven faults: note in `attack-done.md` which ones you fixed). Whoever builds screens, polishes or reviews: read whatever is there when you start and again before you finish, act on what is right, and add a line under each point saying what you did. The rules auditor may correct `game.js`, `test.js` and `VIEWS.md` while the screens are being built, so read them afresh before you edit, make small edits, and never overwrite the whole file.
 
 ## Checking your work
 
+- The scratchpad folder is shared by everybody. Keep your temporary scripts in a subfolder of it named after your game and role (such as `vanishing-ink-breaker/`), never at its top level, and never run a script there that you did not write.
 - `node tools/simulate.js <slug>`: whole games on a fake clock, with timeouts, nonsense moves and save/restore. Must say OK.
 - `node --test games/<slug>/test.js`
 - `node tools/play.js <slug> --mode=bot` plays in a real browser and saves pictures of each phase in `.shots/<slug>/`. Look at them with Read. `--size=1280x720` for a smaller Mac.
 - `node tools/play.js <slug> --mode=tap` proves the game can be played through its buttons alone. Tappable things must be `<button>` or have `data-tap`.
 - `node tools/look.js games/<slug>/cover.svg .shots/<slug>-cover.png 400 400` pictures any drawing. It also takes an `.html` sheet you write in `.shots/`, which may import `/games/<slug>/art.js`.
 - Browsers are shared, so be brief: play.js now skips timers of phases it has already pictured twice, so `--seconds=90` normally covers a whole game. Do not ask for more than 120.
-- Two browsers at most run at once on this Mac; the tool waits its turn. Never start other servers or browsers, and never stop processes you did not start.
+- At most two whole games (`play.js`) and two still pictures (`look.js`) run at once on this Mac; the tools wait their turn. If you write your own script with `tools/browser.js`, call `lock(true)` for quick stills, `lock()` for anything longer than about 20 seconds. Put several views in one sheet rather than many pictures. Never start other servers or browsers, and never stop processes you did not start.

@@ -1,0 +1,182 @@
+/* Ten Thousand Winters: the private phone. Stone, firelight and one question at a time. */
+.game-ten-thousand-winters{height:100%;background:#17100D;color:#F0DFC0;font:600 16px/1.35 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.game-ten-thousand-winters .page{position:relative;height:100%;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.game-ten-thousand-winters .cave{position:absolute;inset:0;pointer-events:none}
+.game-ten-thousand-winters button{border:0;background:none;padding:0;margin:0;color:inherit;font:inherit;position:relative;touch-action:manipulation}
+.game-ten-thousand-winters :focus-visible{outline:3px solid #FFD166;outline-offset:2px;border-radius:14px}
+
+/* the main column */
+.game-ten-thousand-winters .main{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(6px,1.4vh,14px);padding:10px 14px 8px;text-align:center}
+.game-ten-thousand-winters .main.is-new{animation:ttwp-in .32s ease-out}
+@keyframes ttwp-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.game-ten-thousand-winters .main.scrolls{overflow:auto;justify-content:flex-start;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.game-ten-thousand-winters .main>*{flex:none}
+.game-ten-thousand-winters .title{display:flex;flex-direction:column;align-items:center;font:700 28px/1.1 Herculanum,Copperplate,Optima,"Palatino Linotype",serif}
+.game-ten-thousand-winters .title svg{margin:-2px 0}
+.game-ten-thousand-winters .title.plain{display:block;color:#FFF0CF;text-shadow:0 2px 0 #1A0E08;overflow-wrap:anywhere}
+.game-ten-thousand-winters .say{font-size:17px;line-height:1.35;text-wrap:balance;text-shadow:0 1px 2px #0B0705}
+.game-ten-thousand-winters .say b{color:#FFE2A6;font-weight:700}
+.game-ten-thousand-winters .say:empty{display:none}
+.game-ten-thousand-winters .wait{color:#E3C9A0}
+.game-ten-thousand-winters .who{font-weight:700;color:#FFF0CF;white-space:nowrap}
+.game-ten-thousand-winters .who .gn-token{margin-right:4px}
+.game-ten-thousand-winters .shh{font-size:20px;color:#FFD166}
+.game-ten-thousand-winters .later{animation:ttwp-late .5s ease-out 3s both}
+@keyframes ttwp-late{from{opacity:0}to{opacity:1}}
+.game-ten-thousand-winters .pic{flex:1 1 0;min-height:90px;max-height:300px}
+.game-ten-thousand-winters .pic>svg{width:100%;height:100%}
+.game-ten-thousand-winters .pic>.framed{position:relative;height:100%;max-width:100%;aspect-ratio:13/10.4;margin:0 auto;padding:5.5% 5.5% 7.5%}
+.game-ten-thousand-winters .framed>.ttw-picture{position:relative;width:100%;height:100%}
+.game-ten-thousand-winters .next{padding-top:2px}
+
+/* stone controls */
+.game-ten-thousand-winters .bg{position:absolute;inset:0;display:block;pointer-events:none}
+.game-ten-thousand-winters .bg svg{filter:drop-shadow(0 3px 3px rgba(11,7,5,.55))}
+.game-ten-thousand-winters .txt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15}
+.game-ten-thousand-winters [data-tone]{color:#24160E}
+.game-ten-thousand-winters [data-tone=dark]{color:#E6CFA8}
+.game-ten-thousand-winters [data-tone] small{font-size:14px;font-weight:600;line-height:1.2}
+.game-ten-thousand-winters .btn-stone{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:6px 18px 11px;font-size:19px;font-weight:700;transition:transform .12s}
+.game-ten-thousand-winters .btn-stone .ico{position:relative;display:flex}
+.game-ten-thousand-winters .btn-stone:not(:disabled):active,.game-ten-thousand-winters .pick-stone:active,.game-ten-thousand-winters .word:active,.game-ten-thousand-winters .line:active{transform:translateY(2px) scale(.985)}
+.game-ten-thousand-winters .btn-stone:disabled{color:#CDB48E}
+.game-ten-thousand-winters .is-busy{opacity:.75}
+.game-ten-thousand-winters .tick{position:absolute;top:5px;right:7px;opacity:0;transform:scale(.4);transition:.18s;color:#4C1D0A;display:flex}
+.game-ten-thousand-winters [aria-pressed=true]>.tick{opacity:1;transform:none}
+.game-ten-thousand-winters [aria-pressed=true] .bg svg{filter:drop-shadow(0 0 1px #FFD166) drop-shadow(0 0 1.5px #FFD166) drop-shadow(0 0 9px rgba(242,140,40,.75))}
+
+/* the dock: the secret button and the two gifts */
+.game-ten-thousand-winters .dock{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:10px;min-height:74px;padding:4px 12px 10px}
+.game-ten-thousand-winters .dock::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,7,5,0),rgba(11,7,5,.62) 40%)}
+.game-ten-thousand-winters .hold{flex:1;min-height:60px;display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 12px 11px;touch-action:none;color:#FFF0CF;transition:transform .12s}
+.game-ten-thousand-winters .hold .ico{position:relative;display:flex;color:#FFD166}
+.game-ten-thousand-winters .hold b{font-size:16px;line-height:1.15;text-wrap:balance}
+.game-ten-thousand-winters .hold small{display:none}
+.game-ten-thousand-winters .hold.is-short small{display:block;color:#FFD166}
+.game-ten-thousand-winters .hold.is-short b{display:none}
+.game-ten-thousand-winters .is-peeking .hold{transform:translateY(2px) scale(.98);filter:brightness(1.35)}
+.game-ten-thousand-winters .side{position:relative;flex:none;display:flex}
+.game-ten-thousand-winters .tokens{display:flex;gap:4px}
+.game-ten-thousand-winters .tok{display:grid;justify-items:center;width:54px;line-height:1.1}
+.game-ten-thousand-winters .tok small{font-size:13px;color:#E3C9A0}
+.game-ten-thousand-winters .tok.placed svg{filter:drop-shadow(0 0 5px #FFC83D)}
+
+/* secrets, only while held */
+.game-ten-thousand-winters .peek{position:absolute;inset:0 0 74px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 14px;text-align:center;background:radial-gradient(120% 70% at 50% 100%,#3A2013,#17100D 75%)}
+.game-ten-thousand-winters .peek>.slab{flex:1 1 0;min-height:0;width:100%;max-height:420px}
+.game-ten-thousand-winters .slab>svg{width:100%;height:100%}
+.game-ten-thousand-winters .pair{flex:1 1 0;min-height:0;width:100%;max-height:330px;display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:6px}
+.game-ten-thousand-winters .pair .slab{height:100%;min-height:0}
+.game-ten-thousand-winters .cap{display:grid;justify-items:center;gap:4px;font-size:17px;line-height:1.15;font-weight:700;color:#FFE2A6}
+.game-ten-thousand-winters .word-card{position:relative;flex:none;width:100%;max-width:340px;padding:7px 16px 13px}
+.game-ten-thousand-winters .word-card.big{padding:26px 16px 34px}
+.game-ten-thousand-winters .word-card.big .txt{gap:8px}
+.game-ten-thousand-winters .word-card .not{font-size:16px}
+.game-ten-thousand-winters .word-card.big .not{font-size:20px}
+.game-ten-thousand-winters .the-word{display:flex;justify-content:center;width:100%}
+.game-ten-thousand-winters .the-word svg{height:auto}
+
+/* questions that need a second yes */
+.game-ten-thousand-winters .ask{position:absolute;inset:0;z-index:6;display:grid;align-items:center;padding:16px;background:rgba(11,7,5,.95)}
+.game-ten-thousand-winters .ask-in{display:grid;gap:12px;text-align:center;animation:ttwp-in .22s ease-out}
+
+/* carving */
+.game-ten-thousand-winters [data-screen=carve]{gap:5px;padding:6px 12px 2px;touch-action:none;justify-content:flex-start}
+.game-ten-thousand-winters .carve-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.game-ten-thousand-winters .carve-top .title{align-items:flex-start;flex:1}
+.game-ten-thousand-winters .carve-top .title svg{margin:-4px 0 -4px -5px}
+.game-ten-thousand-winters .lines{display:grid;justify-items:end;gap:3px}
+.game-ten-thousand-winters .lines small{font-size:14px;line-height:1;color:#E3C9A0;white-space:nowrap}
+.game-ten-thousand-winters .pips{display:flex;gap:6px;padding-right:2px}
+.game-ten-thousand-winters .pips i{width:5px;height:19px;border-radius:3px;background:linear-gradient(#FFD166,#F28C28);transform:rotate(7deg);transition:.2s}
+.game-ten-thousand-winters .pips i:nth-child(2n){transform:rotate(-5deg)}
+.game-ten-thousand-winters .pips i.used{background:#4A2E20;height:13px;margin-top:6px}
+.game-ten-thousand-winters .dooms{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.game-ten-thousand-winters .dooms>span{display:flex;align-items:center;gap:7px;text-align:left;line-height:1.12}
+.game-ten-thousand-winters .dooms span span{display:grid}
+.game-ten-thousand-winters .dooms svg{flex:none;color:#F28C28}
+.game-ten-thousand-winters .dooms b{font-size:15px;color:#FFE2A6}
+.game-ten-thousand-winters .dooms small{font-size:13px;color:#E3C9A0}
+.game-ten-thousand-winters .hint{font-size:14px;line-height:1.25;color:#CDB48E}
+.game-ten-thousand-winters .hint.hot{font-size:17px;color:#FFD166}
+.game-ten-thousand-winters .main>.room{flex:1 1 0;min-height:0;position:relative;margin:0 -12px;display:grid;place-items:center;overflow:hidden}
+.game-ten-thousand-winters .pad{position:relative;flex:none;margin:-6px -11px}
+.game-ten-thousand-winters .pad>svg,.game-ten-thousand-winters .pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.game-ten-thousand-winters .pad canvas{touch-action:none;cursor:crosshair}
+.game-ten-thousand-winters .pad .over{display:none}
+.game-ten-thousand-winters .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game-ten-thousand-winters .tool{min-height:46px;font-size:16px;padding:4px 10px 9px}
+.game-ten-thousand-winters .finish{width:auto;min-width:136px;min-height:60px;padding:6px 14px 11px}
+/* before the word has been seen once, the way to see it is the biggest thing there */
+.game-ten-thousand-winters .is-first .pad .over{position:absolute;left:16%;right:16%;top:16%;display:grid;justify-items:center;gap:6px;color:#3A2417;font-size:18px;line-height:1.25;pointer-events:none}
+.game-ten-thousand-winters .is-first .over b{font-size:21px}
+.game-ten-thousand-winters .is-first .tools,.game-ten-thousand-winters .is-first .side{display:none}
+.game-ten-thousand-winters .is-first .hold{min-height:112px}
+.game-ten-thousand-winters .is-first .hold b{font-size:21px}
+.game-ten-thousand-winters .is-first .hold .bg{animation:ttwp-glow 1.5s ease-in-out infinite alternate}
+@keyframes ttwp-glow{to{filter:drop-shadow(0 0 9px #F28C28)}}
+.game-ten-thousand-winters .is-first .peek{bottom:126px}
+
+/* voting for a stone */
+.game-ten-thousand-winters .pick-stone .txt{gap:5px}
+.game-ten-thousand-winters .storm svg{display:inline-block;vertical-align:-.28em;margin-right:4px;color:#F28C28}
+.game-ten-thousand-winters .stones{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:0 1 284px!important;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.game-ten-thousand-winters .stones.n3{grid-template-columns:repeat(3,1fr);flex-basis:180px!important}
+.game-ten-thousand-winters .pick-stone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 8px 14px;min-height:84px;transition:transform .12s}
+.game-ten-thousand-winters .pick-stone .cloth{position:relative;flex:1 1 0;min-height:0;width:100%;max-height:112px}
+.game-ten-thousand-winters .pick-stone .cloth svg{width:100%;height:100%}
+.game-ten-thousand-winters .pick-stone .txt{flex:none;align-items:center;text-align:center}
+.game-ten-thousand-winters .pick-stone b{font-size:18px;line-height:1.1;overflow-wrap:anywhere}
+.game-ten-thousand-winters .pick-stone b.long{font-size:13px;letter-spacing:-.02em}
+.game-ten-thousand-winters .n3 .pick-stone{padding-inline:3px}
+.game-ten-thousand-winters .n3 .pick-stone .cloth{width:84%}
+.game-ten-thousand-winters .cloak-row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:5px 16px 10px;text-align:left}
+.game-ten-thousand-winters .cloak-row>svg{position:relative;flex:none}
+.game-ten-thousand-winters .cloak-row .txt{align-items:flex-start}
+.game-ten-thousand-winters .cloak-row b{font-size:17px}
+
+/* the twelve words, in the same places as on the table */
+.game-ten-thousand-winters .words{flex:0 1 400px!important;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(44px,1fr);gap:5px 9px}
+.game-ten-thousand-winters .word{padding:3px 10px 8px;transition:transform .12s}
+.game-ten-thousand-winters .word b{font-size:17px;line-height:1.05}
+.game-ten-thousand-winters .word small{font-size:13px!important;line-height:1!important;color:#6B2E10}
+.game-ten-thousand-winters .word .tick{top:50%;margin-top:-13px}
+.game-ten-thousand-winters .word.crossed b{color:#B39A80}
+.game-ten-thousand-winters .strike{position:absolute;left:8%;top:28%;width:84%;height:34%}
+.game-ten-thousand-winters .word.no{animation:ttwp-no .34s}
+@keyframes ttwp-no{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.game-ten-thousand-winters .my-word{position:relative;align-self:center;min-width:min(260px,100%);padding:10px 20px 18px;transform:rotate(-1deg)}
+
+/* one lost line */
+.game-ten-thousand-winters .line-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 5px}
+.game-ten-thousand-winters .line{flex:0 0 calc(25% - 4px);min-height:78px;padding:4px 2px 9px;transition:transform .12s}
+.game-ten-thousand-winters .line small{font-size:13px!important}
+.game-ten-thousand-winters .tip{font-size:15px}
+
+/* beginnings and endings */
+.game-ten-thousand-winters .gifts,.game-ten-thousand-winters .medals{display:grid;gap:8px}
+.game-ten-thousand-winters .gift,.game-ten-thousand-winters .medal{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;text-align:left;font-size:16px;line-height:1.3}
+.game-ten-thousand-winters .gift b{display:block;font-size:19px;color:#FFD166}
+.game-ten-thousand-winters .marks{display:flex;justify-content:center;gap:12px}
+.game-ten-thousand-winters .mark{display:grid;justify-items:center;gap:2px;max-width:84px;line-height:1.1;color:#E3C9A0}
+.game-ten-thousand-winters .mark small{font-size:13px}
+.game-ten-thousand-winters .mark.blocked svg{color:#FFC83D}
+.game-ten-thousand-winters .openers{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
+.game-ten-thousand-winters .openers small{flex-basis:100%;font-size:15px;color:#CDB48E}
+.game-ten-thousand-winters .openers q{font:italic 700 18px/1.3 Optima,"Palatino Linotype",Georgia,serif;color:#FFE2A6}
+.game-ten-thousand-winters .medal p{display:grid}
+.game-ten-thousand-winters .medal b{font-size:21px;line-height:1.15;color:#FFD166}
+.game-ten-thousand-winters .medal small{font-size:15px;color:#E3C9A0}
+.game-ten-thousand-winters .mine{display:flex;justify-content:center;gap:10px}
+.game-ten-thousand-winters .mine figure{margin:0;flex:0 1 200px}
+.game-ten-thousand-winters .mine .slab{aspect-ratio:1180/1230}
+.game-ten-thousand-winters figcaption{display:grid;line-height:1.2}
+.game-ten-thousand-winters figcaption b{font-size:18px;color:#FFF0CF}
+.game-ten-thousand-winters figcaption small{font-size:14px;color:#E3C9A0}
+
+.game-ten-thousand-winters .upright{position:absolute;inset:0;z-index:9;display:none;place-items:center;background:#17100D;font-size:24px}
+@media(orientation:landscape) and (max-height:430px){.game-ten-thousand-winters .upright{display:grid}}
+@media(max-height:660px){.game-ten-thousand-winters .say{font-size:16px}.game-ten-thousand-winters .btn-stone{min-height:52px}.game-ten-thousand-winters .tool{min-height:44px}.game-ten-thousand-winters .hint{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.game-ten-thousand-winters .main.is-new{animation:none}.game-ten-thousand-winters .word.no{animation:none}}
+@media(min-height:740px){.game-ten-thousand-winters .stones{flex-basis:340px!important}.game-ten-thousand-winters .stones.n3,.game-ten-thousand-winters .stones.n2{flex-basis:216px!important}.game-ten-thousand-winters .line{min-height:92px}.game-ten-thousand-winters [data-screen=carve]{gap:10px;padding-top:14px}.game-ten-thousand-winters .dooms b{font-size:17px}.game-ten-thousand-winters .dooms small{font-size:15px}.game-ten-thousand-winters .hint{font-size:16px}.game-ten-thousand-winters .say{font-size:18px}}
+.game-ten-thousand-winters .cave .ttw-phone-cave>g[opacity="0.3"]{opacity:.2}

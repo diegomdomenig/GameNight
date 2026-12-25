@@ -134,7 +134,7 @@
 #who{display:flex;gap:6px;flex:1;overflow:hidden}
 #who .pl{display:flex;align-items:center;gap:7px;padding:4px 11px 4px 8px;border-radius:4px;font-size:16px;font-weight:600;white-space:nowrap}
 #who .pl.need{background:#fff;color:var(--dark)}#who .pl.need::after{content:"to play";font-size:13px;font-weight:600;opacity:.75;flex:none}#who .pl b{font-weight:inherit;overflow:hidden;text-overflow:ellipsis}
-#who .pl.away{opacity:.75}#who .pl.away::after{content:"asleep";font-size:13px}@media(max-width:1500px){#table>header{gap:14px}#who{gap:3px}#who .pl{padding-right:8px}#who .pl.long.long::after{content:none}}
+#who .pl.away{opacity:.75}#who .pl.away::after{content:"asleep";font-size:13px}@media(max-width:1500px){#table>header{gap:14px}#who{gap:3px}#who .pl{padding-right:8px}#who .pl.long.long::after{content:none}}@media(max-width:1400px){#who .pl.need::after{content:none}}
 #table>header #clock{font:700 26px var(--display);min-width:62px;text-align:right;font-variant-numeric:tabular-nums}#table>header #clock.low{color:var(--dark);background:#ffd9d2;border-radius:4px;padding:0 8px}
 #table>header nav{display:flex;gap:6px}#table>header nav .btn{min-height:36px;padding:4px 13px;font-size:14px;border-radius:4px;background:rgba(255,255,255,.13);white-space:nowrap}#table>header nav .btn:hover,#table>header nav .btn.sure{background:#fff;color:var(--dark)}
 #stage{position:relative;overflow:hidden}
