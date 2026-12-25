@@ -1,0 +1,16 @@
+.vl-tag{font:700 40px/1.15 Baskerville,Georgia,serif;background:#fbf1d8;color:#2b1d14;border:4px solid #2b1d14;border-radius:14px;padding:10px 24px 12px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.vl-half{background:#fbf1d8;color:#2b1d14;border:5px solid #2b1d14;border-radius:26px;padding:26px 40px 32px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.vl-half h3{font:700 68px/1.05 var(--font);text-align:center;margin-bottom:22px}
+.vl-row{display:flex;justify-content:center;align-items:center;gap:70px;margin-bottom:26px}
+.vl-row>svg{width:200px;height:280px}.vl-ink{display:flex;flex-direction:column;align-items:center;gap:8px}.vl-ink svg{width:190px;height:220px}.vl-ink b{font:700 48px/1 Baskerville,Georgia,serif}
+.vl-half p{display:flex;align-items:center;gap:22px;font:600 42px/1.1 Baskerville,Georgia,serif;margin-top:14px}
+.vl-half i{font:700 34px/1 'Avenir Next',sans-serif;color:#fff;border-radius:10px;padding:10px 0 11px;width:216px;text-align:center;flex:none}.vl-half i.real{background:#2f6b3a}.vl-half i.fake{background:#c12d1c}
+.vl-set{display:flex;flex-direction:column;align-items:center;gap:30px;opacity:.25;transition:opacity .3s}.vl-set.on{opacity:1}
+.vl-set .fan{display:flex}.vl-set .fan svg{width:210px;height:294px;margin-left:-138px}.vl-set .fan svg:first-child{margin-left:0}
+.vl-set b{display:flex;align-items:center;gap:14px;height:120px;font:700 120px/1 Baskerville,Georgia,serif}.vl-set b svg{width:92px;height:96px}
+.vl-eq{display:flex;align-items:center;justify-content:center;gap:22px;background:#fbf1d8;border:5px solid #2b1d14;border-radius:26px;padding:26px;color:#2b1d14}.vl-eq svg{width:120px;height:126px}.vl-eq svg:first-child{width:170px;height:238px}.vl-eq b{font:700 90px/1 Baskerville,serif}
+.vl-bottle{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fbf1d8;border:7px solid;border-radius:24px;padding:22px 34px 26px;text-align:center;box-shadow:0 16px 36px rgba(0,0,0,.5);white-space:nowrap}
+.vl-bottle.real{border-color:#2f6b3a;color:#2f6b3a}.vl-bottle.fake{border-color:#c12d1c;color:#c12d1c}
+.vl-bottle b{font:700 72px/1 Baskerville,Georgia,serif}.vl-bottle span{font:600 50px/1.1 Baskerville,Georgia,serif;color:#2b1d14}
+.vl-say{background:#fff;color:#1d1210;border:5px solid #1d1210;border-radius:28px;padding:16px 28px 18px;font:700 42px/1.1 'Avenir Next',sans-serif;white-space:nowrap}
+.vl-set .fan svg{margin-left:-150px}
