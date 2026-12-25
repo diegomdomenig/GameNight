@@ -1,0 +1,102 @@
+/* The shared table: a picture book standing open on the mantelpiece. Everything lives in one 1440 x 848 box that is scaled as a whole. */
+.game-four-traps-for-uncle-reggie{position:relative;overflow:hidden;background:#14121f;color:#2b2230;font:600 24px/1.12 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none}
+.game-four-traps-for-uncle-reggie .wall{position:absolute;inset:0;overflow:hidden}
+.game-four-traps-for-uncle-reggie .wall>svg{position:absolute;inset:0;width:100%;height:100%}
+.game-four-traps-for-uncle-reggie .wall::after{content:"";position:absolute;inset:0;background:rgba(14,10,24,.5)}
+.game-four-traps-for-uncle-reggie .crop{position:absolute;inset:0;overflow:hidden}
+.game-four-traps-for-uncle-reggie .book{position:absolute;left:0;top:0;width:1440px;height:848px;transform-origin:0 0}
+.game-four-traps-for-uncle-reggie .p{position:absolute}
+.game-four-traps-for-uncle-reggie .full{position:absolute;left:0;top:0;width:1440px;height:848px;pointer-events:none}
+.game-four-traps-for-uncle-reggie .fade{transition:opacity .7s ease}
+.game-four-traps-for-uncle-reggie .off{opacity:0!important;pointer-events:none}
+.game-four-traps-for-uncle-reggie .serif{font-family:Baskerville,"Hoefler Text",Georgia,serif;font-weight:700}
+.game-four-traps-for-uncle-reggie .who{white-space:nowrap;font-family:Baskerville,"Hoefler Text",Georgia,serif;font-weight:700}
+.game-four-traps-for-uncle-reggie .who svg{vertical-align:-.14em;margin-right:.18em}
+.game-four-traps-for-uncle-reggie .key{font-weight:800}
+.game-four-traps-for-uncle-reggie .mid{display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance}
+
+/* left page: the house */
+.game-four-traps-for-uncle-reggie .left{position:absolute;left:0;top:0;width:908px;height:712px;overflow:hidden}
+.game-four-traps-for-uncle-reggie .cam{position:absolute;inset:0;transition:transform .5s ease}
+.game-four-traps-for-uncle-reggie .cam.slow{transition:transform 1.4s ease-in}
+.game-four-traps-for-uncle-reggie .cam>*{position:absolute;left:0;top:0}
+.game-four-traps-for-uncle-reggie .dark{width:0;height:0;opacity:0;transition:opacity 1.6s ease;will-change:transform}
+.game-four-traps-for-uncle-reggie .dark.on{opacity:1}
+.game-four-traps-for-uncle-reggie .dark>svg{position:absolute;left:-1300px;top:-1358px;transform-origin:1300px 1300px;transition:transform 1.2s ease}
+.game-four-traps-for-uncle-reggie .dark.low>svg{transform:scale(.72);animation:ftr-gutter .34s steps(3) infinite alternate}
+@keyframes ftr-gutter{from{opacity:1}to{opacity:.86}}
+.game-four-traps-for-uncle-reggie .actor{width:0;height:0;will-change:transform}
+.game-four-traps-for-uncle-reggie .actor>div{position:absolute;left:-42px;top:-116px;transition:opacity .25s}
+.game-four-traps-for-uncle-reggie .spot{position:absolute;left:0;top:0;transition:transform .5s ease}
+.game-four-traps-for-uncle-reggie .spot svg.a-token{position:absolute;top:-72px}
+.game-four-traps-for-uncle-reggie .tagh{position:absolute;z-index:0;top:-103px;height:32px;color:#ffe9b0;font:700 19px/28px "Avenir Next",Avenir,sans-serif;text-align:center}
+.game-four-traps-for-uncle-reggie .tagh svg{position:absolute;left:0;top:0;z-index:-1}
+.game-four-traps-for-uncle-reggie .spot .tagh{transform:scale(var(--grow,1))}
+.game-four-traps-for-uncle-reggie .spot.low{z-index:1}
+.game-four-traps-for-uncle-reggie .spot.low .tagh{top:-69px}
+.game-four-traps-for-uncle-reggie .spot.gold .tagh{color:#2b2230;top:-42px}
+.game-four-traps-for-uncle-reggie .soft{animation:ftr-in .5s ease both}
+@keyframes ftr-in{from{opacity:0}to{opacity:1}}
+.game-four-traps-for-uncle-reggie .litroom{position:absolute;-webkit-mask-image:radial-gradient(ellipse 58% 74% at 50% 58%,#000 55%,transparent);mask-image:radial-gradient(ellipse 58% 74% at 50% 58%,#000 55%,transparent);animation:ftr-in .3s ease both}
+.game-four-traps-for-uncle-reggie .hour .room{position:absolute;left:3px;right:3px;top:36px;text-align:center;font:700 20px/26px "Avenir Next",Avenir,sans-serif;white-space:nowrap}
+
+/* right page */
+.game-four-traps-for-uncle-reggie .habit{position:absolute;left:96px;top:30px;width:390px;line-height:1.08}
+.game-four-traps-for-uncle-reggie .notes{position:absolute;left:0;top:0;z-index:0}
+.game-four-traps-for-uncle-reggie .note{position:absolute;width:238px;height:134px;transition:transform .35s ease,opacity .4s ease,filter .4s ease}
+.game-four-traps-for-uncle-reggie .note .slot{position:relative;opacity:.62;color:#7a5430}
+.game-four-traps-for-uncle-reggie .note .slot span{position:absolute;left:0;right:0;top:54px;text-align:center;font-size:21px;font-style:italic}
+.game-four-traps-for-uncle-reggie .ware{display:grid;justify-items:center;align-content:start;font:700 18px/1 Baskerville,"Hoefler Text",Georgia,serif}
+.game-four-traps-for-uncle-reggie .ware span{height:37px;white-space:pre;text-align:center}
+.game-four-traps-for-uncle-reggie .note.hot{transform:scale(1.07);z-index:3}
+.game-four-traps-for-uncle-reggie .notes.picking .note:not(.hot){filter:brightness(.9)}
+.game-four-traps-for-uncle-reggie .note .by{position:absolute;left:13px;top:19px;font-size:19px;line-height:22px}
+.game-four-traps-for-uncle-reggie .note .txt{position:absolute;left:13px;top:43px;width:208px;font-size:22.5px;line-height:1.07}
+.game-four-traps-for-uncle-reggie .note .a-stamp{position:absolute;right:-7px;top:-7px;mix-blend-mode:multiply}
+.game-four-traps-for-uncle-reggie .row.slot{position:absolute;opacity:.6;color:#7a5430;font-size:24px;font-style:italic}
+.game-four-traps-for-uncle-reggie .row.slot span{position:absolute;left:132px;top:38px;white-space:nowrap}
+.game-four-traps-for-uncle-reggie .row .what{position:absolute;left:132px;top:14px;width:330px;font-size:23px}
+.game-four-traps-for-uncle-reggie .row .what small{display:block;font-size:21px;font-weight:600;margin-top:4px}
+
+/* the shelf */
+.game-four-traps-for-uncle-reggie .heir{position:absolute;top:0;transition:filter .5s ease}
+.game-four-traps-for-uncle-reggie .heir.shade{filter:brightness(.42)}
+.game-four-traps-for-uncle-reggie .heir .nm{position:absolute;left:132px;top:745px;white-space:nowrap}
+.game-four-traps-for-uncle-reggie .heir .sc{position:absolute;left:266px;top:742px;width:72px;display:flex;justify-content:flex-end}
+.game-four-traps-for-uncle-reggie .heir .st{position:absolute;left:130px;top:783px;width:206px;height:32px;display:flex;align-items:center;gap:8px;font-size:20px;white-space:nowrap}
+.game-four-traps-for-uncle-reggie .heir .claim{position:relative;flex:none;height:30px;font:700 18px/30px "Avenir Next Condensed","Avenir Next",sans-serif;padding:0 8px 0 32px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.game-four-traps-for-uncle-reggie .heir .claim>svg.a-chip{position:absolute;left:0;top:0;z-index:0}
+.game-four-traps-for-uncle-reggie .heir .claim>*:not(.a-chip){position:relative}
+.game-four-traps-for-uncle-reggie .heir .claim>.jaws{position:absolute;left:4px;top:1px}
+.game-four-traps-for-uncle-reggie .heir .crown{transform:rotate(-27deg)}
+.game-four-traps-for-uncle-reggie .heir .badge{filter:drop-shadow(1px 2px 0 rgba(20,10,20,.55))}
+.game-four-traps-for-uncle-reggie .a-need{animation:ftr-need 1.5s ease-in-out infinite alternate}
+@keyframes ftr-need{from{opacity:.45}to{opacity:1}}
+
+/* over everything */
+.game-four-traps-for-uncle-reggie .dim{background:#0e0a18;opacity:0;transition:opacity .7s ease}
+.game-four-traps-for-uncle-reggie .scene{position:absolute;left:0;top:0;width:1440px;height:712px;overflow:hidden;transition:opacity .7s ease}
+.game-four-traps-for-uncle-reggie .scene.tall{height:848px}
+.game-four-traps-for-uncle-reggie .banner{position:absolute;left:0;top:-3px;width:900px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.game-four-traps-for-uncle-reggie .banner .sub{position:relative;margin-top:-17px;padding:8px 26px 10px;font-size:25px;line-height:27px;white-space:nowrap}
+.game-four-traps-for-uncle-reggie .banner .sub>svg.bg{position:absolute;left:0;top:0;z-index:-1}
+.game-four-traps-for-uncle-reggie .banner .sub{z-index:0}
+.game-four-traps-for-uncle-reggie .banner.low{top:611px}
+.game-four-traps-for-uncle-reggie .cloth{position:relative}
+.game-four-traps-for-uncle-reggie .cloth .over{position:absolute;left:0;right:0;top:14%;text-align:center;font:700 40px/1.3 Baskerville,"Hoefler Text",Georgia,serif;white-space:nowrap}
+.game-four-traps-for-uncle-reggie .boxed{position:absolute;z-index:0}
+.game-four-traps-for-uncle-reggie .boxed>svg.bg{position:absolute;left:0;top:0;z-index:-1}
+.game-four-traps-for-uncle-reggie button.more{position:absolute;left:676px;top:594px;width:198px;height:44px;margin:0;padding:0;border:0;background:none;color:#2b2230;font:700 20px/40px "Avenir Next",Avenir,sans-serif;cursor:pointer;z-index:0}
+.game-four-traps-for-uncle-reggie button.more svg{position:absolute;left:0;top:0;z-index:-1}
+.game-four-traps-for-uncle-reggie .post{position:absolute;top:596px;display:flex;align-items:center;gap:5px;color:#fff3cf;font-size:20px}
+.game-four-traps-for-uncle-reggie .gold{color:#f6c45a}
+.game-four-traps-for-uncle-reggie .pale{color:#fbf1d9}
+.game-four-traps-for-uncle-reggie .is-waiting{animation:ftr-breathe 2.2s ease-in-out infinite alternate}
+@keyframes ftr-breathe{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.game-four-traps-for-uncle-reggie .is-shaming{transform-origin:50% 80%;animation:ftr-shame .5s ease-in-out infinite alternate}
+@keyframes ftr-shame{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.game-four-traps-for-uncle-reggie .page{text-align:center}
+.game-four-traps-for-uncle-reggie .ledg{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.game-four-traps-for-uncle-reggie .candle{position:absolute;left:868px;top:553px;transition:opacity .5s}
+@media (prefers-reduced-motion:reduce){.game-four-traps-for-uncle-reggie *{animation:none!important;transition:none!important}}
+.game-four-traps-for-uncle-reggie .older{opacity:.3}

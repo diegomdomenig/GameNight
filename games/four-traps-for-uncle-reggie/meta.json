@@ -1,0 +1,20 @@
+{
+  "slug": "four-traps-for-uncle-reggie",
+  "title": "Four Traps for Uncle Reggie",
+  "tagline": "You have each secretly set a trap for the same awful rich relative. Now lie, bargain and accuse until someone works out whose got him first.",
+  "genre": "social deduction",
+  "mode": "competitive",
+  "energy": "lively",
+  "minutes": "25 to 30 min",
+  "order": 8,
+  "colors": { "bg": "#14121F", "ink": "#F3E6C8", "accent": "#F6C45A" },
+  "howToPlay": [
+    "Tonight's rich relative leaves the Dining Hall at 9pm and walks through one door every hour until 2am. Nobody knows the route.",
+    "Your phone shows two scraps of the diary. Use them to set one secret trap: one room, one hour. The earliest trap to catch the victim kills. Two at the same moment? Both did it.",
+    "In the morning your phone tells you three true things: one rival's trap, and where the victim was at two hours. The ghost finishes the walk, so a late sighting does not mean still alive.",
+    "Everyone pins up a statement at once, true or a shameless lie. But if you pin a false trap on an innocent and someone else blames them, you lose 1 point. Red threads show what cannot all be true.",
+    "Argue, bargain, accuse. Then pin a second statement and argue again. Never show anyone your phone.",
+    "Vote in secret. Naming the killer scores 3, blaming an innocent costs 1. If it was you, blaming others earns nothing: you score 5 if nobody blames you, 2 if one person does, or 2 if you confess (from night 2).",
+    "Watch what really happened. Play three nights. Uncle Reggie comes last and counts double. In a tie, whoever told fewer lies wins. Saying nothing counts as a lie."
+  ]
+}
