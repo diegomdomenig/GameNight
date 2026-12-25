@@ -1,0 +1,17 @@
+.ft-fact{background:#fff8e6;color:#2b2230;border:5px solid #1c1524;border-radius:12px;padding:16px 18px 18px;box-shadow:0 14px 34px rgba(0,0,0,.45);font-family:Baskerville,"Hoefler Text",Georgia,serif}
+.ft-fact h3{font-size:44px;line-height:1.1;font-weight:700;text-align:center;margin-bottom:12px;display:flex;gap:12px;justify-content:center;align-items:center}
+.ft-fact .pic{position:relative;overflow:hidden;border:4px solid #1c1524}
+.ft-fact .pic>svg{display:block;width:100%;height:auto}
+.ft-fact .pic>.on{position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
+.ft-fact .pic>.on svg{display:block;width:100%;height:auto}
+.ft-fact .at{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;font:700 40px/1.05 'Avenir Next',sans-serif}
+.ft-fact .at svg{flex:none;width:76px;height:76px}
+.ft-hour{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:700 38px/1 'Avenir Next',sans-serif}
+.ft-hour .who{height:360px;display:flex;align-items:flex-end}.ft-hour .who svg{height:340px;width:auto}
+.ft-hour .clock svg{width:104px;height:104px}
+.ft-pay{background:#fff8e6;color:#2b2230;border:5px solid #1c1524;border-radius:14px;padding:20px 36px 24px;box-shadow:0 14px 34px rgba(0,0,0,.45);font:650 42px/1.2 'Avenir Next',sans-serif;white-space:nowrap}
+.ft-pay h3{font:700 48px/1.1 Baskerville,Georgia,serif;margin-bottom:14px;text-align:center}
+.ft-pay p{display:flex;justify-content:space-between;gap:60px;padding:8px 0;border-top:3px solid #d9c79a}
+.ft-pay p b{font-weight:800;font-size:52px;line-height:1}.ft-pay p.hit{background:#f6c45a;margin:0 -20px;padding:8px 20px}
+.ft-hint .row{display:flex;gap:12px;margin-top:14px}.ft-hint .row>div{flex:1;text-align:center;font:700 28px/1.1 'Avenir Next',sans-serif}.ft-hint .row .pic{margin-bottom:8px}
+.ft-hint .at{margin-top:0;font-size:52px}

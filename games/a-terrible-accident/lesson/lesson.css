@@ -1,0 +1,13 @@
+.ata-l-card{background:#efe6cb;color:#0b1022;border:5px solid #0b1022;border-radius:10px;padding:30px 24px 34px;text-align:center;box-shadow:0 16px 36px rgba(0,0,0,.5);outline:2px solid #a8272b;outline-offset:-16px}
+.ata-l-card svg{width:150px;height:160px;display:block;margin:0 auto 8px}
+.ata-l-card b{display:block;font:900 54px/1.12 Superclarendon,Rockwell,Georgia,serif;text-wrap:balance;white-space:pre-wrap}
+.ata-l-card small{display:block;font:700 36px/1.2 'Avenir Next',sans-serif;color:#8a1f2d;margin:4px 0 8px}
+.ata-l-card hr{border:0;border-top:4px dashed #0b1022;opacity:.35;margin:22px 10px}
+.ata-l-card.good b.now{color:#2f6b4a;font-size:72px}
+.ata-l-nine{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 6px;padding:22px 18px;border-radius:22px;background:#1f2d52;border:5px solid #0b1022;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.ata-l-nine>div{position:relative}.ata-l-nine>div>svg{width:100%;height:auto;display:block}
+.ata-l-nine i{position:absolute;right:-14px;top:26px;width:92px;height:92px;border-radius:50%;background:#efe6cb;border:5px solid #0b1022;padding:9px;z-index:3}.ata-l-nine i svg{width:100%;height:100%;display:block}
+.ata-l-nine::after{content:'';position:absolute;inset:8px;border:8px dashed #ffb648;border-radius:16px;opacity:0;transition:opacity .3s}.ata-l-nine.watched::after{opacity:1}
+.ata-l-sea{height:880px;border-radius:34px;background:#18234a;border:5px solid #0b1022;opacity:.93}
+.ata-l-card svg.chest,.ata-l-card svg.matchbox{width:230px;height:auto}
+.lesson-a-terrible-accident .item>.in.none{animation:none}

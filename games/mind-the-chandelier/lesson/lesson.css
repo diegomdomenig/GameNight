@@ -1,0 +1,10 @@
+.mcl-words{font:700 92px/1.1 var(--font);color:#FFF6DE;white-space:nowrap;text-shadow:0 5px 14px rgba(0,0,0,.6)}
+.mcl-words.gold{color:#FFE7A6}
+.mcl-hand{display:flex;gap:14px;align-items:center;font:700 46px/1 var(--font);color:#081614;background:#FFF6DE;border:5px solid #081614;border-radius:99px;padding:12px 28px 12px 16px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.mcl-check{display:flex;flex-direction:column;align-items:center;gap:16px;padding:26px 24px 28px;background:#0B2421;border:5px solid #D6A650;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.mcl-check .pic{height:370px}.mcl-check .pic svg{width:auto;height:100%}
+.mcl-check>svg{width:320px;height:auto}
+.mcl-check b{font:700 54px/1.1 var(--font);color:#FFE7A6;margin-top:12px;white-space:nowrap}
+.list div{border-radius:0;background:#FFF6DE}
+.list div span{text-wrap:balance}
+.mcl-words.small{font-size:66px}
