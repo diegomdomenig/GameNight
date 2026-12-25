@@ -1,0 +1,6 @@
+[
+ {
+  "problem": "Dark Shaft hides what was taken and thrown, but the standard reveals still give it away. Relics visibly vanish from their plinths or tumble past the cage, the text names them, and each thud is pitched by weight. The sound section calls that safe only because relics are normally named.",
+  "fix": "twist, append: 'With Dark Shaft on, GRAB REVEAL blacks out all plinths together and then shows only the crumbled relics and the new load; taken relics and relics left behind are not told apart. THROW REVEAL shows identical plain sacks falling, one for each relic. The Mac is not sent the names, weights or floors of taken or thrown relics before SEARCH REVEAL, SNAP, SURFACE or CONFESSION, and then only what that screen shows.' sound, replace 'heavier relics lower, which is safe because the relics are named anyway' with 'heavier relics lower in the standard game, where the relics are named anyway; with Dark Shaft on, every thud is identical'."
+ }
+]

@@ -1,0 +1,58 @@
+/* Somebody's Heavy: the shared table. Positions are set in table.js in a 1440 x 848 picture that is scaled to the window. */
+.game-somebodys-heavy{position:absolute;inset:0;background:#14121F;color:#F1E4C8;font:700 26px/1.12 Rockwell,'Roboto Slab',Georgia,serif}
+.game-somebodys-heavy .view{position:absolute;inset:0;overflow:hidden;contain:strict;background:#14121F}
+.game-somebodys-heavy .set{position:absolute;left:0;top:0;width:1440px;height:848px;transform-origin:0 0}
+.game-somebodys-heavy .set *{position:absolute;margin:0}
+.game-somebodys-heavy .set svg,.game-somebodys-heavy .set svg *,.game-somebodys-heavy .set img{position:static;display:block}
+.game-somebodys-heavy .set span{position:static}
+.game-somebodys-heavy .set svg{pointer-events:none}
+.game-somebodys-heavy .t{white-space:nowrap}
+.game-somebodys-heavy .t.wrap{white-space:normal;text-wrap:balance}
+.game-somebodys-heavy .t.mid{text-align:center}
+.game-somebodys-heavy .t.end{text-align:right}
+.game-somebodys-heavy .ink{color:#14121F}
+.game-somebodys-heavy .ochre{color:#E0A13A}
+.game-somebodys-heavy .num{display:flex;align-items:center;justify-content:center}
+.game-somebodys-heavy .layer{left:0;top:0;width:1440px;height:848px}
+.game-somebodys-heavy .shade{left:-400px;right:-400px;top:-300px;bottom:-300px;background:#14121F;opacity:0;transition:opacity .45s;pointer-events:none}
+.game-somebodys-heavy .floorshade{background:#14121F;transition:opacity .7s}
+.game-somebodys-heavy .act,.game-somebodys-heavy .full{left:0;top:0;width:1440px;height:848px;transition:opacity .28s}
+.game-somebodys-heavy .full{will-change:transform}
+.game-somebodys-heavy .going{opacity:0;pointer-events:none}
+
+/* the lift, its rope and its passengers */
+.game-somebodys-heavy .lift{left:0;top:0;width:1440px;height:10px;will-change:transform}
+.game-somebodys-heavy .lean{transition:transform .6s cubic-bezier(.5,0,.2,1);transform-origin:50% 12px}
+.game-somebodys-heavy .hang{transform-origin:50% 12px;animation:sh-hang 7s ease-in-out infinite}
+.game-somebodys-heavy .sh-swing{animation:sh-swing 4s ease-in-out infinite}
+.game-somebodys-heavy .sh-swing:nth-of-type(odd){animation-duration:4.6s}
+.game-somebodys-heavy .is-creaking .hang,.game-somebodys-heavy .is-creaking .cord{animation:sh-creak 1.6s ease-in-out infinite}
+.game-somebodys-heavy .is-screaming .hang,.game-somebodys-heavy .is-screaming .cord{animation:sh-shake .16s linear infinite}
+@keyframes sh-hang{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
+@keyframes sh-swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes sh-creak{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes sh-shake{0%,100%{transform:translate(-2px,0)}25%{transform:translate(1px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,1px)}}
+.game-somebodys-heavy .bob{animation:sh-bob 2.6s ease-in-out infinite}
+@keyframes sh-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1.4deg)}}
+.game-somebodys-heavy .reachy{animation:sh-reachy 1.5s ease-in-out infinite}
+@keyframes sh-reachy{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.game-somebodys-heavy .rise{transition:transform .5s cubic-bezier(.3,0,.2,1.25)}
+
+/* name boards */
+.game-somebodys-heavy .board{width:308px;height:108px;transition:transform .35s cubic-bezier(.3,0,.2,1.2)}
+.game-somebodys-heavy .board.wanted{transform:translateX(-14px)}
+.game-somebodys-heavy .board .flame{animation:none}
+.game-somebodys-heavy .board.wanted .flame{animation:sh-flame 1.5s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sh-flame{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scale(1.06)}}
+.game-somebodys-heavy .ring{border:5px solid #14121F;transition:left .5s cubic-bezier(.4,0,.2,1.2),opacity .3s}
+.game-somebodys-heavy .dim{opacity:.28}
+.game-somebodys-heavy .fade{transition:opacity .4s,filter .4s}
+.game-somebodys-heavy .night{background:#14121F;transition:opacity .35s}
+.game-somebodys-heavy .column{clip-path:polygon(1% 0,99% .4%,100% 60%,98.6% 100%,0 99.4%,.8% 40%)}
+.game-somebodys-heavy .rule{background:#574661;height:3px}
+.game-somebodys-heavy .spin{animation:sh-spin 90s linear infinite}
+@keyframes sh-spin{to{transform:rotate(360deg)}}
+.game-somebodys-heavy .tumble{animation:sh-tumble 3.4s linear infinite}
+@keyframes sh-tumble{0%{transform:rotate(0) scale(1)}25%{transform:rotate(95deg) scale(.93)}50%{transform:rotate(180deg) scale(1.04)}75%{transform:rotate(262deg) scale(.95)}100%{transform:rotate(360deg) scale(1)}}
+
+@media(prefers-reduced-motion:reduce){.game-somebodys-heavy .set *{animation:none!important}}

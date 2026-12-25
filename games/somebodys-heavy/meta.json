@@ -1,0 +1,20 @@
+{
+  "slug": "somebodys-heavy",
+  "title": "Somebody's Heavy",
+  "tagline": "Four treasure hunters share one fraying rope, and everyone lies about how strong it is and who is carrying too much.",
+  "genre": "bluffing",
+  "mode": "competitive",
+  "energy": "loud",
+  "minutes": "20 to 28 min",
+  "order": 10,
+  "colors": { "bg": "#14121F", "ink": "#F1E4C8", "accent": "#E0A13A" },
+  "howToPlay": [
+    "Four of you share one cage and one rope. Grab treasure, reach daylight, and have the most coins after three expeditions. The last one counts double.",
+    "The rope is four strands, one each. Your phone shows what yours can really hold, 2 to 8. Tell the table a number. You may lie. After each lift one strand frays by up to 4, and only its owner is told.",
+    "On each floor, secretly pick one relic. If somebody else picks it too, it crumbles and nobody gets it.",
+    "Vote: deeper for richer relics, or up. Two votes for deeper is enough. Each floor down means one more lift up.",
+    "Before each lift, secretly throw away one relic, throw nothing, or use your only Search. In daylight, a relic you threw still pays its weight in coins.",
+    "Search the heaviest bag and it loses its heaviest relic, which pays you in daylight. Guess wrong and you lose yours.",
+    "If you weigh more than the rope can hold, it snaps. The heaviest bag loses everything. Everyone else loses their best half, rounded up. After each expedition, every secret comes out."
+  ]
+}

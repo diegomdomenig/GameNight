@@ -1,0 +1,153 @@
+/* Somebody's Heavy, the private phone: night rock, wooden planks and printed cards. Hard edges only, light from the upper left. */
+.game-somebodys-heavy{--ink:#14121F;--night:#1C1829;--rock:#2A2436;--rock2:#3B3047;--rock3:#574661;--bone:#F1E4C8;--bone2:#CDB993;--ochre:#E0A13A;--gold:#F5C842;
+  --room:calc(100dvh - 46px - env(safe-area-inset-top) - env(safe-area-inset-bottom));--gap:clamp(6px,1.3vh,12px);--ease:cubic-bezier(.5,0,.2,1);
+  position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--night);color:var(--bone);font:700 18px/1.25 Rockwell,'Roboto Slab',Georgia,serif}
+.game-somebodys-heavy *{letter-spacing:0}
+.game-somebodys-heavy svg{display:block}
+.game-somebodys-heavy .wall{position:absolute;inset:0;pointer-events:none}
+.game-somebodys-heavy .wall svg{width:100%;height:100%}
+.game-somebodys-heavy button{position:relative;border:0;padding:0;margin:0;background:none;border-radius:0;color:inherit;font:inherit}
+.game-somebodys-heavy button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+.game-somebodys-heavy .backing{position:absolute;inset:0;width:100%;height:100%}
+.game-somebodys-heavy .num{height:var(--n,30px);width:auto}
+.game-somebodys-heavy small{font-size:16px;line-height:1.15;color:var(--bone2)}
+
+/* header */
+.game-somebodys-heavy .hd{position:relative;flex:none}
+.game-somebodys-heavy .top{display:flex;align-items:center;gap:8px;height:64px;padding:0 6px 0 10px;background:var(--ink)}
+.game-somebodys-heavy .mini svg{height:50px;width:auto}
+.game-somebodys-heavy .secrets{flex:1;display:flex;justify-content:space-between;gap:6px}
+.game-somebodys-heavy .secrets>div{display:grid;gap:4px;align-content:center;white-space:nowrap}
+.game-somebodys-heavy .val{display:flex;align-items:center;gap:5px;height:30px}
+.game-somebodys-heavy .val i{font-size:26px;font-style:normal}
+.game-somebodys-heavy .val .less{--n:26px}
+.game-somebodys-heavy .trip{flex:1;display:grid}.game-somebodys-heavy .trip b{font-size:20px}.game-somebodys-heavy .trip span{color:var(--ochre)}
+.game-somebodys-heavy .hide{flex:none;width:52px;height:56px;display:grid;justify-items:center;align-content:center}
+.game-somebodys-heavy .news{padding:4px 12px;background:var(--bone);color:var(--ink);font-size:17px;line-height:20px;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 86%,82% 100%,55% 90%,24% 100%,0 88%)}
+
+/* page */
+.game-somebodys-heavy .bd{position:relative;flex:1;display:flex}
+.game-somebodys-heavy .scr{flex:1;display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap) 12px 10px;max-width:520px;margin:0 auto;animation:shp-in .3s var(--ease)}
+.game-somebodys-heavy .ask{font:inherit;font-size:27px;line-height:1.1;text-wrap:balance}
+.game-somebodys-heavy .line{font-size:18px;color:var(--bone)}
+.game-somebodys-heavy .line.big,.game-somebodys-heavy .big{font-size:21px;line-height:1.25}
+.game-somebodys-heavy .cap{font-size:16px;color:var(--bone2)}
+.game-somebodys-heavy .go{width:100%;height:clamp(60px,10.5vh,76px);flex:none;margin-top:auto;font-size:26px;transition:transform .12s}
+.game-somebodys-heavy .go>div{position:relative;top:-3px;line-height:1.05}
+.game-somebodys-heavy .go span{text-shadow:0 2px 0 var(--ink)}
+.game-somebodys-heavy .go small{display:block;color:var(--bone)}
+.game-somebodys-heavy .go .quiet,.game-somebodys-heavy .go:disabled .backing:not(.quiet),.game-somebodys-heavy .go.is-quiet .backing:not(.quiet){display:none}
+.game-somebodys-heavy .go:disabled .quiet,.game-somebodys-heavy .go.is-quiet .quiet{display:block}
+.game-somebodys-heavy .go:disabled{color:var(--bone2)}
+.game-somebodys-heavy .go:not(:disabled):active{transform:translateY(3px)}
+
+/* tiles 0 to 8 */
+.game-somebodys-heavy .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.game-somebodys-heavy .tile{width:calc((100% - 24px)/5);height:clamp(48px,8.2vh,72px);display:grid;place-items:center;filter:drop-shadow(2px 3px 0 var(--ink));transition:transform .16s var(--ease)}
+.game-somebodys-heavy .tile::before,.game-somebodys-heavy .tile::after{content:'';position:absolute;inset:0;background:var(--rock3);clip-path:polygon(4% 4%,50% 0,97% 5%,100% 52%,96% 97%,46% 100%,3% 95%,0 45%)}
+.game-somebodys-heavy .tile::after{inset:3px;background:repeating-linear-gradient(172deg,transparent 0 9px,rgba(20,18,31,.28) 9px 10.5px),var(--rock2)}
+.game-somebodys-heavy .tile .num{position:relative;z-index:1;--n:32px}
+.game-somebodys-heavy .tile[aria-pressed=true]{transform:translateY(-4px)}
+.game-somebodys-heavy .tile[aria-pressed=true]::before{background:var(--gold)}
+.game-somebodys-heavy .tile[aria-pressed=true]::after{background:repeating-linear-gradient(172deg,transparent 0 9px,rgba(20,18,31,.22) 9px 10.5px),#B9742E}
+
+/* first look at your strand */
+.game-somebodys-heavy .hero{position:relative;flex:1 1 130px;min-height:112px;max-height:300px;display:flex;align-items:center;gap:18px;overflow:hidden}
+.game-somebodys-heavy .hero .cord{align-self:stretch;width:88px;position:relative;flex:none}
+.game-somebodys-heavy .hero .cord svg{position:absolute;left:0;top:-14px;width:88px;height:calc(100% + 28px)}
+.game-somebodys-heavy .hero p{font-size:21px;margin-bottom:8px}
+.game-somebodys-heavy .held{display:flex;align-items:center;gap:16px}.game-somebodys-heavy .held small{font-size:17px;max-width:110px}
+.game-somebodys-heavy .huge{--n:clamp(72px,14vh,130px)}
+.game-somebodys-heavy .deal .line{min-height:68px}
+
+/* relics standing about */
+.game-somebodys-heavy .slot{flex:1;display:grid;justify-items:center;align-content:end;gap:3px}
+.game-somebodys-heavy .slot .pic{position:relative;width:100%;display:grid;justify-items:center}
+.game-somebodys-heavy .slot .sh-relic,.game-somebodys-heavy .slot .pic>svg:first-child{transform:translateX(-6px);width:clamp(48px,7.6vh,64px);height:auto}
+.game-somebodys-heavy .slot .sh-coin{position:absolute;left:calc(50% + 8px);top:-4px;width:28px;height:28px}
+.game-somebodys-heavy .slot small{color:var(--bone)}
+.game-somebodys-heavy .slot.none{align-self:stretch;margin:4px 8px;border:2px dashed var(--rock3)}
+.game-somebodys-heavy .slot.gone{opacity:.6}
+.game-somebodys-heavy .pack{display:flex;gap:4px;min-height:92px;padding:6px 4px;background:var(--ink);clip-path:polygon(0 3%,50% 0,100% 4%,99% 97%,48% 100%,1% 96%)}
+.game-somebodys-heavy .pack>.sh-bag{height:80px;width:auto;margin-left:14px;align-self:center}
+.game-somebodys-heavy .hollow{align-self:center;font-size:19px;color:var(--bone2)}
+.game-somebodys-heavy .mine{display:grid;gap:3px}
+.game-somebodys-heavy .said{display:grid;gap:6px}
+.game-somebodys-heavy .truth{font-size:18px}
+.game-somebodys-heavy .matter{display:flex;gap:6px}
+.game-somebodys-heavy .matter.argue>div{flex:1;display:grid;justify-items:center;align-content:start;gap:4px;text-align:center}
+.game-somebodys-heavy .matter.argue{--n:44px}.game-somebodys-heavy .matter .range{font-size:22px;line-height:44px;white-space:nowrap}
+.game-somebodys-heavy .matter.talk>div{flex:1;display:grid;grid-template-columns:36px 1fr;gap:6px;align-items:start}
+.game-somebodys-heavy .matter.talk svg{width:40px;height:auto;margin-left:-4px}
+.game-somebodys-heavy .matter.talk b{display:block;font-size:21px}
+
+/* cards */
+.game-somebodys-heavy .cards{--w:min((100vw - 40px)/3,(var(--room) - 316px)/2.86,150px);display:grid;grid-template-columns:repeat(3,var(--w));grid-auto-rows:calc(var(--w)*1.4);justify-content:center;gap:8px}
+.game-somebodys-heavy .card{width:var(--w);aspect-ratio:140/196;transition:transform .22s var(--ease)}
+.game-somebodys-heavy .card svg{width:100%;height:100%}
+.game-somebodys-heavy .card[aria-pressed=true]{transform:translateY(-6px) rotate(-1.5deg);z-index:1}
+.game-somebodys-heavy .pocket{border:2px dashed var(--rock3);margin:6px}
+.game-somebodys-heavy .info{min-height:58px;display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:0 14px}
+.game-somebodys-heavy .info b{font-size:23px;width:100%}
+.game-somebodys-heavy .facts{display:flex;align-items:center;gap:7px}
+.game-somebodys-heavy .facts .sh-coin{margin-left:12px}
+.game-somebodys-heavy .ballot .cards{--w:min((100vw - 40px)/2,(var(--room) - 330px)/1.4,210px);grid-template-columns:repeat(2,var(--w));gap:16px}
+.game-somebodys-heavy .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center}
+.game-somebodys-heavy .two b{display:block;color:var(--gold);font-size:19px;margin-top:3px}
+
+/* whose bag */
+.game-somebodys-heavy .askrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.game-somebodys-heavy .back{flex:none;min-width:74px;height:48px;background:var(--rock3);clip-path:polygon(3% 5%,98% 0,100% 94%,0 100%)}
+.game-somebodys-heavy .people{display:grid;gap:8px}
+.game-somebodys-heavy .person{height:clamp(70px,11vh,104px);display:flex;align-items:center;text-align:left;gap:12px;transition:transform .2s var(--ease)}
+.game-somebodys-heavy .person .face{position:relative;width:64px;height:100%;margin-left:4px;overflow:hidden;flex:none}
+.game-somebodys-heavy .person .face svg{position:absolute;left:0;bottom:6px}
+.game-somebodys-heavy .person>div:last-child{position:relative;display:grid;gap:2px;margin-left:12px}
+.game-somebodys-heavy .person b{font-size:23px}.game-somebodys-heavy .person small{font-size:16px;color:var(--bone)}
+.game-somebodys-heavy .person[aria-pressed=true]{transform:translateX(6px);outline:4px solid var(--gold);outline-offset:-2px}
+.game-somebodys-heavy .warn{color:var(--gold)}
+
+/* looking up */
+.game-somebodys-heavy .stand{flex:1;min-height:150px;position:relative}
+.game-somebodys-heavy .me{position:absolute;inset:0;display:grid;grid-template:100%/100%;place-items:end center}
+.game-somebodys-heavy .me>svg{grid-area:1/1}
+.game-somebodys-heavy .me .sh-glow{align-self:center;height:130%;width:auto}
+.game-somebodys-heavy .me>svg:last-child{position:relative;height:100%;max-height:420px;max-width:100%;width:auto}
+.game-somebodys-heavy .plate{position:relative;flex:none;height:clamp(150px,27vh,190px);margin-top:-22px}
+.game-somebodys-heavy .inside{position:absolute;inset:12px 24px 18px}
+.game-somebodys-heavy .told{height:100%;display:flex;align-items:center;gap:16px;animation:shp-drop .45s var(--ease)}
+.game-somebodys-heavy .told .pic{flex:none;width:100px;display:grid;justify-items:center}
+.game-somebodys-heavy .told .fray{justify-items:center;gap:4px}
+.game-somebodys-heavy .num.big{--n:64px}
+.game-somebodys-heavy .peek{display:flex;align-items:center;gap:18px;position:relative;margin-top:-18px}
+.game-somebodys-heavy .flip{width:112px;height:157px;flex:none;perspective:700px}
+.game-somebodys-heavy .turn{width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s var(--ease)}
+.game-somebodys-heavy .open .turn{transform:rotateY(180deg)}
+.game-somebodys-heavy .rear,.game-somebodys-heavy .front{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.game-somebodys-heavy .front{transform:rotateY(180deg)}
+.game-somebodys-heavy .turn svg{width:100%;height:100%}
+.game-somebodys-heavy .peek .line{font-size:21px}
+
+/* after the trip */
+.game-somebodys-heavy .sum{position:relative;display:flex;justify-content:space-around;align-items:center;height:140px;padding:10px 20px}
+.game-somebodys-heavy .sum>div{position:relative;display:grid;justify-items:center;gap:8px}
+.game-somebodys-heavy .sum small{font-size:18px}
+.game-somebodys-heavy .podium{display:flex;align-items:center;gap:10px;height:clamp(160px,27vh,240px)}
+.game-somebodys-heavy .podium .stand{height:100%;flex:none;width:46%}.game-somebodys-heavy .podium>div:last-child{position:relative;z-index:1;flex:1;display:grid;gap:8px}.game-somebodys-heavy .podium small{font-size:22px}
+.game-somebodys-heavy .plain .podium{height:clamp(200px,44vh,400px)}
+.game-somebodys-heavy .trips{display:flex;justify-content:space-between;padding:8px 14px;background:var(--ink)}
+.game-somebodys-heavy .trips>div{display:grid;justify-items:center;align-content:space-between;gap:4px;--n:36px}
+.game-somebodys-heavy .awards{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}
+.game-somebodys-heavy .awards>div{display:grid;justify-items:center;text-align:center}
+.game-somebodys-heavy .awards b{font-size:18px}
+
+/* cover */
+.game-somebodys-heavy .lid{position:absolute!important;inset:0;z-index:5;width:100%;background:repeating-linear-gradient(94deg,transparent 0 22px,rgba(87,70,97,.35) 22px 24px),var(--night)}
+.game-somebodys-heavy .lid .in{display:grid;justify-items:center;gap:6px}
+.game-somebodys-heavy .lid b{font-size:30px}.game-somebodys-heavy .lid .call{color:var(--gold);min-height:24px}
+
+@keyframes shp-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes shp-drop{from{transform:translateY(-16px);opacity:0}}
+@media (max-height:720px){.game-somebodys-heavy .mine .cap{display:none}.game-somebodys-heavy .scr{padding-bottom:6px}.game-somebodys-heavy .throw .cards{--w:min((100vw - 40px)/3,(var(--room) - 314px)/2.86)}.game-somebodys-heavy .pack{min-height:86px}.game-somebodys-heavy .pack>.sh-bag{height:66px}}
+@media (min-height:780px){.game-somebodys-heavy .chat{gap:18px}.game-somebodys-heavy .chat .ask,.game-somebodys-heavy .choose .ask{font-size:30px}.game-somebodys-heavy .pack{padding:12px 6px;min-height:118px}.game-somebodys-heavy .matter.haggle{padding-top:4px}.game-somebodys-heavy .matter.argue{--n:56px}.game-somebodys-heavy .choose{gap:16px}.game-somebodys-heavy .choose .info{flex:1;max-height:150px;font-size:21px}.game-somebodys-heavy .choose .info b{font-size:28px}.game-somebodys-heavy .choose .two,.game-somebodys-heavy .choose .line{font-size:20px}.game-somebodys-heavy .choose .two b{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.game-somebodys-heavy .scr,.game-somebodys-heavy .told{animation:none}.game-somebodys-heavy *{transition:none!important}}
