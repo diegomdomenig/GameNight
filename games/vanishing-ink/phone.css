@@ -1,0 +1,163 @@
+/* Vanishing Ink: the private phone. Walnut desk, torn parchment, brass and wax. */
+.game-vanishing-ink{--ink:#2B1D14;--parch:#F1E2BF;--lit:#FBF1D8;--shade:#D9C08C;--brick:#9E3B2C;--brass:#C9973A;--brasslit:#F3D58A;--gold:#E8B84A;--red:#C4241B;
+--serif:"Hoefler Text",Baskerville,"Iowan Old Style",Georgia,"Noto Serif",serif;--text:Baskerville,"Iowan Old Style",Palatino,Georgia,"Noto Serif",serif;--caps:Copperplate,"Copperplate Gothic Bold","Hoefler Text",Georgia,"Noto Serif",serif;--num:Baskerville,"Big Caslon",Palatino,"Noto Serif",Georgia,serif;
+position:relative;height:100%;color:var(--parch);font:18px/1.3 var(--text);font-variant-numeric:lining-nums;background:#3B2417;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#note+.game-vanishing-ink{height:calc(100% - 56px);min-height:calc(100% - 56px)!important}
+#note.veil+.game-vanishing-ink{height:calc(100% - 47px);min-height:calc(100% - 47px)!important}
+.game-vanishing-ink .frame{position:absolute;inset:0;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.game-vanishing-ink .desk{position:absolute;inset:0}.game-vanishing-ink .desk svg{position:absolute;inset:0;width:100%;height:100%}
+.game-vanishing-ink .night{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 38%,rgba(20,8,2,.1),rgba(12,4,1,.78));opacity:0;transition:opacity .7s;pointer-events:none}
+.game-vanishing-ink .dark .night{opacity:1}
+.game-vanishing-ink .box{position:relative;grid-row:1;overflow:hidden auto;-webkit-overflow-scrolling:touch}
+.game-vanishing-ink .screen{min-height:100%;padding:12px 14px;display:flex;flex-direction:column;gap:10px;animation:vip-in .28s both cubic-bezier(.2,.8,.3,1)}
+.game-vanishing-ink .screen.still{animation:none}
+@keyframes vip-in{from{opacity:0;transform:translateY(12px)}}
+.game-vanishing-ink h2,.game-vanishing-ink h3{font-family:var(--serif);font-weight:700;text-wrap:balance}
+.game-vanishing-ink .ask{text-align:center;text-shadow:0 2px 3px #1a0c05}
+.game-vanishing-ink .ask h2{font-size:27px;line-height:1.1;color:var(--lit)}
+.game-vanishing-ink .ask p{margin-top:4px;font-size:18px;line-height:1.22;color:#EBCF97;text-wrap:balance}
+.game-vanishing-ink .who{display:inline-flex;align-items:center;gap:6px;vertical-align:bottom;overflow-wrap:anywhere}
+.game-vanishing-ink .paper{position:relative;color:var(--ink)}
+.game-vanishing-ink .paper>svg{position:absolute;inset:0;width:100%;height:100%}.game-vanishing-ink .ink{position:relative}
+.game-vanishing-ink .icons{display:inline-flex;align-items:center;gap:2px}
+
+/* buttons: brick leather with a brass edge for the main one, a parchment tag for the others */
+.game-vanishing-ink button{border:0;padding:0;background:none;color:inherit;font:inherit}
+.game-vanishing-ink .hold{touch-action:none;-webkit-touch-callout:none}
+.game-vanishing-ink .go,.game-vanishing-ink .alt{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:5px 14px;border-radius:7px;font:700 20px/1.08 var(--caps);transition:transform .1s,filter .15s}
+.game-vanishing-ink .go{color:#FFF3D2;text-shadow:0 1px 1px #3b0d07;background:radial-gradient(circle at 11px 50%,#F3D58A 0 2.5px,#5E1D14 3px 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 11px) 50%,#F3D58A 0 2.5px,#5E1D14 3px 4px,transparent 4.5px),linear-gradient(100deg,#B7483A,#9E3B2C 45%,#7C2A1E);box-shadow:inset 0 0 0 2px #5E1D14,inset 0 0 0 4px var(--brass),inset 0 6px 5px -3px rgba(255,214,170,.5),0 3px 0 #4A150D,0 7px 9px rgba(12,4,1,.55)}
+.game-vanishing-ink .alt{color:var(--ink);background:linear-gradient(110deg,#FBF1D8,#EAD7AB 70%,#D6BC85);box-shadow:inset 0 0 0 1.5px #8D7345,inset 0 0 0 4px rgba(255,250,230,.6),inset 0 0 0 5px rgba(158,59,44,.55),0 3px 0 #8F7443,0 6px 8px rgba(12,4,1,.5)}
+.game-vanishing-ink .alt svg,.game-vanishing-ink .go svg{flex:none}
+.game-vanishing-ink .go:active,.game-vanishing-ink .alt:active,.game-vanishing-ink .alt.held{transform:translateY(3px);filter:brightness(.94)}
+.game-vanishing-ink .go:disabled{filter:saturate(.25) brightness(.7)}
+.game-vanishing-ink .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game-vanishing-ink .two .alt{font-size:18px;padding:5px 8px;gap:6px}
+.game-vanishing-ink .answers{display:grid;gap:12px;margin-top:auto;padding-bottom:6px}
+.game-vanishing-ink .wait{min-height:54px;display:grid;place-items:center;text-align:center;font-style:italic;font-size:19px;color:#EBCF97}
+
+/* the drawer with the secrets handle */
+.game-vanishing-ink .drawer{position:relative;z-index:6;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:9px 12px 11px;background:linear-gradient(#8A5C38,#5A3822 3px,#44291A 60%,#2C180E);box-shadow:0 -5px 12px rgba(12,4,1,.55)}
+.game-vanishing-ink .drawer.solo{grid-template-columns:1fr}
+.game-vanishing-ink .eye.in-bar,.game-vanishing-ink .lever{min-height:52px;display:flex;align-items:center;gap:9px;padding:4px 9px;border-radius:6px;font:700 17px/1.08 var(--caps);text-align:left;color:var(--brasslit);background:#26150C;box-shadow:inset 0 2px 5px #000,0 1px 0 rgba(255,214,160,.28)}
+.game-vanishing-ink .drawer.solo .eye.in-bar{justify-content:center}
+.game-vanishing-ink .eye .face{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FBE7A9,#C9973A 60%,#7A5414);box-shadow:0 2px 3px #000}.game-vanishing-ink .eye.held{background:#5E1D14;color:#FFF3D2}
+.game-vanishing-ink .slot{flex:none;width:28px;height:44px;border-radius:14px;background:#0F0704;box-shadow:inset 0 2px 4px #000,0 0 0 1.5px #7A5414;position:relative}
+.game-vanishing-ink .knob{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF0C0,#C9973A 55%,#7A5414);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.game-vanishing-ink .lever.on .knob{transform:translateY(16px)}.game-vanishing-ink .lever.on .slot{background:#9E3B2C}
+.game-vanishing-ink .secrets{position:absolute;inset:0;z-index:5;pointer-events:none;visibility:hidden;padding:10px 10px 84px}
+.game-vanishing-ink .secrets.on{visibility:visible;background:rgba(14,6,2,.93)}.game-vanishing-ink .secrets.from-head{padding:62px 10px 12px}
+.game-vanishing-ink .secretsheet{height:100%;animation:vip-up .16s both ease-out}.game-vanishing-ink .secretsheet>.ink{height:100%;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+@keyframes vip-up{from{transform:translateY(26px);opacity:.3}}
+.game-vanishing-ink .top{display:flex;gap:14px;align-items:center}.game-vanishing-ink .patroncard{width:clamp(118px,40vw,160px);flex:none}
+.game-vanishing-ink .sec b{display:block;font:700 16px/1.15 var(--caps);color:#7E2A1E}.game-vanishing-ink .sec p{font-size:17px;line-height:1.2}
+.game-vanishing-ink .sec+.sec{border-top:1.5px solid rgba(43,29,20,.28);padding-top:8px}
+.game-vanishing-ink .vials{display:flex;align-items:center;gap:12px}.game-vanishing-ink .big{font:700 34px/1 var(--num)}.game-vanishing-ink .vials .big{padding:4px 0}
+.game-vanishing-ink .inkline{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:32px;font:700 18px/1.4 var(--serif)}.game-vanishing-ink .inkline i{font:700 17px/1 var(--caps)}.game-vanishing-ink .inkline small{font:italic 400 15px var(--text)}
+
+/* patron */
+.game-vanishing-ink .patron{align-items:center;text-align:center;gap:12px}
+.game-vanishing-ink .patron .sub{min-height:48px;font-size:19px;line-height:1.24;color:#EBCF97;text-wrap:balance}
+.game-vanishing-ink .envelope{flex:1 1 200px;min-height:200px;width:100%;display:grid;place-items:center}
+.game-vanishing-ink .envelope svg{width:min(80vw,330px);height:auto;max-height:100%}.game-vanishing-ink .envelope .vi-card,.game-vanishing-ink .envelope svg[viewBox="0 0 240 330"]{width:min(62vw,40vh,270px)}
+.game-vanishing-ink .look{min-height:62px;font-size:22px}
+
+/* the three deals */
+.game-vanishing-ink .home{gap:9px;padding-bottom:8px}
+.game-vanishing-ink .tiles{flex:1;display:flex;flex-direction:column;gap:9px}
+.game-vanishing-ink .tile,.game-vanishing-ink .contract{position:relative;color:var(--ink)}
+.game-vanishing-ink .tile>svg,.game-vanishing-ink .contract>svg{position:absolute;inset:0;width:100%;height:100%}
+.game-vanishing-ink .tile{flex:1 1 100px;min-height:96px;max-height:172px;width:100%;display:grid;grid-template-columns:84px 1fr;align-items:center;gap:8px;padding:8px 14px 8px 10px;text-align:left;transition:transform .12s}
+.game-vanishing-ink .tile:active{transform:translateY(2px) scale(.99)}
+.game-vanishing-ink .tile .pic,.game-vanishing-ink .tile .txt{position:relative}.game-vanishing-ink .tile .pic svg{display:block;width:84px;height:auto}
+.game-vanishing-ink .tile .txt{display:grid;gap:3px}
+.game-vanishing-ink .tile .nm{font:700 22px/1.05 var(--serif)}.game-vanishing-ink .tile .st{font:700 17px/1.1 var(--caps);color:#7E2A1E}
+.game-vanishing-ink .t-waiting .st,.game-vanishing-ink .t-signed .st{color:#4E4035}
+.game-vanishing-ink .mini{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.game-vanishing-ink .lbl{font:italic 16px/1 var(--text)}
+.game-vanishing-ink .red{color:var(--red);font:700 15px/1.1 var(--caps)}.game-vanishing-ink .st .red{margin-left:8px}
+.game-vanishing-ink .t-answer{animation:vip-nudge 3.2s 1s infinite ease-in-out}.game-vanishing-ink .t-answer>svg{filter:drop-shadow(0 0 5px #FFC06A) drop-shadow(0 0 2px #FFC06A)}
+@keyframes vip-nudge{0%,76%,100%{transform:none}80%{transform:rotate(-1.1deg) translateX(-3px)}86%{transform:rotate(1.1deg) translateX(3px)}92%{transform:rotate(-.5deg)}}
+.game-vanishing-ink .t-closed{flex-grow:0;filter:brightness(.62)}.game-vanishing-ink .lastcall .t-signed{flex-grow:0}
+.game-vanishing-ink .hand{display:flex;align-items:flex-end;justify-content:center;gap:12px;padding-top:4px}
+.game-vanishing-ink .fan{display:flex}.game-vanishing-ink .fan span{width:clamp(48px,14.4vw,60px);margin-right:-3px;transform:rotate(calc(var(--i)*2.6deg)) translateY(calc(var(--i)*var(--i)*1.3px))}.game-vanishing-ink .fan svg{display:block;width:100%}
+.game-vanishing-ink .dish{position:relative;width:64px;text-align:center}.game-vanishing-ink .dish svg{display:block;width:64px}.game-vanishing-ink .dish b{display:block;font:700 27px/1 var(--num);color:var(--brasslit);text-shadow:0 2px 2px #1a0c05}
+
+/* one deal */
+.game-vanishing-ink .deal,.game-vanishing-ink .build{padding-top:0}
+.game-vanishing-ink .head{display:grid;grid-template-columns:50px 1fr 50px;align-items:center;margin:0 -14px;padding:3px 4px;background:linear-gradient(#5A3822,#3A2114);box-shadow:0 1px 0 #8A5C38,0 5px 9px rgba(12,4,1,.5)}
+.game-vanishing-ink .head h2{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 7px;font-size:20px;line-height:1.1;color:var(--lit)}
+.game-vanishing-ink .back,.game-vanishing-ink .eye.in-head{width:50px;height:48px;display:grid;place-items:center;margin:0;padding:0;border-radius:7px;background:none;box-shadow:none}
+.game-vanishing-ink .eye.in-head.held{z-index:7;background:#5E1D14}
+.game-vanishing-ink .title{text-align:center;font:700 22px/1.12 var(--serif);color:var(--lit);text-shadow:0 2px 3px #1a0c05;text-wrap:balance}
+.game-vanishing-ink .build{height:100%;min-height:500px;gap:5px;padding-bottom:8px}
+.game-vanishing-ink .strip:empty{display:none}
+.game-vanishing-ink .strip p,.game-vanishing-ink .strip button{width:100%;min-height:26px;font-size:16.5px;line-height:1.15;text-align:center;color:#EBCF97}
+.game-vanishing-ink .strip .news{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:5px 12px;border-radius:6px;background:var(--lit);color:var(--ink);box-shadow:inset 0 0 0 2px var(--brick),0 4px 7px rgba(12,4,1,.5);font:700 17px/1.15 var(--text)}
+.game-vanishing-ink .strip .news{color:var(--ink);flex-direction:column;gap:1px}.game-vanishing-ink .news b{color:var(--brick);text-decoration:underline;white-space:nowrap}
+.game-vanishing-ink .side{display:grid;gap:7px;padding:2px 0 5px}
+.game-vanishing-ink .side+.side{border-top:1.5px solid rgba(243,213,138,.3)}
+.game-vanishing-ink .row{display:flex;align-items:center;justify-content:space-between}
+.game-vanishing-ink .row h3{font-size:21px;line-height:1.05;color:var(--lit)}
+.game-vanishing-ink .coins{display:flex;align-items:center;gap:7px;flex:none}.game-vanishing-ink .single{font:700 17px/1.1 var(--caps);color:#EBCF97}
+.game-vanishing-ink .step{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FBE7A9,#C9973A 58%,#7A5414);background-clip:content-box;padding:3px;filter:drop-shadow(0 3px 2px rgba(12,4,1,.6))}
+.game-vanishing-ink .step:active{transform:translateY(2px)}.game-vanishing-ink .num{display:flex;transition:filter .2s}.game-vanishing-ink .num.none{filter:grayscale(.75) brightness(.72)}
+.game-vanishing-ink .cards{--cw:min(calc((100vw - 48px)/5),calc((100dvh - 46px)*.112),84px);display:flex;justify-content:center;gap:5px;min-height:calc(var(--cw)*1.4)}
+.game-vanishing-ink .card{position:relative;width:var(--cw);height:calc(var(--cw)*1.4);transition:transform .2s cubic-bezier(.2,.8,.3,1.2)}
+.game-vanishing-ink .card svg{display:block;width:100%}
+.game-vanishing-ink .card.on{transform:translateY(-7px)}.game-vanishing-ink .card.on::after{content:"";position:absolute;inset:-3px;border:4px solid #FFC93C;border-radius:9px;box-shadow:0 0 9px #FFC06A,inset 0 0 0 1.5px var(--ink)}
+.game-vanishing-ink .card.no{animation:vip-no .3s}@keyframes vip-no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.game-vanishing-ink .prom{position:absolute;left:-2px;right:-2px;top:46%;z-index:1;padding:2px 0 3px;background:var(--lit);color:#7E2A1E;font:italic 700 13px/1 var(--text);text-align:center;transform:rotate(-7deg);box-shadow:0 0 0 1px var(--ink),0 2px 3px rgba(0,0,0,.4)}
+.game-vanishing-ink .inkpanel{margin:auto -6px 0;padding:9px 10px 7px;border-radius:12px;background:radial-gradient(90% 90% at 35% 10%,#4C5D50,#2F3B33 60%,#222C26);box-shadow:inset 0 0 0 2px #17201b,0 5px 10px rgba(12,4,1,.55);outline:1.5px dashed rgba(201,151,58,.75);outline-offset:-7px}
+.game-vanishing-ink .msg{min-height:42px;padding:0 8px;display:grid;place-items:center;text-align:center;font:700 17px/1.18 var(--text);color:var(--lit);text-wrap:balance}
+.game-vanishing-ink .msg.nudge{animation:vip-no .3s}
+.game-vanishing-ink .bottles{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;justify-items:center}
+.game-vanishing-ink .bottle{width:100%;max-width:126px;display:grid;justify-items:center;padding-top:2px;transition:transform .15s}
+.game-vanishing-ink .bottle svg{height:clamp(84px,14.5dvh,120px);width:auto;opacity:.5;filter:saturate(.6);transition:opacity .25s,filter .25s}
+.game-vanishing-ink .ready .bottle svg{opacity:1;filter:drop-shadow(0 0 7px rgba(255,192,106,.65))}.game-vanishing-ink .ready .bottle:active{transform:translateY(3px)}
+.game-vanishing-ink .label{height:22px;font:700 16px/22px var(--caps);color:var(--lit)}
+.game-vanishing-ink .peek{width:96px;height:96px;margin-bottom:18px;display:grid;place-content:center;justify-items:center;border-radius:50%;font:700 15px/1.02 var(--caps);color:#FFF3D2;background:radial-gradient(circle at 34% 26%,#C9604F,#9E3B2C 48%,#6B2015);box-shadow:inset 0 0 0 5px rgba(94,29,20,.6),inset 0 0 0 7px rgba(240,183,166,.28),0 4px 5px rgba(0,0,0,.5);transition:transform .1s}
+.game-vanishing-ink .peek span{max-width:66px;text-align:center}.game-vanishing-ink .peek.held{transform:scale(.94);filter:brightness(1.12)}
+.game-vanishing-ink .terms>.ink{display:grid;grid-template-columns:1fr 24px 1fr;gap:2px;padding:15px 12px 14px;align-items:start}
+.game-vanishing-ink .terms{margin-block:auto}
+.game-vanishing-ink .col{display:grid;justify-items:center;gap:8px}.game-vanishing-ink .col h3{font-size:19px;line-height:1.1;min-height:21px;text-align:center;overflow-wrap:anywhere}
+.game-vanishing-ink .goods{display:flex;gap:5px;justify-content:center}.game-vanishing-ink .goods svg{width:min(19.5vw,82px)}.game-vanishing-ink .goods.one svg{width:min(23vw,96px)}
+.game-vanishing-ink .gold{display:flex;align-items:center;gap:7px;font:700 19px/1 var(--text)}
+.game-vanishing-ink .swap{align-self:center;display:grid;justify-items:center;gap:2px}.game-vanishing-ink .swap svg{width:27px;height:27px}.game-vanishing-ink .flip{transform:scaleX(-1)}
+.game-vanishing-ink .gossip,.game-vanishing-ink .quiet,.game-vanishing-ink .aside{text-align:center;font-size:17px;line-height:1.25;color:#EBCF97;text-wrap:balance}
+.game-vanishing-ink .big>svg{display:block;width:100%}.game-vanishing-ink div.big{margin:auto 0;padding:6px 0}
+.game-vanishing-ink .final .go{margin-top:auto;margin-bottom:6px}
+.game-vanishing-ink .alarm{padding:9px 14px;text-align:center;font:700 18px/1.2 var(--text);color:#fff;background:#B3221A;box-shadow:0 4px 7px rgba(12,4,1,.5);clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%)}
+.game-vanishing-ink .over{position:absolute;inset:0;z-index:9;display:none;place-items:center;background:rgba(14,6,2,.7)}.game-vanishing-ink .over.on{display:grid}
+.game-vanishing-ink .signing{position:relative;width:min(84vw,330px)}.game-vanishing-ink .signing .ink{padding:26px 20px;display:grid;place-items:center}.game-vanishing-ink .signing .ink svg{max-width:100%;height:auto}
+.game-vanishing-ink .signing>.vi-quill{position:absolute;left:18%;bottom:44%;animation:vip-quill .9s both ease-in-out}@keyframes vip-quill{0%{transform:none}20%{transform:translate(26px,8px)}40%{transform:translate(58px,-6px)}60%{transform:translate(96px,8px)}80%{transform:translate(128px,0)}100%{transform:translate(160px,-26px)}}
+
+/* accusing */
+.game-vanishing-ink .candle{gap:9px;padding-bottom:0}
+.game-vanishing-ink .contracts{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.game-vanishing-ink .contract{flex:1 1 80px;max-height:134px;display:grid;grid-template-columns:1fr 1fr;padding:4px 5px}
+.game-vanishing-ink .sig{position:relative;min-height:72px;padding:3px 4px 5px;display:grid;justify-items:center;align-content:center;gap:2px;border-radius:7px}
+.game-vanishing-ink .sig+.sig{box-shadow:-1px 0 0 rgba(43,29,20,.3)}
+.game-vanishing-ink .hand1,.game-vanishing-ink .prm{display:flex;align-items:center;justify-content:center;gap:6px;min-height:28px}.game-vanishing-ink .hand1{min-height:36px}.game-vanishing-ink .sig small{font:italic 15px/1.1 var(--text)}.game-vanishing-ink .sig>svg{max-width:100%;height:auto}
+.game-vanishing-ink .sig.own{opacity:.55}
+.game-vanishing-ink .sig.on{background:rgba(255,201,60,.4);box-shadow:inset 0 0 0 4px #C07E0C}
+.game-vanishing-ink .many{gap:5px}.game-vanishing-ink .many .contract{flex-basis:66px;padding-block:2px}.game-vanishing-ink .many .sig{min-height:62px;gap:0}.game-vanishing-ink .many .hand1{min-height:32px}.game-vanishing-ink .many .prm{min-height:26px}.game-vanishing-ink .many .prm svg{width:28px}
+.game-vanishing-ink .foot{position:sticky;bottom:0;z-index:2;margin:0 -14px;padding:18px 14px 12px;display:grid;gap:7px;background:linear-gradient(rgba(24,10,4,0),#1D0E07 14px)}
+.game-vanishing-ink .stake{display:grid;gap:2px;text-align:center;font-size:17px;line-height:1.15;color:#F6DDA8}.game-vanishing-ink .stake b{font-size:20px;color:var(--lit)}
+.game-vanishing-ink .go.nobody{filter:saturate(.55)}
+
+/* waiting, sums, the end */
+.game-vanishing-ink .watch{justify-content:center;gap:20px}
+.game-vanishing-ink .scene svg{display:block;width:min(100%,46vh,370px);margin:0 auto}
+.game-vanishing-ink .watch .ask h2{font-size:30px}.game-vanishing-ink .watch .ask p{font-size:20px;margin-top:8px}
+.game-vanishing-ink .market,.game-vanishing-ink .result{justify-content:center}
+.game-vanishing-ink .book>.ink{padding:14px 20px 12px}
+.game-vanishing-ink .entry{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:33px;border-bottom:1px solid rgba(158,59,44,.35);font-size:19px;line-height:1.1}
+.game-vanishing-ink .entry b{font:700 24px/1 var(--num);white-space:nowrap}.game-vanishing-ink .set{display:flex;align-items:center}.game-vanishing-ink .set svg+svg{margin-left:-9px}.game-vanishing-ink .set span{margin-left:8px}
+.game-vanishing-ink .entry.total{border:0;padding-top:7px;font:700 21px/1 var(--serif)}
+.game-vanishing-ink .portrait{position:relative;display:grid;place-items:center}.game-vanishing-ink .portrait svg{position:relative;z-index:1;width:min(34vw,20vh,150px);height:auto}.game-vanishing-ink .portrait .wreath{position:absolute;z-index:0;width:min(74vw,40vh,310px)}
+.game-vanishing-ink .won{padding:52px 0 60px}
+.game-vanishing-ink .teatime{display:none;position:absolute;inset:0;z-index:4;place-content:center;gap:18px;padding:0 14px 80px;background:rgba(24,10,4,.94)}.game-vanishing-ink .tea .teatime{display:grid}
+@media(min-height:760px){.game-vanishing-ink .lastcall .t-signed{flex-grow:1;min-height:124px}.game-vanishing-ink .hand1 svg.vi-sigart,.game-vanishing-ink .hand1 svg:last-child{width:126px;height:auto}.game-vanishing-ink .prm svg{width:34px;height:auto}.game-vanishing-ink .red{font-size:16px}.game-vanishing-ink .tile{grid-template-columns:104px 1fr}.game-vanishing-ink .tile .pic svg{width:104px}.game-vanishing-ink .tile .nm{font-size:25px}.game-vanishing-ink .tile .txt{gap:7px}.game-vanishing-ink .tile .icons svg{width:30px;height:30px}.game-vanishing-ink .tile .st{font-size:18px}.game-vanishing-ink .title{font-size:25px}.game-vanishing-ink .build{gap:9px}.game-vanishing-ink .side{padding-bottom:12px;gap:11px}}
+@media(max-height:660px){.game-vanishing-ink .contract{flex-basis:73px}.game-vanishing-ink .sig{min-height:65px}.game-vanishing-ink .candle{gap:7px}.game-vanishing-ink .contracts{gap:7px}.game-vanishing-ink .home .ask p{font-size:17px}.game-vanishing-ink .home .ask h2,.game-vanishing-ink .market .ask h2,.game-vanishing-ink .candle .ask h2{font-size:24px}.game-vanishing-ink .home{gap:7px;padding-top:8px}.game-vanishing-ink .tiles{gap:7px}.game-vanishing-ink .bottle svg{height:80px}.game-vanishing-ink .peek{width:88px;height:88px}.game-vanishing-ink .bottles{grid-template-columns:1fr 88px 1fr}.game-vanishing-ink .deal{gap:8px}}
+@media(prefers-reduced-motion:reduce){.game-vanishing-ink .t-answer{animation:none}}
+/* five or six contracts on a small phone: closer together, so that none hides below the edge */
+@media(max-height:700px){.game-vanishing-ink .crowd{gap:4px;padding-top:7px}.game-vanishing-ink .crowd .contracts{gap:3px}.game-vanishing-ink .crowd .contract{flex-basis:53px;padding-block:0}.game-vanishing-ink .crowd .sig{min-height:53px;padding-block:1px}.game-vanishing-ink .crowd .hand1{min-height:27px}.game-vanishing-ink .crowd .hand1 svg.vi-sigart{height:27px;width:auto}.game-vanishing-ink .crowd .prm{min-height:23px}.game-vanishing-ink .crowd .prm svg{width:23px;height:23px}.game-vanishing-ink .crowd .red{font-size:13px}.game-vanishing-ink .crowd .foot{padding:9px 14px 7px;gap:5px}.game-vanishing-ink .crowd .go{min-height:48px}}
+@media(max-height:610px){.game-vanishing-ink .inkpanel{padding:6px 10px 3px}.game-vanishing-ink .msg{min-height:38px;font-size:16px}.game-vanishing-ink .bottle svg{height:62px}.game-vanishing-ink .label{height:19px;font-size:15px;line-height:19px}.game-vanishing-ink .peek{width:78px;height:78px;margin-bottom:10px;font-size:14px}.game-vanishing-ink .peek svg{width:32px;height:32px}.game-vanishing-ink .bottles{grid-template-columns:1fr 82px 1fr}.game-vanishing-ink .side{gap:4px;padding:0 0 3px}.game-vanishing-ink .portrait svg{width:84px}.game-vanishing-ink .portrait .wreath{width:176px}.game-vanishing-ink .won{padding:24px 0 34px}.game-vanishing-ink .home .tile{min-height:84px}}

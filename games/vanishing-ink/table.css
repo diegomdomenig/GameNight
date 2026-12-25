@@ -1,0 +1,144 @@
+/* Vanishing Ink: the shared table. Lengths are in a world 848 units high; table.js scales it to the stage. */
+.game-vanishing-ink { position: absolute; inset: 0; overflow: hidden; background: #24140c; color: #2b1d14; user-select: none; -webkit-user-select: none;
+  --serif: "Hoefler Text", Baskerville, "Iowan Old Style", Georgia, "Noto Serif", serif; --text: Baskerville, "Iowan Old Style", Palatino, Georgia, "Noto Serif", serif;
+  --caps: Copperplate, "Copperplate Gothic Bold", Baskerville, Georgia, serif; --num: Baskerville, "Iowan Old Style", Georgia, serif; font-family: var(--text); font-variant-numeric: lining-nums; }
+/* clipped here, so that torn paper and flying coins never stretch the stage */
+.game-vanishing-ink .vt-stage { position: absolute; inset: 0; overflow: hidden; contain: strict; }
+.game-vanishing-ink .vt-world { position: absolute; left: 0; top: 0; width: 1440px; height: 848px; transform-origin: 0 0; }
+.game-vanishing-ink .vt-p, .game-vanishing-ink .vt-fx { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.game-vanishing-ink .vt-fx { z-index: 90; }
+.game-vanishing-ink .vt-b { position: relative; transform-origin: 50% 50%; }
+.game-vanishing-ink .vt-b svg, .game-vanishing-ink .vt-fx svg { display: block; overflow: visible; }
+.game-vanishing-ink .vt-cords { position: absolute; left: 0; top: 0; width: 1440px; height: 848px; overflow: visible; pointer-events: none; transition: opacity .5s; }
+.game-vanishing-ink .vt-new { animation: vt-new .6s both ease-out; }
+.game-vanishing-ink .vt-paused * { animation-play-state: paused !important; }
+
+/* paper with writing on it */
+.game-vanishing-ink .vt-sheet { position: relative; }
+.game-vanishing-ink .vt-sheet > svg { position: absolute; left: 0; top: 0; }
+.game-vanishing-ink .vt-on { position: absolute; inset: 0; box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.12; }
+.game-vanishing-ink .vt-on small { font-size: 18px; font-style: italic; color: #5e3a1c; white-space: nowrap; }
+.game-vanishing-ink .vt-cap { font: 700 18px/1.05 var(--serif); color: #7e2a1e; white-space: nowrap; }
+.game-vanishing-ink .vt-tariff { display: grid; gap: 0; margin-top: 3px; width: 96px; }
+.game-vanishing-ink .vt-tariff div { display: grid; grid-template-columns: 16px 1fr 28px; align-items: baseline; font-size: 18px; line-height: 21px; }
+.game-vanishing-ink .vt-tariff i { font: 700 19px/21px var(--num); }
+.game-vanishing-ink .vt-tariff b { font: 700 22px/21px var(--num); text-align: right; color: #7a4b06; }
+.game-vanishing-ink .vt-plus { font: 700 44px/44px var(--num); color: #a86c08; }
+.game-vanishing-ink .vt-round { position: absolute; left: 50%; top: -17px; transform: translateX(-50%); font: 700 19px/25px var(--num); padding: 0 14px; white-space: nowrap; color: #2e1c08; background: linear-gradient(#f7de9b, #ce9f42 55%, #a87a2a); border: 1.5px solid #5e3f0e; border-radius: 3px; box-shadow: 2px 4px 0 rgba(11, 4, 2, .4); }
+.game-vanishing-ink .vt-time { width: 76px; }
+.game-vanishing-ink .vt-minute { pointer-events: auto; cursor: pointer; width: 104px; height: 76px; border: 2px solid #5e3f0e; border-radius: 6px; background: linear-gradient(145deg, #f7de9b, #ce9f42 50%, #8e6520); color: #2e1c08; box-shadow: inset 0 0 0 4px #ce9f42, inset 0 0 0 5px #7a5414, 3px 6px 0 rgba(11, 4, 2, .45); font: 700 19px/1 var(--serif); display: grid; place-content: center; gap: 2px; }
+.game-vanishing-ink .vt-minute b { font: 700 30px/28px var(--num); }
+.game-vanishing-ink .vt-minute:hover { filter: brightness(1.1); }
+.game-vanishing-ink .vt-minute:active { transform: translateY(3px); box-shadow: inset 0 0 0 4px #ce9f42, inset 0 0 0 5px #7a5414, 1px 2px 0 rgba(11, 4, 2, .45); }
+.game-vanishing-ink .vt-letter { position: relative; width: 74px; animation: vt-nudge 1.5s infinite ease-in-out; filter: drop-shadow(2px 4px 1px rgba(11, 4, 2, .5)); }
+.game-vanishing-ink .vt-letter b { position: absolute; right: -8px; top: -8px; min-width: 28px; height: 28px; border-radius: 50%; background: #9e3b2c; border: 2px solid #2b1d14; color: #fff6dc; font: 700 20px/27px var(--num); text-align: center; }
+.game-vanishing-ink .vt-b.vt-asks { animation: vt-drop .34s both, vt-ask 2.2s 1s infinite ease-in-out; }
+
+/* cards: dealt face down, then turned */
+.game-vanishing-ink .vt-flip { transform-style: preserve-3d; animation: vt-deal .5s calc(var(--d) + .1s) both cubic-bezier(.3, .7, .3, 1); }
+.game-vanishing-ink .vt-flip > svg { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.game-vanishing-ink .vt-back { position: absolute; inset: 0; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.game-vanishing-ink .vt-price { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 72px; height: 34px; padding: 0 5px; box-sizing: border-box; background: #fbf1d8; border: 1.5px solid #7a5414; border-radius: 4px; box-shadow: 2px 3px 0 rgba(11, 4, 2, .5); font: 700 21px/1 var(--num); }
+.game-vanishing-ink .vt-price b { font-size: 30px; color: #7a4b06; }
+.game-vanishing-ink .vt-price.zero b { color: #b3261c; }
+
+/* contracts */
+.game-vanishing-ink .vt-calm .vi-sig, .game-vanishing-ink .vt-calm .vi-sig * { animation: none; }
+.game-vanishing-ink .vt-rise { animation: vt-lean 1.5s infinite ease-in-out; }
+.game-vanishing-ink .vt-rise .vi-flame { animation: vt-flare 1.3s both ease-out; }
+.game-vanishing-ink [data-phase="swindle"] .vi-sig--fade .vi-l { animation-duration: 1.4s; animation-delay: calc(var(--i) * .3s); }
+.game-vanishing-ink [data-phase="swindle"] .vi-sig--fade .vi-speck { animation-duration: 1.8s; animation-delay: calc(var(--i) * .3s + .3s); }
+
+/* the account book */
+.game-vanishing-ink .vt-book { position: relative; width: 620px; height: 380px; }
+.game-vanishing-ink .vt-rows { position: absolute; left: 30px; right: 30px; top: 34px; }
+.game-vanishing-ink .vt-row { display: grid; grid-template-columns: 196px 76px 82px 74px 66px 66px; align-items: center; height: 50px; font: 700 31px/1 var(--num); text-align: right; border-radius: 4px; }
+.game-vanishing-ink .vt-row .n { display: flex; align-items: center; gap: 8px; text-align: left; font-family: var(--serif); }
+.game-vanishing-ink .vt-row .n b { font-size: 27px; } .game-vanishing-ink .vt-row .n b.long { font-size: 22px; }
+.game-vanishing-ink .vt-row .t { font-size: 37px; }
+.game-vanishing-ink .vt-row .bad { color: #b3261c; }
+.game-vanishing-ink .vt-row.on { background: rgba(232, 184, 74, .42); }
+.game-vanishing-ink .vt-row.head { height: 66px; font: italic 700 23px/1 var(--text); color: #7e2a1e; }
+.game-vanishing-ink .vt-row.head span:first-child { text-align: left; }
+.game-vanishing-ink .vt-used { display: flex; align-items: center; gap: 8px; font: 700 34px/1 var(--num); }
+.game-vanishing-ink .vt-story { width: 100%; text-align: left; }
+.game-vanishing-ink .vt-story p { margin: 0; height: 27px; display: flex; align-items: center; font: 700 20px/27px var(--text); white-space: pre; }
+.game-vanishing-ink .vt-goods { display: inline-flex; align-items: center; gap: 2px; margin: 0 7px; }
+.game-vanishing-ink .vt-story.few p { height: 35px; font-size: 24px; }
+.game-vanishing-ink .vt-story.few .vt-goods svg { width: 32px; height: auto; }
+.game-vanishing-ink .vt-story p.tight { font-size: 18px; letter-spacing: -.3px; }
+.game-vanishing-ink .vt-story .bad { color: #a3221a; }
+.game-vanishing-ink .vt-story .sly { color: #5b2f60; }
+
+/* the counting house */
+.game-vanishing-ink .vt-none { font: italic 34px/1.3 var(--text); color: #8a6b3f; }
+.game-vanishing-ink .vt-b.vt-tremble { animation: vt-drop .34s both, vt-tremble .22s .4s infinite linear; }
+.game-vanishing-ink .vt-bill { display: grid; gap: 8px; width: 350px; }
+.game-vanishing-ink .vt-bill > div { display: grid; grid-template: 34px 1fr / 1fr auto; align-items: center; justify-items: start; height: 126px; font: 27px/1 var(--text); }
+.game-vanishing-ink .vt-bill > div + div { border-top: 1.5px solid rgba(94, 58, 28, .4); padding-top: 12px; }
+.game-vanishing-ink .vt-bill span { grid-column: 1 / -1; }
+.game-vanishing-ink .vt-pile { display: flex; min-height: 62px; }
+.game-vanishing-ink .vt-pile svg { flex: none; } .game-vanishing-ink .vt-pile svg + svg { margin-left: var(--lap); }
+.game-vanishing-ink .vt-bill b { font: 700 60px/1 var(--num); color: #8a5a06; }
+.game-vanishing-ink .vt-bill .new { animation: vt-pop .4s both cubic-bezier(.3, 1.5, .5, 1); }
+.game-vanishing-ink .vt-bill > div.blank { border-color: transparent; }
+.game-vanishing-ink .vt-plate .vt-on { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 6px; padding: 10px 20px 10px 14px; text-align: left; }
+.game-vanishing-ink .vt-plate i { font: 700 34px/1 var(--num); color: #9e3b2c; }
+.game-vanishing-ink .vt-plate span { display: flex; align-items: center; gap: 7px; font: 700 27px/1.2 var(--serif); }
+.game-vanishing-ink .vt-plate b.long { font-size: 20px; letter-spacing: -.3px; }
+.game-vanishing-ink .vt-plate small { font: 21px/1.2 var(--text); }
+.game-vanishing-ink .vt-plate strong { font: 700 48px/1 var(--num); }
+.game-vanishing-ink .vt-plate strong.long { font-size: 40px; }
+.game-vanishing-ink .vt-plate.on .vt-sheet > svg { filter: drop-shadow(0 0 12px #ffc93c); }
+.game-vanishing-ink .vt-champ::before { content: ""; position: absolute; left: 24px; top: -14px; width: 152px; height: 166px; border-radius: 50%; background: radial-gradient(#3b1a10, #1d0d07 62%, rgba(20, 8, 4, .9)); z-index: -1; }
+.game-vanishing-ink .vt-champ { position: relative; z-index: 0; width: 200px; display: grid; place-items: center; gap: 2px; }
+.game-vanishing-ink .vt-champ div { display: flex; gap: 6px; }
+.game-vanishing-ink .vt-champ svg { filter: drop-shadow(1px 3px 0 rgba(11, 4, 2, .5)); }
+.game-vanishing-ink .vt-champ b { font: 700 66px/62px var(--num); color: #fff0c0; text-shadow: 0 3px 0 #2a1606, 0 0 18px #000; }
+.game-vanishing-ink .vt-champ b.long { font-size: 54px; }
+.game-vanishing-ink .vt-award { display: flex; align-items: center; margin-right: 0; }
+.game-vanishing-ink .vt-award > svg { margin-right: -14px; position: relative; z-index: 1; }
+.game-vanishing-ink .vt-award small { font-size: 22px; } .game-vanishing-ink .vt-award b { font: 700 31px/1.15 var(--serif); } .game-vanishing-ink .vt-award b.long { font-size: 20px; }
+.game-vanishing-ink .vt-final .vt-on { justify-content: flex-start; padding: 14px 20px 8px; }
+.game-vanishing-ink .vt-who { display: flex; align-items: center; gap: 9px; width: 100%; font: 700 30px/1.1 var(--serif); }
+.game-vanishing-ink .vt-who b.long { font-size: 23px; }
+.game-vanishing-ink .vt-who i { font: 700 38px/1 var(--num); color: #9e3b2c; margin-right: 4px; }
+.game-vanishing-ink .vt-half { display: flex; align-items: center; gap: 8px; width: 100%; height: 118px; text-align: left; }
+.game-vanishing-ink .vt-half b { display: block; font: 700 23px/1.1 var(--serif); color: #7e2a1e; }
+.game-vanishing-ink .vt-sum { display: grid; grid-template-columns: 1fr auto; width: 100%; font: 21px/27px var(--text); text-align: left; border-top: 1.5px solid rgba(94, 58, 28, .4); padding-top: 4px; }
+.game-vanishing-ink .vt-sum b { font: 700 24px/27px var(--num); text-align: right; }
+.game-vanishing-ink .vt-total { width: 100%; text-align: right; font: 700 52px/54px var(--num); border-top: 3px double #5e3a1c; margin-top: 3px; }
+.game-vanishing-ink .won .vt-sheet > svg { filter: drop-shadow(0 0 14px #ffc93c); }
+
+/* coming and going */
+.game-vanishing-ink .in-drop { animation: vt-drop .34s both cubic-bezier(.2, .8, .3, 1); }
+.game-vanishing-ink .in-fade { animation: vt-in .6s both; }
+.game-vanishing-ink .in-pop, .game-vanishing-ink .in-stamp { animation: vt-pop .4s both cubic-bezier(.3, 1.5, .5, 1); }
+.game-vanishing-ink .in-slam { animation: vt-slam .36s both cubic-bezier(.3, 1.4, .5, 1); transform: rotate(-9deg); }
+.game-vanishing-ink .in-unroll { animation: vt-unroll .4s both cubic-bezier(.2, .9, .3, 1); }
+.game-vanishing-ink .in-turn { animation: vt-turn .6s both cubic-bezier(.3, .7, .3, 1); }
+.game-vanishing-ink .in-glow { animation: vt-glow .5s both; }
+.game-vanishing-ink .out-fade { opacity: 0 !important; transition: opacity .4s !important; }
+.game-vanishing-ink .out-crumple .vt-b { animation: vt-crumple .42s both ease-in; }
+.game-vanishing-ink .out-sold .vt-b { animation: vt-sold .5s both ease-in; }
+.game-vanishing-ink .vt-b .vi-envelope-card { animation-name: vt-rise; }
+@keyframes vt-rise { from { transform: translateY(70px); } }
+@keyframes vt-new { from { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-glow { from { opacity: .35; } }
+@keyframes vt-drop { from { opacity: 0; transform: translateY(-14px) scale(1.09) rotate(1.4deg); } }
+@keyframes vt-pop { from { opacity: 0; transform: scale(.3); } }
+@keyframes vt-slam { from { opacity: 0; transform: rotate(4deg) scale(2.3); } }
+@keyframes vt-unroll { from { opacity: 0; transform: scaleX(.35); } }
+@keyframes vt-turn { from { transform: perspective(1400px) rotateY(-92deg); } }
+@keyframes vt-deal { from { transform: perspective(700px) rotateY(180deg) rotate(-8deg); } to { transform: perspective(700px); } }
+@keyframes vt-crumple { to { opacity: 0; transform: scale(.55, .45) rotate(13deg) translateY(30px); } }
+@keyframes vt-sold { to { opacity: 0; transform: translateY(-46px) scale(.8); } }
+@keyframes vt-nudge { 0%, 60%, 100% { transform: none; } 70% { transform: translateY(-9px) rotate(-7deg); } 82% { transform: translateY(0) rotate(6deg); } 91% { transform: translateY(-3px) rotate(-2deg); } }
+@keyframes vt-ask { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-1.4deg); } 86% { transform: rotate(1.4deg); } 93% { transform: rotate(-.6deg); } }
+@keyframes vt-lean { 50% { transform: translateY(-7px); } }
+@keyframes vt-flare { to { transform: scale(1.5, 1.8); } }
+@keyframes vt-tremble { 25% { transform: translate(2px, -1px) rotate(.4deg); } 75% { transform: translate(-2px, 1px) rotate(-.4deg); } }
+.game-vanishing-ink .vt-bump { animation: vt-bump .35s ease-out; transform-box: fill-box; transform-origin: 50% 60%; }
+@keyframes vt-bump { 40% { transform: scale(1.22); } }
+@media (prefers-reduced-motion: reduce) { .game-vanishing-ink .vt-world, .game-vanishing-ink .vt-world * { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

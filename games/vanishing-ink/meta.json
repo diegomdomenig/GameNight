@@ -1,0 +1,20 @@
+{
+  "slug": "vanishing-ink",
+  "title": "Vanishing Ink",
+  "tagline": "Swap goods by signing contracts with your family, in ink that is secretly real or secretly about to disappear.",
+  "genre": "negotiation and bluffing",
+  "mode": "competitive",
+  "energy": "loud",
+  "minutes": "25 to 30 min",
+  "order": 7,
+  "colors": { "bg": "#3B2417", "ink": "#F1E2BF", "accent": "#E8B84A" },
+  "howToPlay": [
+    "You are merchants. Each round you get five new cards, swap, then sell all you hold: 1, 2, 3 or 4 alike pay 1, 3, 6 or 10 coins. Your secret patron adds 2 hidden coins per favourite card sold.",
+    "Haggle out loud, then write the swap on your phone. You can sign one contract with each person each round. Sign your only tea away, and your other open offers of it come back.",
+    "Sign secretly in real ink, which delivers, or vanishing ink, which gives nothing. You start with two vanishing inks and gain one each round. Unused ones are worth 1 coin at the end.",
+    "An honest swap of different goods, with real ink on both sides, earns you both 2 extra coins.",
+    "Red lines mean somebody promised the same thing twice. At least one of those signatures is fake. Start shouting.",
+    "Then accuse one signature, or nobody. Caught a fake? Its owner pays you 3 coins and the contract is torn up. Wrong? You pay 3.",
+    "Round 4 is the last: sales double, and you may only swap one card for one card, without coins. Most coins wins. On a tie, whoever signed less in vanishing ink."
+  ]
+}
