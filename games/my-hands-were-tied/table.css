@@ -1,0 +1,81 @@
+/* My Hands Were Tied: the shared table. The picture is 1440x848 and is scaled as a whole. */
+.game-my-hands-were-tied{position:relative;height:100%;overflow:hidden;background:#C2E2D5;color:#22294A}
+.game-my-hands-were-tied .window{position:absolute;inset:0;overflow:hidden;contain:strict}
+.game-my-hands-were-tied .stage{position:absolute;left:0;top:0;width:1440px;height:848px;transform-origin:0 0}
+.game-my-hands-were-tied svg{display:block}
+/* Without this, Chrome draws the words in a resized picture at the old size until the next full layout */
+.game-my-hands-were-tied svg text{text-rendering:geometricPrecision}
+.game-my-hands-were-tied .at{position:absolute}
+.game-my-hands-were-tied .world{position:absolute;left:0;top:0;width:1440px;height:848px;transform-origin:0 0;transition:transform 1s cubic-bezier(.5,.05,.3,1);will-change:transform}
+.game-my-hands-were-tied .bureau{position:absolute;left:0;top:848px;width:1440px;height:848px}
+.game-my-hands-were-tied .actors,.game-my-hands-were-tied .folk,.game-my-hands-were-tied .crowd,.game-my-hands-were-tied .railing{position:absolute;left:0;top:0;width:0;height:0}
+.game-my-hands-were-tied .actor{position:absolute;left:0;top:0;width:max-content;transition:transform .62s cubic-bezier(.3,.9,.35,1.04),opacity .25s;pointer-events:none}
+.game-my-hands-were-tied .dim{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s;pointer-events:none}
+.game-my-hands-were-tied .dim.on{opacity:1}
+.game-my-hands-were-tied .railing{top:588px;transition:transform .55s cubic-bezier(.4,.1,.3,1)}
+.game-my-hands-were-tied .railing.off{transform:translateY(420px)}
+.game-my-hands-were-tied .crowd{transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.game-my-hands-were-tied .crowd.off{transform:translateY(340px)}
+.game-my-hands-were-tied .folk{transition:opacity .3s}.game-my-hands-were-tied .folk.off{opacity:0}
+.game-my-hands-were-tied .peg{position:absolute;animation:mh-hop 1.5s var(--d) steps(5) infinite}
+.game-my-hands-were-tied .crowd.off .peg,.game-my-hands-were-tied .folk.off *,.game-my-hands-were-tied .paused *{animation-play-state:paused}
+.game-my-hands-were-tied .walker{position:absolute;left:0;top:492px;animation:mh-east 60s linear infinite}
+.game-my-hands-were-tied .walker.west{animation-name:mh-west}
+.game-my-hands-were-tied .hop{animation:mh-hop .62s ease-in-out infinite}
+.game-my-hands-were-tied .cheer .hop{animation:mh-cheer .46s ease-out infinite alternate}
+.game-my-hands-were-tied .cheer .peg{animation:mh-cheer .5s var(--d) ease-out infinite alternate}
+.game-my-hands-were-tied .sway{animation:mh-sway 4.6s ease-in-out infinite;transform-origin:50% -60px}
+.game-my-hands-were-tied .idle.b{animation-delay:-1.3s}.game-my-hands-were-tied .idle.c{animation-delay:-2.7s}.game-my-hands-were-tied .idle.d{animation-delay:-3.6s}
+.game-my-hands-were-tied .bob{animation:mh-bob 3.4s ease-in-out infinite;transform-origin:50% 100%}
+.game-my-hands-were-tied .wobble{animation:mh-wobble 3.2s ease-in-out infinite}
+.game-my-hands-were-tied .throb{animation:mh-throb 1.1s ease-in-out infinite}
+.game-my-hands-were-tied .tremble{animation:mh-tremble .16s linear infinite}
+.game-my-hands-were-tied .waddle{animation:mh-waddle .42s ease-in-out infinite;transform-origin:50% 100%}
+.game-my-hands-were-tied .rattle-box{animation:mh-rattle 2.8s linear infinite}
+.game-my-hands-were-tied .idle.bow{animation:mh-bow 1.5s ease-in-out 2 both;transform-origin:50% 100%}
+.game-my-hands-were-tied .turn{animation:mh-turn 60s linear infinite}
+.game-my-hands-were-tied .talk{position:relative}
+.game-my-hands-were-tied .talk>:first-child{position:absolute;left:0;top:0;animation:mh-blink .62s steps(1) infinite}
+.game-my-hands-were-tied .talk>:last-child{animation:mh-blink .62s -.31s steps(1) infinite}
+.game-my-hands-were-tied .cyc>*{animation:mh-cyc 8.4s steps(1) infinite}
+.game-my-hands-were-tied .cyc>:nth-child(1){animation-delay:-8.4s}.game-my-hands-were-tied .cyc>:nth-child(2){animation-delay:-5.6s}.game-my-hands-were-tied .cyc>:nth-child(3){animation-delay:-2.8s}
+.game-my-hands-were-tied .pile{display:grid;justify-items:center}.game-my-hands-were-tied .pile .memo{margin-top:-22px}
+.game-my-hands-were-tied .stack{position:relative;width:92px;height:270px}
+.game-my-hands-were-tied .instant,.game-my-hands-were-tied .instant *{transition:none!important}
+/* Back to front: town, people, the dark, whoever stands behind the fence, the fence, the crowd, everything held up to the room */
+.game-my-hands-were-tied .world{z-index:0}.game-my-hands-were-tied .folk{z-index:1}.game-my-hands-were-tied .dim{z-index:2}.game-my-hands-were-tied .actors{z-index:3}.game-my-hands-were-tied .railing{z-index:4}.game-my-hands-were-tied .crowd{z-index:5}.game-my-hands-were-tied .railing~.actors{z-index:6}
+/* Small life in the printed pictures. Stepped, like cheap animation, and cheap to draw */
+.game-my-hands-were-tied .running .roll{animation:mh-turn 1.6s steps(8) infinite;transform-box:view-box;transform-origin:0 0}
+.game-my-hands-were-tied .running .sheet{animation:mh-sheet 1.6s steps(6) infinite}
+.game-my-hands-were-tied .poster .printing{animation:mh-press .7s steps(3) infinite alternate}
+.game-my-hands-were-tied .town .flag{animation:mh-flag 1.6s steps(3) infinite alternate;transform-box:fill-box;transform-origin:0 50%}
+.game-my-hands-were-tied .town .rattle{animation:mh-press .5s steps(2) infinite alternate}
+.game-my-hands-were-tied .town .rolling{animation:mh-roll 4s steps(8) infinite alternate}
+.game-my-hands-were-tied .town .dance{animation:mh-dance 1.4s steps(4) infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.game-my-hands-were-tied .town .disco{animation:mh-dimmer 3s steps(2) infinite alternate}
+/* The one button on the table */
+.game-my-hands-were-tied .next{position:absolute;right:40px;bottom:26px;z-index:8;padding:12px 26px 13px;font:700 26px Rockwell,"American Typewriter",Georgia,serif;color:#FFF9EA;background:#C22A20;border:2.6px solid #22294A;border-radius:3px;box-shadow:6px 7px 0 rgba(34,41,74,.32)}
+.game-my-hands-were-tied .next:hover{background:#A92218}.game-my-hands-were-tied .next:active{transform:translate(4px,5px);box-shadow:2px 2px 0 rgba(34,41,74,.32)}
+.game-my-hands-were-tied .next:disabled{opacity:.7}
+@keyframes mh-hop{0%,100%{transform:none}50%{transform:translateY(-7px)}}
+@keyframes mh-cheer{from{transform:none}to{transform:translateY(-30px)}}
+@keyframes mh-east{from{transform:translateX(-160px)}to{transform:translateX(1600px)}}
+@keyframes mh-west{from{transform:translateX(1600px)}to{transform:translateX(-160px)}}
+@keyframes mh-sway{0%,100%{transform:rotate(-.45deg)}50%{transform:rotate(.45deg)}}
+@keyframes mh-bob{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg) translateY(-3px)}}
+@keyframes mh-wobble{0%,72%,100%{transform:none}78%{transform:rotate(-4deg)}84%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+@keyframes mh-throb{0%,100%{transform:none}50%{transform:scale(1.018)}}
+@keyframes mh-tremble{0%,100%{transform:translate(-2px,1px) rotate(-.7deg)}50%{transform:translate(2px,-1px) rotate(.7deg)}}
+@keyframes mh-waddle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-5px)}}
+@keyframes mh-rattle{0%,70%,100%{transform:none}74%,82%,90%{transform:rotate(-1.6deg) translateY(-3px)}78%,86%{transform:rotate(1.6deg)}}
+@keyframes mh-bow{0%,100%{transform:none}45%,60%{transform:rotate(16deg) translateY(16px)}}
+@keyframes mh-turn{to{transform:rotate(360deg)}}
+@keyframes mh-blink{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes mh-cyc{0%{opacity:1}33.34%,100%{opacity:0}}
+@keyframes mh-sheet{0%{transform:translateY(-34px);opacity:0}20%{opacity:1}100%{transform:translateY(10px);opacity:1}}
+@keyframes mh-press{from{transform:none}to{transform:translateY(2px)}}
+@keyframes mh-flag{from{transform:skewY(-2deg)}to{transform:skewY(2deg)}}
+@keyframes mh-roll{from{transform:translateX(-5px)}to{transform:translateX(6px)}}
+@keyframes mh-dance{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes mh-dimmer{from{opacity:1}to{opacity:.72}}
+@media (prefers-reduced-motion:reduce){.game-my-hands-were-tied .idle,.game-my-hands-were-tied .idle *,.game-my-hands-were-tied .walker,.game-my-hands-were-tied .hop,.game-my-hands-were-tied .peg,.game-my-hands-were-tied .world *{animation:none!important}.game-my-hands-were-tied .talk>:first-child{display:none}.game-my-hands-were-tied .cyc>*+*{display:none}.game-my-hands-were-tied .world{transition:none}}

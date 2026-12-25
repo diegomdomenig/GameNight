@@ -1,0 +1,214 @@
+/* My Hands Were Tied, private screen: four inks on cream paper, everything pasted up a little crooked. */
+.game-my-hands-were-tied{display:grid;color:#22294a;-webkit-touch-callout:none}
+#note.done+.game-my-hands-were-tied{min-height:calc(100% - 56px)!important}
+.game-my-hands-were-tied .mh{--ink:#22294a;--red:#d9382c;--deep:#c22a20;--yellow:#f2b632;--cream:#f8ebcd;--white:#fff9ea;--teal:#57b5ae;--shade:rgba(34,41,74,.28);
+  --slab:Rockwell,"Rockwell Nova","Roboto Slab","American Typewriter",Georgia,serif;--type:"American Typewriter","Courier New",Courier,monospace;--fat:Impact,"Futura-CondensedExtraBold",Haettenschweiler,"Arial Narrow Bold","Roboto Condensed",sans-serif;
+  --g:clamp(8px,1.7vh,16px);position:relative;display:grid;overflow:hidden;background:var(--cream);font:16px/1.3 var(--type)}
+.game-my-hands-were-tied .mh[data-wall=dusk]{background:var(--ink)}
+.game-my-hands-were-tied .mh svg{display:block;overflow:visible;flex:none}
+.game-my-hands-were-tied .mh-back{position:absolute;inset:0;pointer-events:none}
+.game-my-hands-were-tied .mh-back svg{width:100%;height:100%}
+.game-my-hands-were-tied .mh-body{position:relative;display:flex;flex-direction:column;gap:var(--g);padding:var(--g) 14px 14px}
+.game-my-hands-were-tied .mh h1,.game-my-hands-were-tied .mh h2,.game-my-hands-were-tied .mh b{font-family:var(--slab);font-weight:700}
+.game-my-hands-were-tied .mh small{font-size:14.5px;line-height:1.2}
+.game-my-hands-were-tied .mh em{font-style:normal}
+.game-my-hands-were-tied .mh button{font-family:var(--slab);color:var(--ink);border-radius:3px}
+.game-my-hands-were-tied .mh :focus-visible{outline:3px solid #2f6fa6;outline-offset:3px}
+.game-my-hands-were-tied .mh-who{white-space:nowrap}
+.game-my-hands-were-tied .mh-who .gn-token{display:inline-block;margin-right:.25em;vertical-align:-.12em}
+
+/* the question: a bill with a coloured letterhead */
+.game-my-hands-were-tied .mh-ask{--i:#24598a;background:var(--white);border:2.6px solid var(--ink);border-radius:3px;box-shadow:5px 6px 0 var(--shade);transform:rotate(-.5deg);text-align:center;padding-bottom:10px}
+.game-my-hands-were-tied .mh-strip{display:flex;justify-content:space-between;gap:10px;padding:4px 11px 3px;background:var(--dotsw) 0 0/7px,var(--i);color:var(--white);border-bottom:2.6px solid var(--ink);font:700 14px/1.3 var(--type);letter-spacing:.02em}
+.game-my-hands-were-tied .ink-teal{--i:#246f6a}.game-my-hands-were-tied .ink-red{--i:#c22a20}.game-my-hands-were-tied .ink-plum{--i:#8c3a4f}
+.game-my-hands-were-tied .mh-ask h1{margin:9px 10px 0;font-size:clamp(24px,7.3vw,30px);line-height:1.06;text-wrap:balance;overflow-wrap:anywhere}
+.game-my-hands-were-tied .mh-ask h1 mark{background:none;color:var(--deep)}
+.game-my-hands-were-tied .mh-ask h1 .gn-token{width:22px;height:22px}
+.game-my-hands-were-tied .mh-ask p{margin:5px 12px 0;line-height:1.24;text-wrap:balance}
+
+/* pasted bills are the choices */
+.game-my-hands-were-tied .mh-bill{position:relative;display:flex;min-height:56px;border:2.6px solid var(--ink);background:var(--white);box-shadow:4px 5px 0 var(--shade);padding:7px;text-align:left;font-size:16px;line-height:1.12}
+.game-my-hands-were-tied .mh-bill.on{background:var(--dots) 0 0/7px,var(--yellow)}
+.game-my-hands-were-tied .mh-bill:active:not(:disabled),.game-my-hands-were-tied .mh-big:active:not(:disabled),.game-my-hands-were-tied .mh-flip:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 2px 0 var(--shade)}
+.game-my-hands-were-tied .mh-tick{position:absolute;right:-7px;top:-9px;width:32px;height:32px;border:2.6px solid var(--ink);border-radius:50%;background:var(--white);display:grid;place-items:center;animation:mh-stamp .18s ease-in}
+.game-my-hands-were-tied .mh-tick svg{width:24px;height:24px}
+.game-my-hands-were-tied .mh-foot{margin-top:auto;display:grid;gap:8px;text-align:center;position:relative;z-index:2}
+.game-my-hands-were-tied .mh-foot p{text-wrap:balance}
+.game-my-hands-were-tied .mh-big{width:100%;min-height:58px;padding:11px 12px 6px;border:2.6px solid var(--ink);background:var(--dotsw) 0 0/7px,var(--red);color:var(--white)!important;box-shadow:4px 5px 0 var(--shade);font-weight:700;font-size:22px;line-height:1.1;text-shadow:1.5px 1.5px 0 rgba(34,41,74,.6);overflow-wrap:anywhere}
+.game-my-hands-were-tied .mh-big.plain{background:var(--white);color:var(--ink)!important;text-shadow:none}
+.game-my-hands-were-tied .mh-big:disabled{background:#e6d9b8;color:#5f5c62!important;border-style:dashed;box-shadow:none;text-shadow:none;font-size:19px}
+.game-my-hands-were-tied .mh-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game-my-hands-were-tied .mh-panel{background:var(--white);border:2.6px solid var(--ink);border-radius:3px;box-shadow:5px 6px 0 var(--shade);padding:10px 12px}
+.game-my-hands-were-tied .mh-panel h2{font-size:17px;line-height:1.15;margin-bottom:6px}
+
+/* secrets: brown paper sealed with red tape, always the same */
+.game-my-hands-were-tied .mh-dock{align-self:center;display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;width:100%;padding:9px 14px 12px;border:2.6px solid var(--ink);background:linear-gradient(transparent calc(100% - 9px),var(--ink) 0,var(--ink) calc(100% - 7.5px),var(--red) 0),var(--dots) 0 0/7px,#d9ab6f;box-shadow:4px 5px 0 var(--shade);font-weight:700;font-size:17px;touch-action:none}
+.game-my-hands-were-tied .mh-dock svg{width:28px;height:28px}
+.game-my-hands-were-tied .mh-cover{display:block;width:min(100%,330px,58vh);margin:0 auto;padding:0;border:0;background:none;touch-action:none}
+.game-my-hands-were-tied .mh-cover svg{width:100%;height:auto;pointer-events:none}
+.game-my-hands-were-tied .mh-under{text-align:center;text-wrap:balance}
+.game-my-hands-were-tied .mh-peek{position:fixed;z-index:30;inset:calc(46px + env(safe-area-inset-top)) 0 auto;padding:10px 12px;pointer-events:none}
+.game-my-hands-were-tied .mh-sheet{display:grid;gap:9px;padding:14px;background:var(--dots) 0 0/7px,var(--white);border:2.6px solid var(--ink);border-top:9px solid var(--red);border-radius:3px;box-shadow:0 0 0 100vmax rgba(34,41,74,.62)}
+.game-my-hands-were-tied .mh-sheet h2{font-size:20px;line-height:1.1}
+.game-my-hands-were-tied .mh-sheet ul{list-style:none;padding:0;display:grid;gap:7px}
+.game-my-hands-were-tied .mh-wants li,.game-my-hands-were-tied .mh-slips li{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center;font-size:17px;line-height:1.1}
+.game-my-hands-were-tied .mh-wants .print{width:62px;height:auto}.game-my-hands-were-tied .mh-coin svg{width:44px;height:44px}
+.game-my-hands-were-tied .mh-slips svg{width:42px;height:42px}.game-my-hands-were-tied .mh-slips small{display:block;margin-top:2px}
+.game-my-hands-were-tied .mh-sheet .post-card{width:100%;height:auto;max-width:330px;margin:0 auto}
+.game-my-hands-were-tied .mh-say{padding:7px 10px;border-left:6px solid var(--teal);background:#e3f0e4}
+.game-my-hands-were-tied .mh-purse{display:flex;gap:11px;align-items:center;border-top:2px dashed var(--ink);padding-top:9px}
+.game-my-hands-were-tied .mh-purse svg{width:36px;height:36px}.game-my-hands-were-tied .mh-purse b{font-size:20px;display:block;line-height:1.1}.game-my-hands-were-tied .mh-purse.owe b{color:var(--deep)}
+.game-my-hands-were-tied .mh-pay{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;font-size:17px}
+.game-my-hands-were-tied .mh-pay>b{font:400 50px/1 var(--fat);color:var(--deep);min-width:58px}
+
+/* look up: a poster */
+.game-my-hands-were-tied .mh-bunt{height:26px;margin:calc(-1*var(--g)) -14px 0}
+.game-my-hands-were-tied .mh-bunt svg{width:calc(100% + 0px);height:auto}
+.game-my-hands-were-tied .mh-look{text-align:center;padding-top:clamp(6px,3vh,30px)}
+.game-my-hands-were-tied .mh-look h1{font-size:clamp(52px,17vw,74px);line-height:.95;letter-spacing:-.02em;color:var(--red);text-shadow:2px 0 0 var(--white),-2px 0 0 var(--white),0 2px 0 var(--white),0 -2px 0 var(--white),4px 5px 0 var(--ink);transform:rotate(-2.5deg)}
+.game-my-hands-were-tied .mh-look p{display:inline-block;margin-top:14px;padding:11px 16px 7px;background:var(--yellow);border:2.6px solid var(--ink);box-shadow:4px 5px 0 var(--shade);font:700 18px/1.2 var(--slab);transform:rotate(.7deg);text-wrap:balance}
+.game-my-hands-were-tied .mh-stand{flex:1 1 180px;min-height:0;position:relative}
+.game-my-hands-were-tied .mh-stand>svg{position:absolute;inset:0;margin:auto auto 0;width:min(92%,330px);height:100%;max-height:400px}
+.game-my-hands-were-tied .mh-stand>.candidate{margin-bottom:-24px}
+.game-my-hands-were-tied .mh-stand:last-child>.candidate,.game-my-hands-were-tied .mh-stand:has(+.mh-low:empty)>.candidate{margin-bottom:-34px}
+.game-my-hands-were-tied .mh-stand>.envelope,.game-my-hands-were-tied .mh-stand>.goose,.game-my-hands-were-tied .mh-stand>svg:not(.candidate){max-height:250px;width:min(74%,270px);margin:auto}
+.game-my-hands-were-tied .mh-stand.small{flex-basis:90px}
+.game-my-hands-were-tied .mh-low{margin-top:auto;position:relative;z-index:2}
+.game-my-hands-were-tied .mh-low:empty{display:none}
+.game-my-hands-were-tied .mh-low .mh-dock{margin-top:calc(-1*var(--g))}
+
+/* sealed */
+.game-my-hands-were-tied .mh-done{display:grid;gap:var(--g);padding-top:clamp(8px,2.6vh,26px)}
+.game-my-hands-were-tied .mh-stamp{justify-self:center;width:min(70%,260px);transform:rotate(-7deg)}
+.game-my-hands-were-tied .mh-stamp svg{width:100%;height:auto}
+.game-my-hands-were-tied .enter .mh-stamp{animation:mh-stamp .18s ease-in}
+.game-my-hands-were-tied .mh-note{text-align:center}
+.game-my-hands-were-tied .mh-note h1{font-size:clamp(23px,7vw,28px);line-height:1.08;text-wrap:balance}
+.game-my-hands-were-tied .mh-note p{margin-top:5px;font-size:17px;text-wrap:balance}
+.game-my-hands-were-tied .mh-open{min-height:52px;display:grid;place-items:center;background:var(--yellow);border:2.6px solid var(--ink);padding:7px 12px;text-align:center;font-size:17px}
+.game-my-hands-were-tied .mh-answer{display:grid;gap:5px;font-size:18px}
+
+/* intro */
+.game-my-hands-were-tied .mh-title svg{width:min(80%,44vh);height:auto;margin:4px auto 0}
+.game-my-hands-were-tied .mh-wait{min-height:58px;display:grid;place-items:center;background:var(--yellow);border:2.6px solid var(--ink);font:700 17px/1.2 var(--slab);padding:6px 10px}
+
+/* promises */
+.game-my-hands-were-tied .mh-issues{display:grid;gap:var(--g)}
+.game-my-hands-were-tied .mh-issue h2{font-size:clamp(14px,3.88vw,17px);line-height:1.12;margin-bottom:4px;letter-spacing:-.015em}
+.game-my-hands-were-tied .mh-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game-my-hands-were-tied .mh-side{flex-direction:column;gap:5px;padding:6px 8px;font-size:clamp(14px,4vw,16px)}
+.game-my-hands-were-tied .mh-side>b{min-height:2.24em;display:flex;align-items:center}
+.game-my-hands-were-tied .mh-pic{display:flex;gap:7px;align-items:center;width:100%}
+.game-my-hands-were-tied .mh-pic .print{width:clamp(56px,10.5vh,88px);height:auto}
+.game-my-hands-were-tied .mh-want{display:grid;justify-items:start;gap:2px}
+.game-my-hands-were-tied .mh-want svg{width:clamp(28px,4.8vh,38px);height:auto}
+.game-my-hands-were-tied .mh-want small{font:700 13px/1.02 var(--slab)}
+.game-my-hands-were-tied .mh-mid{display:grid;gap:4px}
+
+/* campaign */
+.game-my-hands-were-tied .mh-prom{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:4px 0;border-top:1.6px dashed rgba(34,41,74,.5);font-size:16px;line-height:1.1}
+.game-my-hands-were-tied .mh-prom .print{width:46px;height:auto}
+.game-my-hands-were-tied .mh-prom i{font:400 15px/1 var(--fat);letter-spacing:.04em;background:var(--red);color:var(--white);padding:4px 7px;transform:rotate(-4deg)}
+.game-my-hands-were-tied .mh-prom.flipped{background:var(--yellow);margin:0 -6px;padding:4px 6px}
+.game-my-hands-were-tied .mh-flip{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:6px;border:2.6px solid var(--ink);background:var(--yellow);box-shadow:3px 4px 0 var(--shade);font-weight:700;font-size:17px}
+.game-my-hands-were-tied .mh-flip svg{width:28px;height:28px}
+.game-my-hands-were-tied .mh-flat{margin-top:6px;text-align:center}
+.game-my-hands-were-tied .mh-alert{background:var(--yellow);border:2px solid var(--ink);padding:5px 8px;font-weight:700}
+.game-my-hands-were-tied .mh-sale{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.game-my-hands-were-tied .mh-sale .candidate{width:92px;height:92px}
+.game-my-hands-were-tied .mh-flips{display:grid;gap:var(--g)}
+.game-my-hands-were-tied .mh-row{align-items:center;gap:12px;width:100%;font-size:17.5px}
+.game-my-hands-were-tied .mh-row .print{width:78px;height:auto}
+.game-my-hands-were-tied .mh-row span{flex:1}.game-my-hands-were-tied .mh-row small{display:block;margin-top:4px;font-family:var(--type)}
+.game-my-hands-were-tied .mh-change{font:700 14px/1 var(--type);text-decoration:underline;font-style:normal}
+.game-my-hands-were-tied .mh-swap{display:grid;gap:8px;justify-items:center;text-align:center}
+.game-my-hands-were-tied .mh-from,.game-my-hands-were-tied .mh-to{display:grid;justify-items:center;gap:6px;width:100%;padding:10px;background:var(--white);border:2.6px solid var(--ink);box-shadow:5px 6px 0 var(--shade);font-size:20px;line-height:1.1}
+.game-my-hands-were-tied .mh-from{opacity:.82}.game-my-hands-were-tied .mh-from b{text-decoration:line-through 3px var(--red)}
+.game-my-hands-were-tied .mh-to{background:var(--dots) 0 0/7px,var(--yellow);transform:rotate(.8deg)}
+.game-my-hands-were-tied .mh-swap .print{width:clamp(88px,17vh,150px);height:auto}
+.game-my-hands-were-tied .mh-arrow{display:flex;align-items:center;gap:8px;font-size:18px}.game-my-hands-were-tied .mh-arrow svg{width:30px;height:30px}
+
+/* ballot */
+.game-my-hands-were-tied .mh-cands{display:grid;gap:calc(var(--g) + 2px)}
+.game-my-hands-were-tied .mh-cand{width:100%;gap:11px;padding:7px 9px}
+.game-my-hands-were-tied .mh-face{--f:clamp(62px,10vh,84px);display:grid;justify-items:center;align-content:center;gap:4px;width:var(--f);flex:none}
+.game-my-hands-were-tied .mh-face .candidate{width:var(--f);height:var(--f);border:2px solid var(--ink);background:#c2e2d5}
+.game-my-hands-were-tied .mh-hearts{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:700}.game-my-hands-were-tied .mh-hearts svg{width:22px;height:auto}
+.game-my-hands-were-tied .mh-info{flex:1;display:grid;gap:3px;align-content:center}
+.game-my-hands-were-tied .mh-name{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:20px;min-height:24px}
+.game-my-hands-were-tied .mh-worth{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1.6px dashed rgba(34,41,74,.5);padding-top:3px}
+.game-my-hands-were-tied .mh-worth .fresh-face{width:96px;height:auto;margin:-2px 0 -5px}
+.game-my-hands-were-tied .mh-line{display:flex;justify-content:space-between;gap:8px;font-size:clamp(14px,4vw,15.5px);line-height:1.16}
+.game-my-hands-were-tied .mh-line.good{font-weight:700}
+.game-my-hands-were-tied .mh-line em{flex:none;white-space:nowrap;font-weight:700;color:#8f1f17}
+.game-my-hands-were-tied .mh-info small{font-family:var(--type)}
+
+/* the mayor's desk */
+.game-my-hands-were-tied .mh-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 6px}
+.game-my-hands-were-tied .mh-tabs button{position:relative;border:0;background:none;padding:12px 0 5px;min-height:56px;display:grid;place-items:center;border-bottom:5px solid transparent}
+.game-my-hands-were-tied .mh-tabs button.on{border-color:var(--red)}
+.game-my-hands-were-tied .mh-tabs .envelope{height:clamp(38px,7vh,56px);width:auto}
+.game-my-hands-were-tied .mh-tabs button>b{position:absolute;left:4px;bottom:1px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-size:16px}
+.game-my-hands-were-tied .mh-tabs .mh-tick{right:2px;top:2px;width:28px;height:28px}.game-my-hands-were-tied .mh-tabs .mh-tick svg{width:20px;height:20px}
+.game-my-hands-were-tied .mh-letter{flex:1;border:0;background:none;display:grid;place-content:center;justify-items:center;gap:12px;font-weight:700;font-size:22px}
+.game-my-hands-were-tied .mh-letter svg{width:min(76vw,42vh);height:auto}
+.game-my-hands-were-tied .mh-letter:active svg{transform:translate(3px,3px)}
+.game-my-hands-were-tied .mh-letter span{background:var(--red);color:var(--white);border:2.6px solid var(--ink);padding:9px 22px;box-shadow:4px 5px 0 var(--shade)}
+.game-my-hands-were-tied .mh-slip{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:var(--white);border:2.6px solid var(--ink);box-shadow:5px 6px 0 var(--shade);padding:8px 12px 8px 8px;line-height:1.2}
+.game-my-hands-were-tied .mh-slip span{display:grid;place-items:center;width:64px;height:64px;background:var(--dots) 0 0/7px,#dacdb0;border:2px solid var(--ink)}
+.game-my-hands-were-tied .mh-slip.tape span{background-color:var(--red)}.game-my-hands-were-tied .mh-slip.bribe span{background-color:var(--yellow)}
+.game-my-hands-were-tied .mh-slip svg{width:54px;height:54px}.game-my-hands-were-tied .mh-slip h2{font-size:21px;line-height:1.1}
+.game-my-hands-were-tied .enter .mh-slip{animation:mh-rise .42s cubic-bezier(.2,.9,.3,1.1)}
+.game-my-hands-were-tied .mh-choices{display:grid;gap:calc(var(--g) - 1px)}
+.game-my-hands-were-tied .mh-choice{flex-direction:column;gap:2px;width:100%;padding:7px 11px;font-family:var(--type)!important;font-size:15.5px;line-height:1.18}
+.game-my-hands-were-tied .mh-act{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;width:100%}
+.game-my-hands-were-tied .mh-act>b{font-size:19px}.game-my-hands-were-tied .mh-act>i{font:700 15px/1.2 var(--slab)}
+.game-my-hands-were-tied .mh-choice em{font:700 15px/1.2 var(--slab);background:var(--yellow);box-shadow:0 0 0 3px var(--yellow);white-space:nowrap}.game-my-hands-were-tied .mh-choice.on em{background:none;box-shadow:none}
+
+/* post, excuse, verdict */
+.game-my-hands-were-tied .mh-post svg{width:100%;max-width:350px;height:auto;margin:0 auto}
+.game-my-hands-were-tied .mh-excuses{display:grid;gap:var(--g)}
+.game-my-hands-were-tied .mh-excuses h2{color:var(--cream);font-size:20px;text-align:center}
+.game-my-hands-were-tied .mh-phrase{width:100%;justify-content:center;align-items:center;text-align:center;font-size:19px;min-height:58px}
+.game-my-hands-were-tied [data-wall=dusk] .mh-big,.game-my-hands-were-tied [data-wall=dusk] .mh-bill,.game-my-hands-were-tied [data-wall=dusk] .mh-ask,.game-my-hands-were-tied [data-wall=dusk] .mh-dock{box-shadow:4px 5px 0 #0f1430}
+.game-my-hands-were-tied .mh-case{display:flex;gap:12px;align-items:center;background:var(--white);border:2.6px solid var(--ink);box-shadow:4px 5px 0 var(--shade);padding:8px}
+.game-my-hands-were-tied .mh-case .print{width:84px;height:auto}
+.game-my-hands-were-tied .mh-case b,.game-my-hands-were-tied .mh-case span,.game-my-hands-were-tied .mh-case small{display:block}.game-my-hands-were-tied .mh-case b{font-size:18px;line-height:1.12;margin:2px 0}
+.game-my-hands-were-tied .mh-out{background:var(--yellow);border:2.6px solid var(--ink);padding:9px 10px 5px;text-align:center;font:700 16px/1.2 var(--slab)}
+.game-my-hands-were-tied .mh-verdict{flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:clamp(92px,17vh,136px);font-size:21px}
+.game-my-hands-were-tied .mh-verdict>.icon{width:clamp(44px,8vh,64px);height:auto}
+.game-my-hands-were-tied .mh-terms{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 11px;line-height:1.22}
+.game-my-hands-were-tied .mh-terms dt{font:700 16px/1.25 var(--slab)}.game-my-hands-were-tied .mh-terms dd{margin:0}
+
+/* finale */
+.game-my-hands-were-tied .mh-guesses{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.game-my-hands-were-tied .mh-guess{flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:18px}
+.game-my-hands-were-tied .mh-guess>svg{width:clamp(62px,13vh,110px);height:clamp(62px,13vh,110px)}
+.game-my-hands-were-tied .mh-guess small{font-family:var(--type)}
+.game-my-hands-were-tied .mh-final{flex:1;display:flex;flex-direction:column}
+.game-my-hands-were-tied .mh-bust{flex:1 1 120px;min-height:110px;position:relative}.game-my-hands-were-tied .mh-bust svg{position:absolute;inset:0;margin:auto auto 0;height:100%;max-height:300px;width:100%}
+.game-my-hands-were-tied .mh-ledger{position:relative;padding:12px 14px}
+.game-my-hands-were-tied .mh-ledger h1{font-size:clamp(23px,6.8vw,28px);line-height:1.08;text-align:center;margin-bottom:8px}
+.game-my-hands-were-tied .mh-ledger ul{list-style:none;padding:0}
+.game-my-hands-were-tied .mh-ledger li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;min-height:32px;border-top:1.5px solid #9fc4bd;font-size:17px}
+.game-my-hands-were-tied .mh-ledger li svg{width:26px;height:26px}.game-my-hands-were-tied .mh-ledger li b{font-size:19px}.game-my-hands-were-tied .mh-ledger .neg{color:var(--deep)}
+.game-my-hands-were-tied .mh-ledger .all{grid-template-columns:1fr auto;border-top:3px double var(--red);font:700 20px/1 var(--slab);min-height:42px}.game-my-hands-were-tied .mh-ledger .all b{font:400 34px/1 var(--fat)}
+
+/* things arrive: pasted from the top, dropped, stamped */
+.game-my-hands-were-tied .enter .mh-panel{animation:mh-drop .3s ease-out}
+@keyframes mh-drop{from{transform:translateY(-16px);opacity:0}}
+.game-my-hands-were-tied .enter .mh-ask,.game-my-hands-were-tied .enter .mh-look p{animation:mh-paste .34s ease-out;transform-origin:50% 0}
+.game-my-hands-were-tied .enter .mh-look h1{animation:mh-stamp .22s ease-in}
+.game-my-hands-were-tied .enter .mh-stand>svg{animation:mh-up .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes mh-paste{from{transform:scaleY(.1);opacity:0}}
+@keyframes mh-stamp{from{transform:scale(1.7) rotate(-9deg);opacity:0}}
+@keyframes mh-rise{from{transform:translateY(50px);opacity:0}}
+@keyframes mh-up{from{transform:translateY(70px)}}
+@media(max-height:670px){.game-my-hands-were-tied .mh-ask h1{margin-top:6px;font-size:25px}.game-my-hands-were-tied .mh-ask{padding-bottom:7px}.game-my-hands-were-tied .mh-ask p{font-size:15px;margin-top:3px}.game-my-hands-were-tied .mh-body{padding-bottom:11px}.game-my-hands-were-tied .mh-big{min-height:52px}.game-my-hands-were-tied .mh-row .print{width:70px}
+.game-my-hands-were-tied .mh-cover{width:262px}.game-my-hands-were-tied .mh-cands{gap:9px}.game-my-hands-were-tied .mh-choice{font-size:14.5px}.game-my-hands-were-tied .mh-choices{gap:7px}.game-my-hands-were-tied .mh-tabs button{padding-top:9px;min-height:50px}.game-my-hands-were-tied .mh-title svg{width:60%}.game-my-hands-were-tied .mh-side{padding:4px 7px;gap:3px}.game-my-hands-were-tied .mh-want svg{width:26px}.game-my-hands-were-tied .mh-prom{padding:3px 0}.game-my-hands-were-tied .mh-terms{font-size:15px;gap:3px 9px}}
+/* Taller phones: the bills grow instead of leaving a hole */
+@media(max-height:739px){.game-my-hands-were-tied .mh-spare{display:none}}
+@media(min-height:740px){.game-my-hands-were-tied .mh-cands{flex:1 1 0;grid-auto-rows:1fr;max-height:630px}.game-my-hands-were-tied .mh-cands:not(:has(>:nth-child(3))){max-height:420px}.game-my-hands-were-tied .mh-guesses{flex:1 1 0;grid-auto-rows:1fr;max-height:510px}.game-my-hands-were-tied .mh-face{--f:84px}.game-my-hands-were-tied .mh-info{gap:5px}.game-my-hands-were-tied .mh-line{font-size:clamp(14px,4vw,17px);letter-spacing:-.01em}.game-my-hands-were-tied .mh-name{font-size:23px}.game-my-hands-were-tied .mh-worth small{font-size:16px}.game-my-hands-were-tied .mh-guess{justify-content:center}.game-my-hands-were-tied .mh-guess>svg{width:clamp(100px,16vh,146px);height:clamp(100px,16vh,146px)}.game-my-hands-were-tied .mh-terms{font-size:17px}.game-my-hands-were-tied .mh-prom{padding:7px 0;font-size:17px}.game-my-hands-were-tied .mh-prom .print{width:58px}.game-my-hands-were-tied .mh-issues{flex:1;align-content:space-evenly;gap:14px;max-height:560px}}
+@media(min-height:740px) and (max-height:800px){.game-my-hands-were-tied .mh-prom{padding:4px 0}.game-my-hands-were-tied .mh-issues{gap:8px}}
+.game-my-hands-were-tied .s-hustings .mh-foot p:not(.mh-alert){background:var(--white);border:2px solid var(--ink);padding:5px 8px 3px}
+@media(max-height:739px){.game-my-hands-were-tied .s-hustings .mh-foot p:not(.mh-alert){padding:2px 8px 0}}

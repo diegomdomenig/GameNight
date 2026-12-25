@@ -1,0 +1,20 @@
+{
+  "slug": "my-hands-were-tied",
+  "title": "My Hands Were Tied",
+  "tagline": "Promise your family anything to become mayor, then explain with a straight face why you broke your word.",
+  "genre": "bluffing and elections",
+  "mode": "competitive",
+  "energy": "lively",
+  "minutes": "25 to 35 min",
+  "order": 9,
+  "colors": { "bg": "#1F4E79", "ink": "#FBF1D9", "accent": "#F2B632" },
+  "howToPlay": [
+    "Four elections. Most coins at the end wins. Each Trust heart left is worth 1 coin. Never being mayor is worth 4.",
+    "Each election has 3 silly issues. Your phone shows your secret side on each. You are paid if it wins, whoever is mayor.",
+    "Promise the voters one side on every issue, true or not. Beg, flatter and bargain, but never show your phone.",
+    "Vote for somebody else. Votes are then shown. Votes (3 points) plus hearts (1) make the mayor, who sits out next time. From election 3, never-mayors get 5 extra points.",
+    "The mayor opens 3 secret envelopes. Red Tape makes a promise impossible. A Bribe pays 5 coins if you lie and get away with it.",
+    "A mayor blaming Red Tape may be lying. One Inquire opens the envelope. A lie: you earn 2 coins. The truth: pay the mayor 3.",
+    "After 4 elections, guess who got away with the most lies: 3 coins if right. Then every envelope is opened."
+  ]
+}
