@@ -1,0 +1,39 @@
+body.phone{overflow:hidden;background:var(--dark);overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);padding-top:env(safe-area-inset-top)}
+#bar{display:flex;align-items:center;gap:10px;height:46px;padding:0 6px 0 14px;background:linear-gradient(rgba(255,200,170,.2),transparent 3px,transparent 60%,rgba(0,0,0,.4)),#4b1d14}
+#me{flex:1;display:flex;align-items:center;gap:8px;font-weight:700;overflow:hidden}
+#clock{font:700 20px var(--display);font-variant-numeric:tabular-nums}
+#menu{min-height:40px;border:0;border-radius:4px;background:rgba(255,255,255,.14);padding:4px 14px;font-size:14px}
+#stage{grid-row:2;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom);position:relative}
+/* before a game: the same cupboard as on the Mac. All of it is scoped to .lobby so no rule here can touch a game */
+.lobby{min-height:100%;padding:clamp(16px,3.4vh,30px) 20px 26px;display:flex;flex-direction:column;gap:clamp(12px,2.2vh,20px);background:radial-gradient(130% 330px at 50% -40px,#ee7a58,rgba(201,56,43,0) 100%),linear-gradient(#c9382b,#a02418)}
+.lobby h1{font:800 clamp(36px,11vw,46px)/1 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.lobby p{font-size:18px;line-height:1.35;text-wrap:pretty}
+.lobby .step{font:700 21px/1.2 var(--display)}
+.lobby label{display:grid;gap:8px}
+.lobby input{width:100%;min-height:58px;border:0;border-radius:4px;padding:10px 16px;background:#fff;color:var(--dark);font-size:23px;font-weight:700;box-shadow:inset 0 3px 0 rgba(42,13,10,.16),0 0 0 3px #2d0e08;user-select:text;-webkit-user-select:text}
+.lobby input::placeholder{color:#7d6660;font-weight:500}.lobby input.ask{animation:gn-ask .4s 2;box-shadow:0 0 0 5px #ffd27a}
+@keyframes gn-ask{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.lobby .piece{display:block;flex:none;overflow:visible}
+.lobby .pick{display:grid;grid-template-columns:1fr 1fr;margin:0 -20px;row-gap:clamp(6px,1.6vh,16px);transition:opacity .2s}
+.lobby .pick button{display:grid;justify-items:center;border:0;padding:0;background:none;color:var(--dark)}
+.lobby .pick .piece{margin-bottom:-3px;width:clamp(62px,13vh,112px);height:auto;filter:drop-shadow(0 6px 4px rgba(50,5,0,.45))}
+.lobby .pick .plank{width:100%;display:grid;place-items:center;padding:8px 6px;background:linear-gradient(rgba(255,214,180,.5),rgba(255,214,180,.08) 3px,transparent 45%,rgba(0,0,0,.42)),var(--grain),var(--board);box-shadow:0 5px 11px 6px rgba(50,5,0,.35);clip-path:inset(0 0 -30px)}
+.lobby .pick button:nth-child(even) .plank{background-position:0 0,-50vw 0,0 0}
+.lobby .pick .sign{min-width:min(142px,40vw);max-width:43vw;min-height:48px;padding:4px 10px;display:grid;place-content:center;border-radius:3px;background:#fff;font-weight:700;font-size:19px;line-height:1.15;box-shadow:0 0 0 2px #2d0e08;overflow-wrap:anywhere}
+.lobby .pick .sign small{font-size:14px;font-weight:600}
+.lobby .pick button:active .sign{background:#ffd27a}.lobby .pick button:disabled .sign{background:#d9b9a0;box-shadow:none}.lobby .pick button:disabled .piece{opacity:.45}
+.lobby .vote{display:grid;margin:0 -20px}
+.lobby .vote button{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:end;gap:0 16px;border:0;padding:14px 16px 0 20px;background:none;text-align:left;position:relative}
+.lobby .vote button::after{content:"";grid-column:1/-1;margin:0 -16px 0 -20px;height:15px;background:linear-gradient(rgba(255,214,180,.55),rgba(255,214,180,.08) 3px,transparent 50%,rgba(0,0,0,.45)),var(--grain),var(--board);box-shadow:0 8px 12px rgba(50,5,0,.38)}
+.lobby .vote img{display:block;width:104px;height:104px;border-radius:2px;background:var(--box,#444);box-shadow:5px 0 0 -1px rgba(30,4,0,.65),9px 2px 10px rgba(50,5,0,.55);transition:transform .2s;transform-origin:50% 100%}
+.lobby .vote .txt{align-self:center;padding:4px 0 10px}.lobby .vote b{display:block;font:700 20px/1.12 var(--display)}
+.lobby .vote small{display:block;margin-top:4px;font-size:15px;line-height:1.3}.lobby .vote .min{font-weight:700}
+.lobby .vote .stand{display:block}.lobby .vote .tk{position:relative;z-index:1;display:flex;justify-content:center;height:22px}.lobby .vote .on .tk{transform:translateY(-4px)}.lobby .vote .tk .piece{width:25px;height:23px}
+.lobby .vote .on{background:#fff;color:var(--dark)}.lobby .vote .on img{transform:scale(1.05)}
+.lobby .vote .mine{display:none;margin-top:5px;font-weight:700;font-size:15px;color:#b02a1e}.lobby .vote .on .mine{display:block}
+.lobby .btn{border-radius:4px;min-height:50px}
+#offline{position:fixed;inset:auto 0 0;z-index:80;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#fff;color:var(--dark);font-weight:700;text-align:center}
+#sheet{width:94vw;border-radius:5px}#sheet>div{padding:22px;display:grid;gap:14px}#sheet h2{font:800 30px/1.05 var(--display);letter-spacing:-.02em}#sheet .steps{font-size:17px}#sheet .steps li::marker{font-weight:800;color:var(--wall)}#sheet .btn{border-radius:4px;min-height:52px;font-size:18px}#sheet .btn{background:var(--wall);color:#fff}#sheet .btn.quiet{background:#eee;color:var(--dark)}
+.veil{position:sticky;top:0;z-index:40;padding:12px 16px;background:#fff;color:var(--dark);font-weight:700;text-align:center}
+.done{padding:16px;background:var(--wall);text-align:center;font-weight:700}

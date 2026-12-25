@@ -1,0 +1,1 @@
+export function mount(root,{h,token,players,sound}){return{render(v,info){for(const e of info.events)sound(e.name);root.replaceChildren(h('h1','Round '+v.round),h('div.r',players.map(p=>h('div',token(p,40),p.name+': '+v.scores[p.seat],h('b',v.picks?String(v.picks[p.seat]):'?')))))}}}

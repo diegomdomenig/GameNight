@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Game Night</title>
+<link rel="stylesheet" href="/public/base.css"><link rel="stylesheet" href="/public/host.css"></head>
+<body>
+<main id="shelf">
+  <aside>
+    <h1>Game Night</h1>
+    <div id="join"><img id="qr" alt="QR code for joining on a phone"><div><p id="how"></p><p id="addr"></p></div></div>
+    <div id="seats"></div>
+    <div id="wins"></div>
+  </aside>
+  <section id="boxes" aria-label="Games">
+    <header id="cornice"><p id="prompt" role="status"></p><button class="btn" id="open" hidden>Open the box</button></header>
+    <div id="case"></div>
+    <div id="doors" aria-hidden="true"><i></i><i></i></div>
+  </section>
+</main>
+<div id="table" hidden>
+  <header><strong id="gtitle"></strong><div id="who"></div><span id="clock" role="timer"></span>
+    <nav><button class="btn quiet" id="rules">How to play</button><button class="btn quiet" id="mute"></button><button class="btn quiet" id="pause">Pause</button><button class="btn quiet" id="quit">Back to shelf</button></nav></header>
+  <div id="stage"></div>
+  <div id="paused" hidden><div><h2>Paused</h2><p id="pausenote"></p><div id="rejoin" hidden><img id="qr2" alt="QR code for joining again"><p>On a different phone, or after a Wi-Fi change? Scan this and tap your old seat.<b id="addr2"></b></p></div><button class="btn" id="resume">Carry on</button></div></div>
+  <footer id="over" hidden><span id="champs"></span><div><strong id="headline"></strong><span id="detail"></span></div><button class="btn" id="again">Play again</button><button class="btn quiet" id="back">Back to shelf</button></footer>
+</div>
+<div id="offline" hidden>The Game Night server has stopped. Start it again and this page will reconnect.</div>
+<dialog id="info"></dialog>
+<script type="module" src="/public/host.js"></script>
+</body></html>

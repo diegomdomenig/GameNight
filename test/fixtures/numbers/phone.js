@@ -1,0 +1,1 @@
+export function mount(root,{h,act}){return{render(v){root.replaceChildren(h('h2',v.yourMove?'Pick a number':'Look at the table'),h('div.k',[1,2,3,4,5].map(n=>h('button',{disabled:!v.yourMove,onclick:()=>act({type:'pick',n})},n))))}}}

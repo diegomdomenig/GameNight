@@ -1,0 +1,9 @@
+# saved nights, test pictures and installed tools
+.data/
+.shots/
+node_modules/
+.DS_Store
+# working notes of the build teams
+games/*/TEAM_B
+games/*/audit/
+*.new

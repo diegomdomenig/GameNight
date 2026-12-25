@@ -1,0 +1,22 @@
+:root{color-scheme:dark;--wall:#c9382b;--wall2:#a92a20;--wood:#4a1a14;--dark:#2a0d0a;--paper:#fff;--sky:#bfe9ff;--display:Futura,"Futura PT","Avenir Next Condensed","Trebuchet MS",sans-serif;--text:"Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;
+/* wood grain drawn in code: along a board, and up a door */
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .02 0 0 0 0 .01 1.9 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='800' height='400' filter='url(%23g)'/%3E%3C/svg%3E");--grain-up:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.13 .0035' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .02 0 0 0 0 .01 1.9 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='800' height='400' filter='url(%23g)'/%3E%3C/svg%3E");--board:#6b2c1d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--wall);color:#fff;font:16px/1.45 var(--text);overflow:hidden;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h1,h2,h3,p,ol,ul{margin:0}
+.btn{min-height:46px;padding:9px 20px;border:0;border-radius:10px;background:#fff;color:var(--dark);font-weight:700}
+.btn:hover{background:var(--sky)}.btn:disabled{opacity:.45}
+.btn.quiet{background:rgba(0,0,0,.28);color:#fff}.btn.quiet:hover{background:rgba(0,0,0,.45)}
+.gn-token{flex:none;display:inline-block;vertical-align:-.25em}
+#gn-toast{position:fixed;z-index:90;left:50%;bottom:26px;transform:translate(-50%,30px);max-width:min(90vw,520px);padding:12px 20px;border-radius:12px;background:var(--dark);color:#fff;font-weight:600;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.18s}
+#gn-toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:0;padding:0;color:var(--dark);background:#fff;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.55);max-width:min(920px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(25,5,3,.72)}
+.steps{padding-left:1.35em;display:grid;gap:9px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
