@@ -1,0 +1,98 @@
+/* Half a Horse, the shared table */
+.game-half-a-horse{position:absolute;inset:0;overflow:hidden;background:#23120f;color:#1D1A26;font-family:Rockwell,'American Typewriter','Rockwell Nova',Rokkitt,Georgia,serif;font-weight:500;word-spacing:.06em}
+.game-half-a-horse .theatre{position:absolute;inset:0;overflow:hidden}
+.game-half-a-horse .back,.game-half-a-horse .front{position:absolute;left:0;right:0;overflow:hidden}
+.game-half-a-horse .back>svg,.game-half-a-horse .front>svg{position:absolute;inset:0;width:100%;height:100%}
+.game-half-a-horse .front{pointer-events:none}
+.game-half-a-horse .box{position:absolute;left:0;top:0;width:1440px;height:848px;transform-origin:0 0}
+.game-half-a-horse .veil{position:absolute;inset:0;background:#140a12;opacity:0;transition:opacity .4s;pointer-events:none}
+.game-half-a-horse .veil.on{opacity:.52}
+/* the veil sits between the wardrobe and the cards that hang in front of it */
+.game-half-a-horse .hh-proscenium{opacity:0;transition:opacity .25s}
+.game-half-a-horse .front.house .hh-proscenium{opacity:1}
+.game-half-a-horse .front.quick .hh-curtain{transition-duration:.5s}
+.game-half-a-horse .front.now .hh-curtain{transition:none}
+.game-half-a-horse[data-set="wardrobe"] .hh-curtains.is-open .hh-curtain-left{transform:translateX(-860px)}
+.game-half-a-horse[data-set="wardrobe"] .hh-curtains.is-open .hh-curtain-right{transform:translateX(860px)}
+
+.game-half-a-horse .piece{position:absolute;transition:left .5s cubic-bezier(.3,.9,.3,1),top .5s cubic-bezier(.3,.9,.3,1)}
+.game-half-a-horse .in{transform-origin:50% 50%}
+.game-half-a-horse .fly{position:absolute;left:0;top:0;z-index:60;pointer-events:none}
+.game-half-a-horse .tilt .in{rotate:-5deg}
+.game-half-a-horse .candle.low{animation:hah-gutter .5s ease-in-out infinite alternate}
+@keyframes hah-gutter{from{filter:brightness(1)}to{filter:brightness(1.22)}}
+
+/* silent film: the wardrobe turns to an old photograph */
+.game-half-a-horse.silent .unit,.game-half-a-horse.silent .bar{filter:sepia(.62) saturate(.75)}
+
+/* intro */
+.game-half-a-horse .dots{display:flex}
+.game-half-a-horse .cast{position:relative;width:180px}
+.game-half-a-horse .castname{margin:-14px 0 0 -8px;position:relative}
+.game-half-a-horse .tick{position:absolute;right:-10px;top:-14px}
+
+/* puppets */
+.game-half-a-horse .puppet{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+.game-half-a-horse .puppet.dim{filter:brightness(.72) saturate(.8)}
+.game-half-a-horse .body{position:absolute;left:0;top:0}
+.game-half-a-horse .body>svg{position:absolute}
+.game-half-a-horse .is-walking .leg{animation:hah-kick calc(var(--step,.42s)*2) ease-in-out infinite alternate}
+.game-half-a-horse .is-walking .leg.far{animation-direction:alternate-reverse}
+@keyframes hah-kick{from{transform:rotate(calc(var(--kick,16deg)*-1))}to{transform:rotate(var(--kick,16deg))}}
+.game-half-a-horse .encore .hh-head{animation-iteration-count:infinite!important;animation-duration:2.6s!important}
+/* paper scenery ticks along like clockwork, which also keeps the Mac cool */
+.game-half-a-horse .back .hh-sway,.game-half-a-horse .back .hh-bob{animation-timing-function:steps(36)}
+.game-half-a-horse .back .hh-wave-1,.game-half-a-horse .back .hh-wave-2{animation-timing-function:steps(40)}
+.game-half-a-horse .back .hh-rays{animation-timing-function:steps(900)}
+.game-half-a-horse.is-paused *{animation-play-state:paused!important}
+.game-half-a-horse .glide{transition:left .6s cubic-bezier(.3,.8,.3,1)}
+
+/* the ledger */
+.game-half-a-horse .ledger,.game-half-a-horse .bill{position:relative}
+.game-half-a-horse .ledger h2{position:absolute;left:0;width:1268px;top:110px;text-align:center;font-size:46px;line-height:1.1;font-weight:700;color:#7A1E2B}
+.game-half-a-horse .ledger .row{position:absolute;left:62px;width:1144px;height:108px;display:grid;grid-template-columns:92px 206px 1fr 96px 120px;align-items:center;border-top:2px solid #CDB88C;opacity:.42;transition:opacity .3s}
+.game-half-a-horse .ledger .row.on{opacity:1}
+.game-half-a-horse .ledger .row:not(.on) .why{visibility:hidden}
+.game-half-a-horse .ledger .row:nth-of-type(1){top:184px}
+.game-half-a-horse .ledger .row:nth-of-type(2){top:294px}
+.game-half-a-horse .ledger .row:nth-of-type(3){top:404px}
+.game-half-a-horse .ledger .row:nth-of-type(4){top:514px}
+.game-half-a-horse .hat svg{display:block;width:76px;height:auto}
+.game-half-a-horse .ledger .name{font-size:36px;white-space:nowrap}
+.game-half-a-horse .ledger .why span{font-size:29px;line-height:1.12;display:block;text-wrap:balance}
+.game-half-a-horse .ledger .chips{display:flex;gap:4px;min-height:0;margin-top:2px}
+.game-half-a-horse .ledger .plus{font-size:44px;color:#4B7A3A;text-align:right}
+.game-half-a-horse .ledger .nil .plus{color:#9C8258}
+.game-half-a-horse .ledger .sum{font-size:62px;line-height:1;color:#7A1E2B;text-align:right}
+
+/* curtain call */
+.game-half-a-horse .owners{position:relative;width:208px;height:88px;text-align:center;padding-top:15px}
+.game-half-a-horse .owners>svg{position:absolute;left:-4px;top:-6px}
+.game-half-a-horse .owners b{display:block;position:relative;font-size:23px;line-height:21px;color:#7A1E2B}
+.game-half-a-horse .owners div{position:relative;display:flex;flex-direction:column;align-items:center;font-size:18.5px;line-height:19px;font-weight:700;white-space:nowrap}
+.game-half-a-horse .owners span{display:flex;align-items:center;gap:4px}
+
+/* patrons */
+.game-half-a-horse .both{position:relative}
+.game-half-a-horse .cloth{position:absolute;inset:0;transition:transform .7s cubic-bezier(.5,0,.8,.6),opacity .7s ease-in}
+.game-half-a-horse .cloth.off{transform:translateY(-420px) rotate(9deg);opacity:0}
+
+/* programme */
+.game-half-a-horse .bill h2{position:absolute;left:0;width:668px;top:38px;text-align:center;font-size:42px;line-height:1;color:#7A1E2B}
+.game-half-a-horse .bill .score{position:relative;display:grid;grid-template-columns:72px 78px 1fr 96px;align-items:center;height:78px;margin:0 52px;border-top:2px solid #CDB88C}
+.game-half-a-horse .bill .score.top{background:#F4C95D66}
+.game-half-a-horse .bill>svg{position:absolute;left:0;top:0}
+.game-half-a-horse .bill{width:668px;height:626px;padding-top:90px}
+.game-half-a-horse .bill .score i{font-size:30px;font-weight:700;color:#7A1E2B}
+.game-half-a-horse .bill .score .hat svg{width:66px}
+.game-half-a-horse .bill .who b{display:block;font-size:32px;line-height:1.05}
+.game-half-a-horse .bill .who span{font-size:20px;line-height:1.2;white-space:nowrap}
+.game-half-a-horse .bill .score .sum{font-size:54px;line-height:1;text-align:right;color:#7A1E2B}
+.game-half-a-horse .honours{position:relative;margin:4px 44px 0;border-top:4px double #7A1E2B;padding-top:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px}
+.game-half-a-horse .honours>div{display:flex;align-items:center;gap:6px;height:79px}
+.game-half-a-horse .honours svg{flex:none}
+.game-half-a-horse .honours b{display:block;font-size:19px;line-height:1.02;color:#7A1E2B}
+.game-half-a-horse .honours span{font-size:18px;line-height:1.05;display:block}
+.game-half-a-horse .snow i{position:absolute;top:-40px;animation:hah-snow 8s linear infinite}
+@keyframes hah-snow{from{transform:translate(0,-20px) rotate(0)}to{transform:translate(60px,900px) rotate(700deg)}}
+@media(prefers-reduced-motion:reduce){.game-half-a-horse .leg,.game-half-a-horse .candle.low{animation:none!important}}

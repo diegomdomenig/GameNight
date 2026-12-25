@@ -1,0 +1,169 @@
+/* Half a Horse, in the hand: teal dressing-room wallpaper, cut paper, gilt signs, a wooden stage edge at the bottom */
+.game-half-a-horse{--ink:#1D1A26;--paper:#F6E9CF;--shade:#DCC69C;--edge:#9C8258;--gold:#F4C95D;--ox:#7A1E2B;--tomato:#C23424;--slab:Rockwell,"American Typewriter","Rockwell Nova",Rokkitt,Georgia,serif;
+  --sans:-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;color:var(--ink);font:500 16px/1.3 var(--sans)}
+.game-half-a-horse .hp{position:relative;display:grid;overflow:clip;isolation:isolate}
+.game-half-a-horse .hp-back{position:absolute;inset:0;z-index:-1}
+.game-half-a-horse .hp-back svg{position:absolute;inset:0;width:100%;height:100%}
+.game-half-a-horse .hp-body{display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:46px 10px 0;min-height:100%}
+.game-half-a-horse h1,.game-half-a-horse h2{font-family:var(--slab);font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.game-half-a-horse h1{font-size:23px;line-height:1.05;color:var(--ox)}
+.game-half-a-horse small{font-size:13px;font-weight:600;line-height:1.2}
+.game-half-a-horse svg{pointer-events:none}
+
+/* nine-slice signs, drawn by art.js */
+.game-half-a-horse .hp-sign,.game-half-a-horse .hp-big{position:relative;isolation:isolate}
+.game-half-a-horse .hp-sign{padding:12px 20px 13px;--f:var(--f-paper)}
+.game-half-a-horse .hp-sign::before,.game-half-a-horse .hp-big::before{content:"";position:absolute;z-index:-1;inset:-5px -6px -8px -6px;border:24px solid transparent;border-image:var(--f) 34 fill stretch}
+.game-half-a-horse .hp-big{flex:1;min-height:54px;padding:6px 18px;border:0;background:none;font:700 21px/1.05 var(--slab);color:var(--ink);--f:var(--f-gold);transition:transform .15s}
+.game-half-a-horse .hp-big.paper{--f:var(--f-paper);font-size:17px}
+.game-half-a-horse .hp-big:active{transform:translateY(3px)}
+.game-half-a-horse .hp-big:disabled{--f:var(--f-paper);color:#5d5342;font-size:18px}
+.game-half-a-horse .hp-big:disabled::before{filter:saturate(.35) brightness(.86)}
+
+/* question */
+.game-half-a-horse .hp-ask{display:flex;align-items:stretch;gap:12px}
+.game-half-a-horse .hp-ask .hp-sign{flex:1;padding:9px 13px 10px;--f:var(--f-plain)}
+.game-half-a-horse .hp-ask h1{font-size:19px;white-space:nowrap}
+.game-half-a-horse .hp-ask small{color:#6b5530;display:block}
+.game-half-a-horse .hp-ask p{font-size:14px;line-height:1.2;margin-top:2px}
+.game-half-a-horse .hp-secret{flex:none;width:62px;border:0;padding:3px 0 0;background:none;color:var(--paper);display:grid;justify-items:center;align-content:center;gap:4px;font:600 13px/1.05 var(--sans);touch-action:none;-webkit-touch-callout:none}
+.game-half-a-horse .hp-secret:active{transform:scale(.95)}
+.game-half-a-horse .hp-corner{display:flex;justify-content:center;padding-bottom:18px;margin-top:auto}
+.game-half-a-horse .hp-corner .hp-secret{width:auto;min-height:56px;grid-auto-flow:column;align-items:center;gap:12px;padding:4px 14px;font-size:15px}
+.game-half-a-horse .hp-corner .hp-secret{background:var(--ink);box-shadow:0 0 0 2px #CDBB92,3px 6px 0 1px rgba(29,26,38,.4)}
+.game-half-a-horse .hp-peek{position:fixed;z-index:30;inset:46px 0 0;padding:52px 18px 0;background:rgba(29,26,38,.72);pointer-events:none}
+.game-half-a-horse .hp-peekrow{display:flex;gap:14px;align-items:center}.game-half-a-horse .hp-peekrow svg{flex:none}
+.game-half-a-horse .hp-peek h2{font-size:28px;line-height:1.1;color:var(--ox)}.game-half-a-horse .hp-peek p{font-size:16px;margin-top:4px}
+.game-half-a-horse .hp-moth{display:flex;gap:12px;align-items:center;border-top:2px dashed var(--edge);margin-top:10px;padding-top:8px}.game-half-a-horse .hp-moth svg{flex:none}
+
+.game-half-a-horse .hp-ask .hp-sign.oxblood{--f:var(--f-oxblood);color:var(--paper)}.game-half-a-horse .oxblood h1{color:var(--gold)}.game-half-a-horse .hp-ask .oxblood small{color:var(--shade)}
+
+/* costumes on the rail */
+.game-half-a-horse .hp-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.game-half-a-horse .hp-peg{display:flex;flex-direction:column}
+.game-half-a-horse .hp-card{position:relative;display:block;width:100%;padding:0;border:0;background:none;transition:transform .25s cubic-bezier(.3,1.5,.6,1)}
+.game-half-a-horse .hp-card svg.hh-costumecard{width:100%;height:auto}
+.game-half-a-horse button.hp-card:active{transform:scale(.97)}
+.game-half-a-horse button.hp-card.on{transform:translateY(-6px)}
+.game-half-a-horse button.hp-card:disabled{filter:saturate(.5) brightness(.8)}
+.game-half-a-horse .hp-tick{position:absolute;top:-6px;right:-3px;width:28px;height:28px;border-radius:50%;background:#FFF6E0;border:1.8px solid var(--ink);display:grid;place-items:center}.game-half-a-horse .hp-tick svg{width:22px;height:22px}
+.game-half-a-horse .hp-slip{position:relative;align-self:center;width:94%;margin-top:-1px;padding:5px 4px 6px;background:#FFF8E6;border:1.5px solid var(--ink);box-shadow:0 0 0 2px var(--paper),3px 5px 0 1px rgba(29,26,38,.35);font:600 14px/1.2 var(--slab);text-align:center;overflow-wrap:anywhere}
+.game-half-a-horse .hp-slip>*{display:block}.game-half-a-horse .hp-slip b{color:var(--ink)}.game-half-a-horse .hp-slip span{font-weight:500}
+.game-half-a-horse .bad span{display:block}.game-half-a-horse .bad,.game-half-a-horse .bad span{color:var(--tomato)!important;font-size:13px;font-weight:700}
+.game-half-a-horse .hp-peg:nth-child(odd) .hp-slip{transform:rotate(-1.2deg)}.game-half-a-horse .hp-peg:nth-child(2) .hp-slip{transform:rotate(1deg)}
+.game-half-a-horse .hp-mail span{font-size:14.5px;font-weight:600;white-space:nowrap}
+.game-half-a-horse .hp-slip.none{background:none;box-shadow:none;border:1.5px dashed rgba(246,233,207,.55);color:var(--paper);font-weight:500;font-style:italic}
+
+/* struts */
+.game-half-a-horse .hp-step{display:flex;align-items:center;gap:7px;color:var(--paper);font-size:17px;line-height:1.1;margin-bottom:6px}
+.game-half-a-horse .hp-ask p i{display:inline-block;margin-right:6px}
+.game-half-a-horse .hp-step i,.game-half-a-horse .hp-ask p i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);font:700 15px/22px var(--slab);text-align:center}
+.game-half-a-horse .hp-step small{font-family:var(--sans);letter-spacing:0;font-weight:500}
+.game-half-a-horse .hp-struts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:1}
+.game-half-a-horse .hp-strut,.game-half-a-horse .hp-aim{position:relative;border:1.8px solid var(--ink);border-radius:3px 6px 4px 7px;background:var(--paper);box-shadow:0 0 0 2.5px #FFF6E0,2px 5px 0 2.5px rgba(29,26,38,.4);padding:0;display:grid;justify-items:center;align-content:center;transition:transform .2s cubic-bezier(.3,1.5,.6,1),background .15s}
+.game-half-a-horse .hp-strut{min-height:52px;overflow:hidden}
+.game-half-a-horse .hp-strut svg{width:44px;height:27px}
+.game-half-a-horse .hp-strut b{font:700 21px/1 var(--slab)}
+.game-half-a-horse .hp-strut.on,.game-half-a-horse .hp-aim.on{background:var(--gold);transform:translateY(-5px);box-shadow:0 0 0 3px var(--ox),2px 9px 0 3px rgba(29,26,38,.4)}
+.game-half-a-horse .hp-strut:disabled:not(.on),.game-half-a-horse .hp-aim:disabled:not(.on){opacity:.45}
+.game-half-a-horse .hp-line{display:flex;align-items:center;gap:9px}
+.game-half-a-horse .hp-line>span{flex:none;width:46px;color:var(--paper);font:700 17px/1.05 var(--slab)}
+
+/* note paper */
+.game-half-a-horse .hp-letter{display:flex;align-items:center;gap:11px;min-height:76px;padding:7px 12px;background:#FFF8E6 repeating-linear-gradient(#0000 0 22px,rgba(79,147,138,.28) 22px 23px);border:1.6px solid var(--ink);box-shadow:0 0 0 3px var(--paper),4px 7px 0 2px rgba(29,26,38,.38);transform:rotate(-.6deg);font:600 17px/23px var(--slab)}
+.game-half-a-horse .hp-letter svg.hh{flex:none}
+.game-half-a-horse .hp-sum{font:700 15px/21px var(--sans);color:#3c6230}.game-half-a-horse .over .hp-sum{color:var(--tomato)}
+.game-half-a-horse .hp-who{white-space:nowrap}.game-half-a-horse .hp-who svg{margin-right:4px}
+.game-half-a-horse .hp-prompted{font-size:15px;line-height:19px;min-height:0;background-image:none}
+
+/* tomato targets */
+.game-half-a-horse .hp-aims{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}
+.game-half-a-horse .hp-aim{height:62px;gap:1px}.game-half-a-horse .hp-aim svg{width:36px;height:37px}
+.game-half-a-horse .hp-aim span{font:700 13px/1 var(--slab);letter-spacing:-.02em}
+.game-half-a-horse .hp-none{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--paper);min-height:44px}
+
+/* a costume at the menders cannot be hit: shown, but closed */
+.game-half-a-horse .hp-aim:has(small) svg{width:26px;height:22px}.game-half-a-horse .hp-aim small{line-height:1;color:#6b5530}
+
+/* haggle */
+.game-half-a-horse .hp-twist{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);padding:7px 12px 7px 8px;outline:1.5px solid #CDBB92;outline-offset:-5px;box-shadow:0 0 0 2px #CDBB92,4px 7px 0 1px rgba(29,26,38,.4);font:italic 500 16px/1.22 var(--slab)}
+.game-half-a-horse .hp-twist b{color:var(--gold);font-style:normal}.game-half-a-horse .hp-vig{flex:none}
+.game-half-a-horse .hp-try{display:flex;align-items:center;gap:12px;color:var(--paper);padding:0 4px}
+.game-half-a-horse .hp-try p{flex:1;text-wrap:balance;font:italic 600 17px/1.22 var(--slab)}.game-half-a-horse .hp-try p small{display:block;font:600 13px/1.4 var(--sans);color:var(--gold)}
+.game-half-a-horse .hp-held{flex:none;display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;gap:2px}.game-half-a-horse .hp-held small{grid-column:1/-1}.game-half-a-horse .hp-held svg:nth-last-child(2):first-child{grid-column:1/-1}
+
+/* the stage edge, always at hand */
+.game-half-a-horse .hp-foot{position:sticky;bottom:0;z-index:5;margin:3px -10px 0;padding:7px 18px 14px;text-align:center;color:var(--paper);border-top:3px solid var(--gold);box-shadow:0 -3px 0 var(--ink);
+  background:repeating-linear-gradient(90deg,rgba(29,26,38,.55) 0 2px,transparent 2px 58px),linear-gradient(#6d4427,#432716)}
+.game-half-a-horse .hp-foot>p{font-size:14px;line-height:1.25;margin-bottom:8px}
+.game-half-a-horse .hp-foot>.hp-big{width:100%}
+.game-half-a-horse .hp-choice{font:600 16px/1.2 var(--slab)!important}.game-half-a-horse .hp-choice b{color:var(--gold)}
+.game-half-a-horse .hp-pair{display:flex;gap:16px}
+.game-half-a-horse .hp-pair .hp-big+.hp-big{flex:0 0 104px;padding:6px 8px}
+.game-half-a-horse .hp-wait{min-height:54px;display:grid;place-items:center;font:700 20px/1 var(--slab);color:var(--gold)}
+
+/* resting pictures */
+.game-half-a-horse .hp-poster{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.game-half-a-horse .hp-poster .hp-sign{min-width:270px;max-width:100%;padding:20px 26px 22px}
+.game-half-a-horse .hp-poster h1{font-size:36px}.game-half-a-horse .hp-poster p{font:500 18px/1.3 var(--slab);margin-top:5px;text-wrap:balance}
+.game-half-a-horse .hp-back-out{display:grid;justify-items:center;gap:12px;padding-bottom:30px;color:var(--paper)}.game-half-a-horse .hp-back-out .hp-big{min-width:220px}
+.game-half-a-horse .hp-back-out p{font-size:14px}
+
+/* intro */
+.game-half-a-horse .hp-patron{display:flex;align-items:center;gap:14px}.game-half-a-horse .hp-patron>svg{flex:none}
+.game-half-a-horse .hp-patron .hp-sign{flex:1;padding:13px 17px 18px 18px}.game-half-a-horse .hp-patron h1{font-size:25px;margin:1px 0 4px}.game-half-a-horse .hp-patron p{font-size:15px;line-height:1.25}
+.game-half-a-horse .hp-dim{color:#6b5530;margin-top:5px}
+.game-half-a-horse .s-intro .hp-step{justify-content:center;margin-bottom:12px}.game-half-a-horse .hp-tell{color:var(--paper);font-size:15px;text-align:center;margin-top:14px}
+
+/* results */
+.game-half-a-horse .hp-bill{margin:auto 0;padding:0 6px;text-align:center}
+.game-half-a-horse .hp-face{display:grid;justify-items:center;margin-bottom:-14px}
+.game-half-a-horse .hp-bill .hp-sign{display:grid;gap:5px;justify-items:center;padding:18px 20px 22px}
+.game-half-a-horse .hp-bill h1{font-size:33px}
+.game-half-a-horse .hp-gain{font:700 74px/.95 var(--slab);color:var(--ox);letter-spacing:-.03em;margin-top:8px}
+.game-half-a-horse .hp-total{font:700 21px/1.1 var(--slab)}.game-half-a-horse .hp-why{font:700 18px/1.2 var(--slab);color:var(--tomato);margin-top:3px}
+.game-half-a-horse .hp-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;width:100%;margin-top:4px}.game-half-a-horse .hp-chips svg{flex:none;zoom:.84}
+.game-half-a-horse .hp-sums{width:100%;margin-top:6px}.game-half-a-horse .hp-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1.5px dashed var(--edge);font:500 17px/1.2 var(--slab);text-align:left}
+.game-half-a-horse .hp-row b{font-size:20px}.game-half-a-horse .hp-row.all{border:0;font-weight:700;font-size:21px;color:var(--ox)}.game-half-a-horse .hp-row.all b{font-size:32px}
+
+/* taller phones breathe and get bigger targets */
+@media (min-height:740px){
+  .game-half-a-horse .hp-body{gap:13px;padding-top:54px}
+  .game-half-a-horse h1{font-size:26px}.game-half-a-horse .hp-ask h1{font-size:clamp(20px,5.7vw,25px);margin:2px 0}
+  .game-half-a-horse .hp-patron>svg{width:158px;height:auto}
+  .game-half-a-horse .hp-ask.long h1{font-size:clamp(19px,5.25vw,23px)}
+  .game-half-a-horse .hp-ask p{font-size:15.5px}
+  .game-half-a-horse .hp-strut{min-height:66px}.game-half-a-horse .hp-strut svg{width:52px;height:34px}.game-half-a-horse .hp-strut b{font-size:25px}
+  .game-half-a-horse .hp-aim{height:74px}.game-half-a-horse .hp-aim svg{width:44px;height:45px}
+  .game-half-a-horse .hp-big{min-height:60px;font-size:23px}
+  .game-half-a-horse .hp-foot{padding:10px 20px 20px}.game-half-a-horse .hp-foot>p{font-size:15px;margin-bottom:10px}
+  .game-half-a-horse .hp-step{font-size:19px;margin-bottom:9px}
+}
+/* things drop in once, when the screen changes */
+@media (prefers-reduced-motion:no-preference){
+  .game-half-a-horse .enter>*{animation:hp-in .45s cubic-bezier(.25,1.25,.5,1) backwards}
+  .game-half-a-horse .enter>*:nth-child(2){animation-delay:.06s}.game-half-a-horse .enter>*:nth-child(3){animation-delay:.12s}.game-half-a-horse .enter>*:nth-child(n+4){animation-delay:.18s}
+  .game-half-a-horse .enter>.hp-foot{animation:none}
+  .game-half-a-horse .enter .hp-mail{animation:hp-drop .5s .35s cubic-bezier(.3,1.4,.6,1) backwards}
+  .game-half-a-horse .hp-peek:not([hidden]) .hp-sign{animation:hp-in .18s ease-out}
+}
+@keyframes hp-in{from{opacity:0;transform:translateY(-22px) rotate(-1deg)}}
+@keyframes hp-drop{from{opacity:0;transform:translateY(-34px) rotate(9deg)}}
+/* small phones: the main choice must fit without scrolling */
+@media (max-height:739px){
+  .game-half-a-horse .hp-body{gap:7px;padding-top:41px}
+  .game-half-a-horse .hp-ask small{display:none}.game-half-a-horse .hp-ask.long h1{font-size:18px}
+  .game-half-a-horse .hp-ask .hp-secret{gap:1px;padding:0}.game-half-a-horse .hp-ask .hp-secret svg{width:22px;height:29px}
+  .game-half-a-horse .hp-ask .hp-sign{padding:10px 13px 6px}
+  .game-half-a-horse .hp-slip{margin-top:-6px;padding:3px 3px 4px}
+  .game-half-a-horse .hp-rail{padding:0 6px}.game-half-a-horse .hp-mail span{font-size:13.5px}
+  .game-half-a-horse .hp-strut{min-height:50px}
+  .game-half-a-horse .hp-aim{height:54px}.game-half-a-horse .hp-aim svg{width:33px;height:34px}
+  .game-half-a-horse .hp-step{margin-bottom:5px}
+  .game-half-a-horse .hp-big{min-height:50px}
+  .game-half-a-horse .hp-foot{margin-top:1px;padding:5px 18px 11px}.game-half-a-horse .hp-foot>p{margin-bottom:6px}
+  .game-half-a-horse .hp-letter{min-height:70px;padding:3px 10px}
+  .game-half-a-horse .hp-poster .hp-pic svg{max-height:210px}
+  .game-half-a-horse .hp-face svg{width:92px;height:auto}.game-half-a-horse .hp-gain{font-size:58px;margin-top:4px}.game-half-a-horse .hp-bill .hp-sign{gap:3px;padding:15px 18px 17px}
+  .game-half-a-horse .s-tally .hp-corner{padding-bottom:2px}.game-half-a-horse .s-tally .hp-secret{min-height:48px}.game-half-a-horse .hp-bill h1{font-size:29px}.game-half-a-horse .hp-row{padding:4px 0}
+}

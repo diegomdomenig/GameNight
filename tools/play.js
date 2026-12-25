@@ -10,7 +10,7 @@ const games = require('../lib/games');
 const { makeRng } = require('../lib/session');
 const slug = process.argv[2], opt = (k, d) => { const a = process.argv.find((x) => x.startsWith(`--${k}=`)); return a ? a.split('=')[1] : d; };
 const MODE = opt('mode', 'bot'), [W, H] = opt('size', '1440x900').split('x').map(Number), SPEED = Number(opt('speed', MODE === 'tap' ? 10 : 4)), SECONDS = Number(opt('seconds', 60));
-const OUT = path.join(__dirname, '..', '.shots', slug);
+const OUT = path.join(__dirname, '..', '.shots', opt('out', slug)); // --out=name keeps two runs of one game apart
 (async () => {
   const { game, problems } = games.check(slug);
   if (problems.length) { console.error('Not ready: ' + problems.join(', ')); process.exit(1); }

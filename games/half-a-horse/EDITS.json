@@ -1,0 +1,6 @@
+[
+ {
+  "problem": "The haggle candle pauses whenever any phone drops. Phones are idle during the 45 seconds of talk and many lock themselves after about 30 seconds, so most scenes would stall. Also, 'Waiting for Ben's phone' during notes or orders can reveal that Ben has not yet sent or locked, which the secrecy section says must stay hidden.",
+  "fix": "edgeCases, replace the entry beginning 'A phone drops during the haggle' with: 'A phone drops during the haggle: the candle keeps running. That player does not count as Done talking, so the haggle then ends when the candle reaches 0. In INTRO, NOTES and ORDERS the game waits only if that player's tap, note or order is still missing. In CURTAIN and TALLY the game continues.' tableScreens, replace the PAUSED entry with: 'PHONE ASLEEP: a small curtain in the corner reads \"Ben's phone is asleep\" plus the QR code. It appears for every disconnected phone in every phase, whether or not that player has already sent or locked, so it reveals nothing. The rest of the table stays visible.'"
+ }
+]

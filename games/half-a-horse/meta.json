@@ -1,0 +1,20 @@
+{
+  "slug": "half-a-horse",
+  "title": "Half a Horse",
+  "tagline": "Talk someone into sharing an animal costume with you, then secretly decide whether to turn up.",
+  "genre": "negotiation and bluffing",
+  "mode": "competitive",
+  "energy": "lively",
+  "minutes": "20 to 25 min",
+  "order": 1,
+  "colors": { "bg": "#7A1E2B", "ink": "#F6E9CF", "accent": "#F4C95D" },
+  "howToPlay": [
+    "You share one costume with each other player. That makes three costumes, and in each you are only half the animal.",
+    "Every scene, talk someone into sharing with you. Say anything, promise anything. Nobody has to keep their word. From scene 2, a card changes one rule.",
+    "Send one secret note: a promise, or a lie. Then secretly choose for real: a costume, and a strut from 1 to 5. Your strut is how much you show off.",
+    "If you both turn up, add your struts. Up to the costume's seam number it holds, and you each score your own strut. Over it, it rips: 0 each. Either way it is mended next scene: nobody may use it.",
+    "If your partner is not there, you are half an animal, alone. You score 0, but pick up a tomato to throw later.",
+    "Throw a tomato at a costume you do not own: its seam is 2 weaker. If both its halves came and it rips, you score 2. The biggest total that holds gets Top Billing: 2 extra each.",
+    "Costumes that hold grow famous. After 8 scenes the most famous pays its owners 6 each, the next 3 each. You score 5 if your secret Patron is one of them. Most applause wins."
+  ]
+}
