@@ -1,0 +1,18 @@
+.mt-card{background:#FFF9EA;color:#22294A;border:5px solid #22294A;border-radius:10px;padding:16px 18px 18px;text-align:center;box-shadow:9px 11px 0 rgba(10,16,40,.42);font-family:Rockwell,'American Typewriter',Georgia,serif;position:relative}
+.mt-card svg{display:block;width:100%;height:auto}
+.mt-card b{display:block;font:700 44px/1.08 Rockwell,Georgia,serif;margin-top:12px;text-wrap:balance}
+.mt-card small{display:block;font:700 32px/1.15 'Avenir Next',sans-serif;margin:0 0 10px}
+.mt-card.law{background:#C22A20;color:#FFF9EA}.mt-card.law small{font:400 58px/1 Impact,'Arial Narrow Bold',sans-serif;letter-spacing:.06em}
+.mt-card .no{position:absolute;inset:0;width:100%;height:100%}
+.mt-tag{font:700 38px/1.1 'Avenir Next',sans-serif;border:4px solid #22294A;border-radius:12px;padding:9px 22px 11px;background:#F2B632;color:#22294A;white-space:nowrap;box-shadow:6px 7px 0 rgba(10,16,40,.4)}
+.mt-tag.good{background:#2E7D4F;color:#fff}.mt-tag.bad{background:#C22A20;color:#fff}.mt-tag.pale{background:#FFF9EA}
+.mt-tag.huge{font-size:54px;padding:12px 30px 15px}
+.mt-row{display:flex;align-items:center;gap:20px;background:#FFF9EA;color:#22294A;border:5px solid #22294A;border-radius:12px;padding:12px 18px;box-shadow:8px 10px 0 rgba(10,16,40,.42)}
+.mt-row .pic{flex:none;width:150px}.mt-row .pic svg,.mt-row .c svg{display:block;width:100%;height:auto}
+.mt-row span{flex:1;font:700 40px/1.08 Rockwell,Georgia,serif;text-align:left}.mt-row small{display:block;font:700 28px/1.1 'Avenir Next',sans-serif;margin-bottom:5px}
+.mt-row .c{flex:none;width:92px}
+.mt-row.good small{color:#1c7a36}.mt-row.bad small{color:#C22A20}.mt-row.good{border-color:#2E7D4F}.mt-row.bad{border-color:#C22A20}
+.mt-who{display:flex;flex-direction:column;align-items:center}.mt-who>svg{width:100%;height:auto;display:block}
+.mt-who b{font:800 34px/1 'Avenir Next',sans-serif;background:#fff;color:#22294A;border:4px solid #22294A;border-radius:99px;padding:7px 20px 8px 12px;display:flex;gap:8px;align-items:center;margin-top:-6px;white-space:nowrap}
+.mt-hearts{display:flex;gap:10px;background:#FFF9EA;border:5px solid #22294A;border-radius:99px;padding:12px 24px}.mt-hearts svg{width:58px;height:auto}
+.mt-pay{display:flex;align-items:center;gap:12px;font:400 62px/1 Impact,'Arial Narrow Bold',sans-serif;background:#F2B632;color:#22294A;border:5px solid #22294A;border-radius:14px;padding:8px 24px 8px 12px;box-shadow:7px 9px 0 rgba(10,16,40,.42)}.mt-pay svg{width:66px;height:auto}

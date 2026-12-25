@@ -1,0 +1,9 @@
+.ns-say{background:#fffdf4;color:#1d1210;border:5px solid #1d1210;border-radius:30px;padding:16px 34px 20px;font:700 50px/1.15 'Avenir Next',sans-serif;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.ns-card{position:relative;width:150px}.ns-card>svg:first-child{display:block;width:130px;height:auto}.ns-card>svg:last-child{position:absolute;right:-6px;bottom:-14px}
+.ring{border-color:#e0301e;box-shadow:0 0 0 4px #fff7e0,0 0 26px 6px rgba(224,48,30,.5)}
+.ns-step{display:flex;align-items:center;gap:22px;width:560px;background:#fffdf4;color:#1d1210;border:5px solid #1d1210;border-radius:24px;padding:14px 24px;font:700 42px/1.12 'Avenir Next',sans-serif;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.ns-step>svg{flex:none;width:100px;height:100px}.ns-step small{display:block;font:600 30px/1.2 'Avenir Next',sans-serif;color:#7a5a3c}
+.ns-find{display:flex;flex-direction:column;align-items:center;gap:20px}.ns-find>svg{width:340px;height:auto}
+.ns-find b{font:800 46px/1 'Avenir Next',sans-serif;background:#fffdf4;color:#1d1210;border:5px solid #1d1210;border-radius:20px;padding:12px 28px 14px;white-space:nowrap}
+.ns-isle{position:relative;width:440px}.ns-isle>svg{display:block;width:440px;height:auto;border-radius:30px;border:6px solid #4a3423;background:#6cc9ce}
+.ns-isle b{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);font:800 130px/1 var(--font);color:#fffdf4;-webkit-text-stroke:16px #4a3423;paint-order:stroke fill}

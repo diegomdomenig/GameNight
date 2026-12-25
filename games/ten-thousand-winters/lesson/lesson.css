@@ -1,0 +1,14 @@
+.lesson-ten-thousand-winters .bubble{max-width:600px}
+.lesson-ten-thousand-winters #bg .scene{opacity:.42}
+.tw-l-pic{position:relative}.tw-l-pic svg{display:block;width:100%;height:auto}.tw-l-pic .fx{position:absolute;inset:0}
+.tw-l-pic .lost{animation:twlost .9s .8s both}@keyframes twlost{to{opacity:0}}
+.tw-l-name{font:800 40px/1 'Avenir Next',sans-serif;color:#F0DFC0;text-align:center;margin-top:10px;display:flex;gap:10px;justify-content:center;align-items:center}.tw-l-name svg{width:auto!important}
+.tw-l-card{background:#D8C19C;color:#24160E;border:5px solid #14100E;border-radius:24px 30px 22px 32px;padding:26px 16px 28px;text-align:center;box-shadow:0 12px 0 #5E4532,0 26px 44px rgba(0,0,0,.5);font:700 44px/1.15 'Avenir Next',sans-serif}
+.tw-l-card b{display:block;font:800 120px/1.1 'Avenir Next',sans-serif}.tw-l-card.up{background:#FFC83D}.tw-l-card.down{background:#E0793F}.tw-l-card.out{background:#9FB4BD}
+.tw-l-gift{color:#F0DFC0;text-align:center;font:700 40px/1.25 'Avenir Next',sans-serif;text-wrap:balance}.tw-l-gift svg{width:300px!important;margin:0 auto 18px}.tw-l-gift b{display:block;font-size:64px;color:#FFD166;line-height:1.2}
+.tw-l-talk{background:#fff;color:#1d1210;border:6px solid #1d1210;border-radius:44px;padding:44px 62px 50px;font:700 76px/1.15 'Avenir Next',sans-serif;white-space:nowrap;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.tw-l-talk::after{content:'';position:absolute;left:-46px;top:110px;border:24px solid transparent;border-right-color:#fff;border-left:0;border-right-width:48px}
+.tw-l-gift,.tw-l-gift b{transition:color .35s}.tw-l-gift.wait{color:transparent}.tw-l-gift.wait b{color:transparent}
+.tw-l-said{position:relative;background:#fff;color:#1d1210;border:6px solid #1d1210;border-radius:36px;padding:32px 48px 36px;font:700 60px/1.1 'Avenir Next',sans-serif;white-space:nowrap;box-shadow:0 12px 0 rgba(0,0,0,.25)}
+.tw-l-said svg{position:absolute;right:-56px;bottom:-62px;width:120px!important;height:120px}
+.tw-l-small{padding:14px 12px 18px;font-size:38px}.tw-l-small b{font-size:92px}
