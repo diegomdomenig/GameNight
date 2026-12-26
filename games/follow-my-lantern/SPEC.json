@@ -1,0 +1,29 @@
+{
+ "slug": "follow-my-lantern",
+ "title": "Follow My Lantern",
+ "tagline": "Lead your partner through the dark to three secret words, using only one word of your own.",
+ "howToPlay": [
+  "Two teams of two: seats 1 and 3 are the Moths, seats 2 and 4 the Hedgehogs. Twelve words lie in the dark forest.",
+  "One of each pair holds the lantern and secretly sees their team's three words. They write one single word as a clue.",
+  "Their partner picks three words. Your own word: a point for you. A rival word: a point for them. Any other: nothing.",
+  "Then partners swap jobs. After eight rounds, the most points wins."
+ ],
+ "simplicity": "One rule, one choice per round. Add no other mechanic, card, power or exception.",
+ "originality": "Our own game. Its name, words, characters, look, layout and scoring are ours. No spies, agents, assassins, key cards, 5x5 grid, red-versus-blue teams or clue numbers; no likeness to any published game, film or cartoon.",
+ "rules": [
+  "Seats 0 and 2 are team 0, the Moths. Seats 1 and 3 are team 1, the Hedgehogs.",
+  "8 rounds. Each round 12 fresh words, never repeated within a game. Three random words belong to the Moths, three different ones to the Hedgehogs, six to nobody.",
+  "In odd rounds seats 0 and 1 hold the lantern (givers) and seats 2 and 3 follow (guessers); in even rounds the other way round.",
+  "clue: both givers see their own three words and the rivals' three, and each secretly writes ONE word: letters, hyphen or apostrophe, 2 to 16 characters, no spaces. Refuse a clue that equals, contains or is contained in a word on the board (ignore case, accents; containment only counts for 4 letters or more). Final once sent. 90 s.",
+  "guess: both clues are shown together. Each guesser secretly picks exactly three words using only their own team's clue and sends them; final once sent. 60 s. The giver must not help. If a team has no clue because time ran out, its guesser does not pick. If guessing time runs out, that team picks nothing.",
+  "show: first the Moths' picks are lit, then the Hedgehogs' picks. Own word: +1 for the picking team. Rival word: +1 for the rivals. Nobody's word: nothing. Both teams may pick the same word; each pick scores by itself.",
+  "score: all six owned words are revealed and the points shown. Then the next round.",
+  "Most points after 8 rounds wins; both members win. A tie: all four share the win."
+ ],
+ "constants": {
+  "ROUNDS": 8,
+  "WORDS": 12,
+  "OWN": 3
+ },
+ "example": "Words include candle, bee, moon, honey, sock. The Moths own candle, bee, moon. Ana's clue is 'wax'. Cleo picks candle, bee and honey. Candle and bee: 2 points for the Moths. Honey belongs to the Hedgehogs: 1 point for them."
+}

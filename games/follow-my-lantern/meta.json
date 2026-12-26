@@ -1,0 +1,21 @@
+{
+  "slug": "follow-my-lantern",
+  "title": "Follow My Lantern",
+  "tagline": "Lead your partner through the dark to three secret words, using only one word of your own.",
+  "genre": "word teams",
+  "mode": "teams",
+  "energy": "lively",
+  "minutes": "10 to 15 min",
+  "order": 0.4,
+  "colors": {
+    "bg": "#16302B",
+    "ink": "#F6EBCB",
+    "accent": "#FFB84A"
+  },
+  "howToPlay": [
+    "Two teams of two: red and yellow are the Moths, blue and green the Hedgehogs. Twelve words lie in the dark forest.",
+    "One of each pair holds the lantern and secretly sees their team's three words. They write one single word as a clue.",
+    "Their partner picks three words. Your own word: a point for you. A rival word: a point for them. Any other: nothing.",
+    "Then partners swap jobs. After eight rounds, the most points wins."
+  ]
+}

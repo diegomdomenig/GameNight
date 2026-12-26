@@ -1,0 +1,64 @@
+/* Follow My Lantern, the shared table */
+.game-follow-my-lantern{position:absolute;inset:0;overflow:hidden;background:#0F2220;color:#1B1410;font-family:"American Typewriter",Rockwell,Georgia,serif;font-weight:700}
+.game-follow-my-lantern .room{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.game-follow-my-lantern .back,.game-follow-my-lantern .back svg{position:absolute;inset:0;width:100%;height:100%}
+.game-follow-my-lantern svg{display:block;overflow:visible}
+
+/* the hanging sign */
+.game-follow-my-lantern .sign{position:absolute;left:50%;top:0;width:760px;height:130px;margin-left:-380px}
+.game-follow-my-lantern .sign>svg{width:100%;height:100%}
+.game-follow-my-lantern .text{position:absolute;inset:24px 62px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F6EBCB;text-shadow:0 2px 3px rgba(0,0,0,.7);text-align:center}
+.game-follow-my-lantern .small{font-size:23px;line-height:1.1;color:#FFD98F}
+.game-follow-my-lantern .big{width:100%;font-size:42px;line-height:1.2;white-space:pre;overflow:hidden}
+
+/* twelve felt words */
+.game-follow-my-lantern .grid{position:absolute;left:50%;top:138px;width:1148px;margin-left:-574px;display:grid;grid-template-columns:repeat(4,272px);gap:10px 20px;transform-origin:50% 0;transition:transform .5s}
+.game-follow-my-lantern .spot{position:relative;width:272px;height:136px}
+.game-follow-my-lantern .felt,.game-follow-my-lantern .felt svg{position:absolute;inset:0;width:100%;height:100%}
+.game-follow-my-lantern .felt{filter:drop-shadow(0 6px 5px rgba(0,0,0,.45));transition:filter .4s}
+.game-follow-my-lantern .spot[data-state=own0] .felt{filter:drop-shadow(0 0 16px #FFC45C)}
+.game-follow-my-lantern .spot[data-state=own1] .felt{filter:drop-shadow(0 0 16px #9AD8FF)}
+.game-follow-my-lantern .spot[data-state=picked] .felt{filter:drop-shadow(0 0 13px #FFF6D8)}
+.game-follow-my-lantern .word{position:absolute;left:42px;right:42px;top:50%;translate:0 -50%;text-align:center;white-space:nowrap;line-height:1.25;overflow:hidden;font-size:42px}
+.game-follow-my-lantern .chips{position:absolute;left:0;right:0;bottom:-8px;display:flex;justify-content:center;gap:8px}
+.game-follow-my-lantern .chip{font-size:28px;line-height:1;padding:5px 11px 6px;border-radius:19px;border:2px dashed #1B1410;box-shadow:0 3px 4px rgba(0,0,0,.45)}
+.game-follow-my-lantern .c0{background:#FFC45C}
+.game-follow-my-lantern .c1{background:#9AD8FF}
+.game-follow-my-lantern .oops{position:absolute;left:0;right:0;top:-12px;text-align:center;font-size:34px;line-height:1;color:#FFF1E2;text-shadow:0 0 5px #1B1410,0 2px 3px #1B1410,0 0 10px #E8785A}
+.game-follow-my-lantern .air{position:absolute;inset:0;pointer-events:none;z-index:9}
+.game-follow-my-lantern .air .chip{position:absolute}
+
+/* the two teams in the lower corners */
+.game-follow-my-lantern .team{position:absolute;bottom:10px;width:690px;height:254px;display:flex;align-items:flex-end;gap:10px;transition:transform .5s}
+.game-follow-my-lantern .t0{left:14px}
+.game-follow-my-lantern .t1{right:14px;flex-direction:row-reverse}
+.game-follow-my-lantern .body{flex:none;width:214px;height:234px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.5))}
+.game-follow-my-lantern .body svg{width:100%;height:100%}
+.game-follow-my-lantern .side{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.game-follow-my-lantern .banner{height:124px;box-sizing:border-box;display:flex;align-items:center;padding:0 20px;border-radius:26px 18px 28px 16px;background:rgba(15,34,32,.86);border:3px dashed rgba(246,235,203,.45);color:#F6EBCB}
+.game-follow-my-lantern .clue{width:100%;text-align:center;white-space:nowrap;overflow:hidden;line-height:1.25;font-size:34px}
+.game-follow-my-lantern .banner.real{color:#1B1410;border-color:#1B1410}
+.game-follow-my-lantern .t0 .banner.real{background:#FFC45C;box-shadow:0 0 0 5px #FFC45C,0 0 34px rgba(255,196,92,.6)}
+.game-follow-my-lantern .t1 .banner.real{background:#9AD8FF;box-shadow:0 0 0 5px #9AD8FF,0 0 34px rgba(154,216,255,.55)}
+.game-follow-my-lantern .plate{height:112px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 16px;border-radius:18px 24px 16px 26px;background:#F6EBCB;box-shadow:inset 0 0 0 5px #F6EBCB,inset 0 0 0 7px rgba(74,53,40,.55),0 6px 8px rgba(0,0,0,.5)}
+.game-follow-my-lantern .t1 .plate{flex-direction:row-reverse}
+.game-follow-my-lantern .score{flex:none;display:flex;align-items:center;gap:8px}
+.game-follow-my-lantern .score svg{width:64px;height:64px}
+.game-follow-my-lantern .num{font-size:76px;line-height:1;min-width:52px;text-align:center}
+.game-follow-my-lantern .people{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.game-follow-my-lantern .person{display:flex;align-items:center;gap:8px;height:42px;padding:0 8px;border-radius:12px;font-size:27px;min-width:0}
+.game-follow-my-lantern .person span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game-follow-my-lantern .person svg{flex:none}
+.game-follow-my-lantern .lamp{flex:none;width:30px;height:40px}
+.game-follow-my-lantern .lamp svg{width:100%;height:100%}
+.game-follow-my-lantern .person.wait{background:#F0C9A8;animation:fml-wait 1s ease-in-out infinite alternate}
+@keyframes fml-wait{from{box-shadow:0 0 0 1px #B5492D}to{box-shadow:0 0 0 4px #B5492D}}
+.game-follow-my-lantern [data-phase=show] .team:not(.turn){filter:brightness(.55)}
+
+/* the shell's result bar covers the bottom at the end */
+.game-follow-my-lantern [data-phase=over] .grid{transform:scale(.9)}
+.game-follow-my-lantern [data-phase=over] .banner{display:none}
+.game-follow-my-lantern [data-phase=over] .side{justify-content:flex-end}
+.game-follow-my-lantern [data-phase=over] .team{transform:translateY(-108px)}
+.game-follow-my-lantern [data-phase=over] .won .plate{box-shadow:inset 0 0 0 5px #F6EBCB,inset 0 0 0 7px rgba(74,53,40,.55),0 0 0 5px #FFF6D8,0 0 40px #FFE7A8}
+@media (prefers-reduced-motion:reduce){.game-follow-my-lantern *{animation:none!important;transition:none!important}}
